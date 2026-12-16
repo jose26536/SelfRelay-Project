@@ -1,4 +1,4 @@
-# N0RO
+# SelfRelay
 
 From idea to product. We deliver.
 
@@ -6,7 +6,7 @@ From idea to product. We deliver.
 
 Premium AI interview. Welcome → conversation → analysis.
 
-## Sprint 2 — N0RO Brain
+## Sprint 2 — SelfRelay Brain
 
 Chained agents produce a queryable Blueprint from the interview.
 
@@ -26,9 +26,9 @@ Blueprint → fixed-price proposal → internal review → customer acceptance �
 
 - App: [http://localhost:3000](http://localhost:3000)
 - Internal review: [http://localhost:3000/internal/proposals](http://localhost:3000/internal/proposals)
-- NORO Data (sandbox): [http://localhost:3000/data](http://localhost:3000/data)
-- NORO Data console: `/data/console`
-- NORO Data operator: `/internal/data`
+- SelfRelay Data (sandbox): [http://localhost:3000/data](http://localhost:3000/data)
+- SelfRelay Data console: `/data/console`
+- SelfRelay Data operator: `/internal/data`
 - Customer proposal: `/p/[token]`
 - PDF: `/p/[token]/pdf`
 

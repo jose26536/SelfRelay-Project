@@ -20,7 +20,7 @@ function raw(value: unknown) {
 
 const BASE = "https://api.coresignal.com/cdapi/v2";
 const ATTRIBUTION =
-  "Source: Coresignal. Normalized NORO entities; raw collect payloads are not redistributed.";
+  "Source: Coresignal. Normalized SelfRelay entities; raw collect payloads are not redistributed.";
 /** ASSUMPTION: 10 Coresignal collect credits mapped to $0.01 for margin math. Not an invoice. */
 export const CORESIGNAL_COLLECT_USD = 0.01;
 export const CORESIGNAL_COLLECT_UNITS = 10;
@@ -131,7 +131,7 @@ export function createCoresignalProvider(opts?: {
             return {
               ok: false,
               code: "paid_units_capped",
-              message: `Refusing bulk collect of ${ids.length} records. Max ${cap} per customer request. NORO does not bulk-purchase provider data.`,
+              message: `Refusing bulk collect of ${ids.length} records. Max ${cap} per customer request. SelfRelay does not bulk-purchase provider data.`,
               retryable: false,
             };
           }
@@ -181,7 +181,7 @@ export function createCoresignalProvider(opts?: {
                 creditsRemaining: raw(creditsRemaining),
                 note: raw(
                   people
-                    ? "Employee collect. Email/phone are only returned when the provider supplies them. NORO never guesses contacts."
+                    ? "Employee collect. Email/phone are only returned when the provider supplies them. SelfRelay never guesses contacts."
                     : "Company collect. Raw payload is not redistributed.",
                 ),
               },

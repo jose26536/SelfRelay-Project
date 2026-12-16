@@ -9,14 +9,14 @@ import {
 import { COMPANY_DATA_PRICING_DRAFT } from "@/lib/noro-data/company-data/pricing-draft";
 
 export const metadata: Metadata = {
-  title: "N0RO Company Data — N0RO Contractor Intelligence",
+  title: "SelfRelay Company Data — SelfRelay Contractor Intelligence",
   description:
     "A curated directory of active home improvement contractors, with business identity, address, and available business phone data. Listing from $299/month. Purchase disabled until approved.",
 };
 
 const corpusFacts = [
   "Company registry search with provenance on every row",
-  "N0RO Contractor Intelligence — curated active contractor directory",
+  "SelfRelay Contractor Intelligence — curated active contractor directory",
   "Business phones are paid-access-only — not publicly redistributed",
   "Purchase and live checkout stay off until source terms are confirmed and you approve",
 ];
@@ -64,7 +64,7 @@ export default function CompanyDataLandingPage() {
           <p className="n-eyebrow">Datasets</p>
           <h2 className="n-h2 mt-3">Curated data products</h2>
           <p className="mt-3 max-w-2xl text-sm text-[var(--fg-3)]">
-            Curated N0RO data products with coverage, field availability, and pricing. Purchase remains
+            Curated SelfRelay data products with coverage, field availability, and pricing. Purchase remains
             disabled until source terms and redistribution requirements are confirmed.
           </p>
           <div className="mt-8 space-y-6">
@@ -72,7 +72,7 @@ export default function CompanyDataLandingPage() {
               <article key={ds.id} className="n-card n-card--raised overflow-hidden" data-dataset-id={ds.id} data-product="noro-contractor-intelligence">
                 <div className="flex flex-wrap items-start justify-between gap-6 border-b border-[var(--line-1)] p-6 sm:p-7">
                   <div className="max-w-2xl">
-                    <p className="n-eyebrow text-[#9A82FF]">Dataset</p>
+                    <p className="n-eyebrow text-[#3f3bc8]">Dataset</p>
                     <h3 className="mt-2 text-[24px] font-semibold tracking-[-0.025em]">{ds.title}</h3>
                     <p className="mt-2 text-[14px] leading-relaxed text-[var(--fg-2)]">{ds.shortDescription}</p>
                   </div>
@@ -141,7 +141,7 @@ export default function CompanyDataLandingPage() {
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {draft.tiers.map((tier) => (
               <article key={tier.id} className="n-card p-6">
-                <p className="n-eyebrow text-[#9A82FF]">{tier.id}</p>
+                <p className="n-eyebrow text-[#3f3bc8]">{tier.id}</p>
                 <p className="mt-3 text-3xl font-semibold">
                   ${tier.monthlyUsd}
                   <span className="text-sm font-normal text-[var(--fg-4)]">/month</span>
@@ -156,7 +156,7 @@ export default function CompanyDataLandingPage() {
           </div>
 
           <aside className="n-frame mt-8 p-6">
-            <h3 className="text-[20px] font-semibold text-[#2BD982]">{draft.enterprise.label}</h3>
+            <h3 className="text-[20px] font-semibold text-[#15803d]">{draft.enterprise.label}</h3>
             <p className="mt-2 max-w-2xl text-sm text-[var(--fg-2)]">{draft.enterprise.note}</p>
             <a
               href={`mailto:${draft.enterprise.contactEmail}`}
@@ -173,7 +173,7 @@ export default function CompanyDataLandingPage() {
             <ul className="mt-5 space-y-3 text-sm text-[var(--fg-2)]">
               {corpusFacts.map((fact) => (
                 <li key={fact} className="flex gap-2">
-                  <span className="text-[#00C853]" aria-hidden>
+                  <span className="text-[#0a9a5c]" aria-hidden>
                     ✓
                   </span>
                   <span>{fact}</span>
@@ -207,7 +207,7 @@ POST /api/v1/company-data/datasets/noro_contractor_intelligence/purchase
 → 403 purchase_disabled until source terms confirmed and live checkout approved`}
           </pre>
           <p className="mt-4 text-sm text-[var(--fg-3)]">
-            Pair with <Link href="/verify" className="text-[#9A82FF] hover:text-white">N0RO Verify</Link> for
+            Pair with <Link href="/verify" className="text-[#3f3bc8] hover:text-[var(--fg-1)]">SelfRelay Verify</Link> for
             identity checks. Matches are provenance-backed — never mailbox-verified contacts.
           </p>
         </section>

@@ -106,7 +106,7 @@ export function ingestCollectedCompany(
       provenance: JSON.stringify({
         provider: row.providerId,
         attribution: lic.attributionRequirement,
-        note: "NORO observation of a customer-funded collect. Not provider historical backfill.",
+        note: "SelfRelay observation of a customer-funded collect. Not provider historical backfill.",
       }),
       confidence: 1,
     });
@@ -388,13 +388,13 @@ export async function runB2b(opts: {
         query,
         companies,
         people: people.map((p) => ({ entityId: p.id, name: p.displayName, source: p.source, attributes: p.attributes })),
-        note: "Lead join over the NORO store. Contact enrichment is on demand via people.search + collect.",
+        note: "Lead join over the SelfRelay store. Contact enrichment is on demand via people.search + collect.",
         origin: companies.length || people.length ? "STORE_HIT" : "DERIVED",
       }),
       providerId: "noro-store",
       cached: true,
       origin: companies.length || people.length ? "STORE_HIT" : "DERIVED",
-      source: "NORO Data Store",
+      source: "SelfRelay Data Store",
     };
   }
 
@@ -420,7 +420,7 @@ export async function runB2b(opts: {
     let ids: string[] = [];
     let origin: StoreOrigin = "STORE_HIT";
     let providerId = "noro-store";
-    let source = "NORO Data Store";
+    let source = "SelfRelay Data Store";
     let apolloResult: Extract<ProviderFetchResult, { ok: true }> | undefined;
     let apolloPeople: Record<string, unknown>[] = [];
     let quotaUnits = 0;
@@ -598,7 +598,7 @@ export async function runB2b(opts: {
     providerId: cs ? "coresignal" : "noro-store",
     cached: origin === "STORE_HIT",
     origin,
-    source: "NORO Data Store",
+    source: "SelfRelay Data Store",
     quotaUnits,
   };
 }

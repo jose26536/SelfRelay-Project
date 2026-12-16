@@ -14,17 +14,17 @@ test('untrusted source schemes excluded and invalid pagination rejected', () => 
 test('anonymous and nonentitled requests cannot query corpus or create Checkout', async () => {
   let reads = 0;
   const deps = { authenticate: async () => null as string | null, entitled: async () => false, limited: async () => false, query: async () => { reads++; return {}; } };
-  assert.equal((await discoveryHttp(new Request('https://n0ro.com/api'), deps)).status, 401);
+  assert.equal((await discoveryHttp(new Request('https://selfrelay.com/api'), deps)).status, 401);
   deps.authenticate = async () => 'account:a';
-  const blocked = await discoveryHttp(new Request('https://n0ro.com/api'), deps);
+  const blocked = await discoveryHttp(new Request('https://selfrelay.com/api'), deps);
   assert.equal(blocked.status, 402); assert.equal(reads, 0); assert.match((await blocked.json()).activation, /product=leads/);
 });
 test('entitlement-authorized query receives only authenticated account; errors sanitized', async () => {
   const deps = { authenticate: async () => 'account:a', entitled: async (id: string) => id === 'account:a', limited: async () => false, query: async (id: string) => { assert.equal(id, 'account:a'); throw Error('postgresql://SECRET'); } };
-  const response = await discoveryHttp(new Request('https://n0ro.com/api'), deps);
+  const response = await discoveryHttp(new Request('https://selfrelay.com/api'), deps);
   assert.equal(response.status, 503); assert.doesNotMatch(await response.text(), /SECRET/);
   deps.query = async () => { throw Error('Invalid discovery query'); };
-  assert.equal((await discoveryHttp(new Request('https://n0ro.com/api'), deps)).status, 400);
+  assert.equal((await discoveryHttp(new Request('https://selfrelay.com/api'), deps)).status, 400);
 });
 test('repository scopes every corpus query to authenticated tenant without benchmark fallback', async () => {
   let reads = 0;

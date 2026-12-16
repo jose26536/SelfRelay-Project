@@ -1,5 +1,5 @@
 /**
- * Thin name-match scorer for NORO Verify (no Stage B identity stack required).
+ * Thin name-match scorer for SelfRelay Verify (no Stage B identity stack required).
  */
 import {
   isLegalFormCompletion,

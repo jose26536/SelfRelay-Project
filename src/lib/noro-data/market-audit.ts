@@ -28,7 +28,7 @@ export const MARKET_CATEGORY_AUDITS: MarketCategoryAudit[] = [
     AVAILABLE_PROVIDERS: ["YouTube Data API v3 (official)"],
     FREE_QUOTA: "100 search.list/day + 10k other units/day (2026-09-15 docs)",
     PAID_COST: "No public per-call SKU; quota increase is a Google process",
-    AUTH_REQUIREMENT: "NORO-owned API key. Not customer OAuth for public data.",
+    AUTH_REQUIREMENT: "SelfRelay-owned API key. Not customer OAuth for public data.",
     STORAGE_ALLOWED: "ttl_only",
     REDISTRIBUTION_ALLOWED: "no",
     ATTRIBUTION_REQUIRED: "yes",
@@ -41,8 +41,8 @@ export const MARKET_CATEGORY_AUDITS: MarketCategoryAudit[] = [
   {
     category: "Search / web",
     MARKET_DEMAND: "very_high",
-    AVAILABLE_PROVIDERS: ["NORO-owned fetch (live)", "Brave Search", "Serper", "Bing"],
-    FREE_QUOTA: "NORO fetch is customer-directed. Brave/Serper are paid.",
+    AVAILABLE_PROVIDERS: ["SelfRelay-owned fetch (live)", "Brave Search", "Serper", "Bing"],
+    FREE_QUOTA: "SelfRelay fetch is customer-directed. Brave/Serper are paid.",
     PAID_COST: "SERP typically ~$1–5 / 1k (third-party list prices, ASSUMPTION)",
     AUTH_REQUIREMENT: "API key for SERP vendors",
     STORAGE_ALLOWED: "ttl_only",
@@ -111,7 +111,7 @@ export const MARKET_CATEGORY_AUDITS: MarketCategoryAudit[] = [
     NORO_CACHE_VALUE: "very_high",
     EXPECTED_MARGIN: "medium",
     RECOMMENDATION: "DO_NOT_INTEGRATE",
-    notes: "CONTRACT_REQUIRED for commercial NORO resale of Open-Meteo.",
+    notes: "CONTRACT_REQUIRED for commercial SelfRelay resale of Open-Meteo.",
   },
   {
     category: "Geo / IP",
@@ -192,7 +192,7 @@ export const MARKET_CATEGORY_AUDITS: MarketCategoryAudit[] = [
     category: "AI-accessible structured datasets",
     MARKET_DEMAND: "high",
     AVAILABLE_PROVIDERS: ["Wikidata", "World Bank", "ECB FX"],
-    FREE_QUOTA: "Free official APIs already in NORO",
+    FREE_QUOTA: "Free official APIs already in SelfRelay",
     PAID_COST: "$0 upstream",
     AUTH_REQUIREMENT: "noro_ customer key only",
     STORAGE_ALLOWED: "yes",
@@ -201,14 +201,14 @@ export const MARKET_CATEGORY_AUDITS: MarketCategoryAudit[] = [
     NORO_CACHE_VALUE: "very_high",
     EXPECTED_MARGIN: "high",
     RECOMMENDATION: "INTEGRATED",
-    notes: "Normalized schema + store-first is the NORO advantage. Do not ingest scraped LLM corpora.",
+    notes: "Normalized schema + store-first is the SelfRelay advantage. Do not ingest scraped LLM corpora.",
   },
 ];
 
 export const NEXT_5_RECOMMENDED_SOURCES = [
   {
     id: "youtube",
-    reason: "Highest demand content API; store-first multiplies a 100/day search cap. Waiting on NORO Google key.",
+    reason: "Highest demand content API; store-first multiplies a 100/day search cap. Waiting on SelfRelay Google key.",
   },
   {
     id: "wikidata",

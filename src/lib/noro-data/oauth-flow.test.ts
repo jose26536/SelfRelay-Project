@@ -7,7 +7,7 @@ import { googleCustomerAccountResult } from './oauth-account';
 import { createMemoryStore } from './store';
 import { makeBehaviorEvent } from './behavior-events';
 
-const site = 'https://www.n0ro.com';
+const site = 'https://www.selfrelay.com';
 const fixtureUser = { id: '11111111-1111-4111-8111-111111111111', aud: 'authenticated', role: 'authenticated', email: 'local-oauth@fixture.invalid', email_confirmed_at: '2026-10-07T00:00:00Z', created_at: '2026-10-07T00:00:00Z', app_metadata: { provider: 'google', providers: ['google'] }, user_metadata: {}, identities: [{ id: 'fixture-identity', user_id: '11111111-1111-4111-8111-111111111111', identity_data: {}, provider: 'google', created_at: '', updated_at: '', identity_id: 'fixture-identity' }] };
 function harness() {
   const jars = new Map<string, Map<string, string>>();
@@ -35,18 +35,18 @@ function harness() {
   } };
 }
 test('Fly HTTP internal URL cannot cause an apex verifier / www callback split', () => {
-  assert.equal(oauthInitiationRedirect('n0ro.com',site,'/data')?.toString(), site+'/auth/google?next=%2Fdata');
-  assert.equal(oauthInitiationRedirect('www.n0ro.com',site,'/data'), null);
-  for (const host of [null,'evil.invalid','www.n0ro.com.evil.invalid','www.n0ro.com:8443']) assert.equal(oauthInitiationRedirect(host,site,'/data')?.origin,site);
+  assert.equal(oauthInitiationRedirect('selfrelay.com',site,'/data')?.toString(), site+'/auth/google?next=%2Fdata');
+  assert.equal(oauthInitiationRedirect('www.selfrelay.com',site,'/data'), null);
+  for (const host of [null,'evil.invalid','www.selfrelay.com.evil.invalid','www.selfrelay.com:8443']) assert.equal(oauthInitiationRedirect(host,site,'/data')?.origin,site);
 });
 test('actual Supabase SDK reproduces missing PKCE before token exchange on cross-host callback', async () => {
-  const h = harness(); await h.init('n0ro.com');
-  const result = await h.client('www.n0ro.com').auth.exchangeCodeForSession('local-fixture-code');
+  const h = harness(); await h.init('selfrelay.com');
+  const result = await h.client('www.selfrelay.com').auth.exchangeCodeForSession('local-fixture-code');
   assert.equal(result.error?.code,'pkce_code_verifier_not_found'); assert.equal(h.attempts(),0);
 });
 test('canonical initiation allows actual SDK exchange, persistent auth cookies and idempotent product linking', async () => {
   const h = harness(), store = createMemoryStore();
-  const redirect = oauthInitiationRedirect('n0ro.com',site,'/data')!;
+  const redirect = oauthInitiationRedirect('selfrelay.com',site,'/data')!;
   assert.equal(h.jars.size,0); await h.init(redirect.host);
   const result = await h.client(redirect.host).auth.exchangeCodeForSession('local-fixture-code');
   assert.equal(result.error,null);

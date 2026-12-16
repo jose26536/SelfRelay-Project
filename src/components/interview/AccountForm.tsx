@@ -61,8 +61,8 @@ export function AccountForm({ disabled, onSubmit }: AccountFormProps) {
             onClick={() => setAuthMethod(value)}
             className={`rounded-full px-4 py-2 text-[13px] transition ${
               authMethod === value
-                ? "bg-stone-100 text-stone-950"
-                : "bg-stone-900/80 text-stone-400 ring-1 ring-white/10 hover:text-stone-200"
+                ? "bg-stone-900 text-stone-50"
+                : "bg-stone-100/80 text-stone-600 ring-1 ring-[#0b152a]/10 hover:text-stone-800"
             }`}
           >
             {label}
@@ -77,7 +77,7 @@ export function AccountForm({ disabled, onSubmit }: AccountFormProps) {
         onChange={(e) => setEmail(e.target.value)}
         placeholder="you@company.com"
         disabled={disabled}
-        className="w-full rounded-2xl border border-white/10 bg-stone-950/70 px-4 py-3.5 text-[15px] text-stone-100 outline-none placeholder:text-stone-600 focus:border-stone-500"
+        className="w-full rounded-2xl border border-[#0b152a]/10 bg-stone-50/70 px-4 py-3.5 text-[15px] text-stone-900 outline-none placeholder:text-stone-400 focus:border-stone-500"
       />
 
       {authMethod === "password" ? (
@@ -88,7 +88,7 @@ export function AccountForm({ disabled, onSubmit }: AccountFormProps) {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Create a password"
           disabled={disabled}
-          className="w-full rounded-2xl border border-white/10 bg-stone-950/70 px-4 py-3.5 text-[15px] text-stone-100 outline-none placeholder:text-stone-600 focus:border-stone-500"
+          className="w-full rounded-2xl border border-[#0b152a]/10 bg-stone-50/70 px-4 py-3.5 text-[15px] text-stone-900 outline-none placeholder:text-stone-400 focus:border-stone-500"
         />
       ) : (
         <p className="text-[13px] leading-relaxed text-stone-500">
@@ -97,14 +97,14 @@ export function AccountForm({ disabled, onSubmit }: AccountFormProps) {
       )}
 
       {error ? (
-        <p className="text-[13px] text-red-400/90">{error}</p>
+        <p className="text-[13px] text-red-600/90">{error}</p>
       ) : null}
 
       <div className="flex justify-end">
         <button
           type="submit"
           disabled={disabled}
-          className="rounded-full bg-stone-100 px-6 py-2.5 text-[14px] font-medium text-stone-950 transition enabled:hover:bg-white disabled:opacity-40"
+          className="rounded-full bg-stone-900 px-6 py-2.5 text-[14px] font-medium text-stone-50 transition enabled:hover:bg-[#0b152a] disabled:opacity-40"
         >
           Create account
         </button>

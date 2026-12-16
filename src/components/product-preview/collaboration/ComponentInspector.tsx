@@ -93,9 +93,9 @@ export function ComponentInspector({
   ];
 
   return (
-    <aside className="flex h-full flex-col rounded-2xl border border-white/[0.08] bg-[#0e1118]/95">
-      <div className="border-b border-white/[0.08] p-4">
-        <p className="text-[11px] uppercase tracking-[0.16em] text-[#a855f7]">
+    <aside className="flex h-full flex-col rounded-2xl border border-[#0b152a]/[0.08] bg-[#ffffff]/95">
+      <div className="border-b border-[#0b152a]/[0.08] p-4">
+        <p className="text-[11px] uppercase tracking-[0.16em] text-[#3330b9]">
           Collaboration
         </p>
         <div className="mt-2 flex flex-wrap gap-1">
@@ -106,8 +106,8 @@ export function ComponentInspector({
               onClick={() => onSelectReviewer(r.id)}
               className={`rounded-full px-2.5 py-1 text-[10px] ${
                 collab.activeReviewerId === r.id
-                  ? "bg-[#a855f7] text-white"
-                  : "border border-white/10 text-[#9b98a8]"
+                  ? "bg-[#3330b9] text-white"
+                  : "border border-[#0b152a]/10 text-[#5a6479]"
               }`}
             >
               {r.name} · {r.role}
@@ -125,7 +125,7 @@ export function ComponentInspector({
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-1 border-b border-white/[0.08] p-2">
+      <div className="flex flex-wrap gap-1 border-b border-[#0b152a]/[0.08] p-2">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -133,8 +133,8 @@ export function ComponentInspector({
             onClick={() => setTab(t.id)}
             className={`rounded-full px-2.5 py-1 text-[11px] ${
               tab === t.id
-                ? "bg-white text-black"
-                : "text-[#9b98a8] hover:text-white"
+                ? "bg-[#0b152a] text-white"
+                : "text-[#5a6479] hover:text-[var(--fg-1)]"
             }`}
           >
             {t.label}
@@ -144,7 +144,7 @@ export function ComponentInspector({
 
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
         {!selected && tab !== "suggestions" && tab !== "report" ? (
-          <p className="text-[13px] text-[#9b98a8]">
+          <p className="text-[13px] text-[#5a6479]">
             Click any component in the product to inspect and comment — like Figma,
             but AI applies the change.
           </p>
@@ -153,8 +153,8 @@ export function ComponentInspector({
         {tab === "inspect" && selected ? (
           <div className="space-y-3 text-[12px]">
             <div>
-              <p className="text-[15px] font-semibold text-white">{selected.name}</p>
-              <p className="mt-1 text-[#9b98a8]">{selected.purpose}</p>
+              <p className="text-[15px] font-semibold text-[var(--fg-1)]">{selected.name}</p>
+              <p className="mt-1 text-[#5a6479]">{selected.purpose}</p>
             </div>
             <dl className="space-y-2">
               <Row label="Kind" value={selected.kind} />
@@ -175,10 +175,10 @@ export function ComponentInspector({
               </GhostButton>
             </div>
             {changes[0] ? (
-              <div className="rounded-xl border border-white/[0.08] p-3">
+              <div className="rounded-xl border border-[#0b152a]/[0.08] p-3">
                 <p className="text-[11px] text-[#6b7280]">Latest change</p>
-                <p className="mt-1 text-white">{changes[0].aiSummary}</p>
-                <p className="mt-1 text-[#9b98a8]">{changes[0].status}</p>
+                <p className="mt-1 text-[var(--fg-1)]">{changes[0].aiSummary}</p>
+                <p className="mt-1 text-[#5a6479]">{changes[0].status}</p>
                 {changes[0].status === "customer_review" ? (
                   <div className="mt-2 flex gap-2">
                     <PrimaryButton
@@ -217,7 +217,7 @@ export function ComponentInspector({
                   type="button"
                   onClick={() => setKind(k)}
                   className={`rounded-full px-2 py-1 text-[10px] capitalize ${
-                    kind === k ? "bg-[#a855f7] text-white" : "border border-white/10 text-[#9b98a8]"
+                    kind === k ? "bg-[#3330b9] text-white" : "border border-[#0b152a]/10 text-[#5a6479]"
                   }`}
                 >
                   {k}
@@ -254,7 +254,7 @@ export function ComponentInspector({
                         ? "Describe your annotation…"
                         : "e.g. Make this larger / Move to the top"
                 }
-                className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-[13px] text-white outline-none"
+                className="w-full rounded-xl border border-[#0b152a]/[0.08] bg-[#0b152a]/[0.03] px-3 py-2 text-[13px] text-[var(--fg-1)] outline-none"
               />
             )}
             {kind === "drawing" ? (
@@ -271,7 +271,7 @@ export function ComponentInspector({
                       }),
                     );
                   }}
-                  className="rounded-full border border-white/10 px-3 py-1 text-[11px] text-[#c4c2d0]"
+                  className="rounded-full border border-[#0b152a]/10 px-3 py-1 text-[11px] text-[#3a4660]"
                 >
                   {drawing ? "Annotation captured" : "Capture drawing annotation"}
                 </button>
@@ -290,8 +290,8 @@ export function ComponentInspector({
                   onClick={() => setPriority(p)}
                   className={`rounded-full px-2 py-1 text-[10px] capitalize ${
                     priority === p
-                      ? "bg-white text-black"
-                      : "border border-white/10 text-[#9b98a8]"
+                      ? "bg-[#0b152a] text-white"
+                      : "border border-[#0b152a]/10 text-[#5a6479]"
                   }`}
                 >
                   {p}
@@ -330,10 +330,10 @@ export function ComponentInspector({
               {comments.map((c) => (
                 <li
                   key={c.id}
-                  className="rounded-xl border border-white/[0.08] p-3 text-[12px]"
+                  className="rounded-xl border border-[#0b152a]/[0.08] p-3 text-[12px]"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-white">
+                    <span className="text-[var(--fg-1)]">
                       {c.authorName} · {c.kind}
                     </span>
                     <StatusPill
@@ -341,14 +341,14 @@ export function ComponentInspector({
                       tone={c.status === "open" ? "warn" : "ok"}
                     />
                   </div>
-                  <p className="mt-1 text-[#c4c2d0]">
+                  <p className="mt-1 text-[#3a4660]">
                     {c.emoji ? `${c.emoji} ` : ""}
                     {c.body}
                   </p>
                   {c.status === "open" ? (
                     <button
                       type="button"
-                      className="mt-2 text-[11px] text-[#a855f7]"
+                      className="mt-2 text-[11px] text-[#3330b9]"
                       onClick={() => onResolveComment(c.id)}
                     >
                       Resolve
@@ -363,17 +363,17 @@ export function ComponentInspector({
         {tab === "history" && selected ? (
           <ul className="space-y-2 text-[12px]">
             {versions.length === 0 ? (
-              <li className="text-[#9b98a8]">No versions yet for this component.</li>
+              <li className="text-[#5a6479]">No versions yet for this component.</li>
             ) : (
               versions.map((v) => (
                 <li
                   key={v.id}
-                  className="rounded-xl border border-white/[0.08] p-3"
+                  className="rounded-xl border border-[#0b152a]/[0.08] p-3"
                 >
-                  <p className="font-medium text-white">
+                  <p className="font-medium text-[var(--fg-1)]">
                     {v.label} · {v.authorName}
                   </p>
-                  <p className="mt-1 text-[#9b98a8]">{v.summary}</p>
+                  <p className="mt-1 text-[#5a6479]">{v.summary}</p>
                   <p className="mt-1 text-[10px] text-[#6b7280]">
                     {new Date(v.createdAt).toLocaleString()}
                   </p>
@@ -386,17 +386,17 @@ export function ComponentInspector({
         {tab === "diff" && selected ? (
           <div className="space-y-3 text-[12px]">
             {diffs.length === 0 ? (
-              <p className="text-[#9b98a8]">No diffs yet — ask AI to patch this component.</p>
+              <p className="text-[#5a6479]">No diffs yet — ask AI to patch this component.</p>
             ) : (
               diffs.map((d) => (
                 <div
                   key={d.id}
-                  className="grid gap-2 rounded-xl border border-white/[0.08] p-3 sm:grid-cols-2"
+                  className="grid gap-2 rounded-xl border border-[#0b152a]/[0.08] p-3 sm:grid-cols-2"
                 >
                   <div>
                     <p className="text-[11px] text-[#6b7280]">Before</p>
-                    <p className="text-white">{d.beforeLabel}</p>
-                    <ul className="mt-2 text-rose-300">
+                    <p className="text-[var(--fg-1)]">{d.beforeLabel}</p>
+                    <ul className="mt-2 text-rose-700">
                       {d.removed.map((x) => (
                         <li key={x}>- {x}</li>
                       ))}
@@ -407,13 +407,13 @@ export function ComponentInspector({
                   </div>
                   <div>
                     <p className="text-[11px] text-[#6b7280]">After</p>
-                    <p className="text-white">{d.afterLabel}</p>
-                    <ul className="mt-2 text-emerald-300">
+                    <p className="text-[var(--fg-1)]">{d.afterLabel}</p>
+                    <ul className="mt-2 text-emerald-700">
                       {d.added.map((x) => (
                         <li key={x}>+ {x}</li>
                       ))}
                       {d.modified.map((x) => (
-                        <li key={`m-${x}`} className="text-amber-200">
+                        <li key={`m-${x}`} className="text-amber-800">
                           ~ {x}
                         </li>
                       ))}
@@ -430,10 +430,10 @@ export function ComponentInspector({
             {collab.suggestions.map((s) => (
               <li
                 key={s.id}
-                className="rounded-xl border border-white/[0.08] p-3"
+                className="rounded-xl border border-[#0b152a]/[0.08] p-3"
               >
-                <p className="font-medium text-white">{s.title}</p>
-                <p className="mt-1 text-[#9b98a8]">{s.detail}</p>
+                <p className="font-medium text-[var(--fg-1)]">{s.title}</p>
+                <p className="mt-1 text-[#5a6479]">{s.detail}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <StatusPill label={s.status} tone="neutral" />
                   {s.status === "open" ? (
@@ -475,7 +475,7 @@ export function ComponentInspector({
             <p className="text-[11px] uppercase tracking-[0.14em] text-[#6b7280]">
               Timeline
             </p>
-            <ul className="space-y-1 text-[#c4c2d0]">
+            <ul className="space-y-1 text-[#3a4660]">
               {report.timeline.map((t, i) => (
                 <li key={`${t.at}-${i}`}>
                   <span className="text-[#6b7280]">
@@ -490,7 +490,7 @@ export function ComponentInspector({
                 <p className="text-[11px] uppercase tracking-[0.14em] text-[#6b7280]">
                   Learned preferences
                 </p>
-                <ul className="space-y-1 text-[#9b98a8]">
+                <ul className="space-y-1 text-[#5a6479]">
                   {collab.preferences.slice(0, 12).map((p) => (
                     <li key={p.id}>
                       [{p.source}] {p.kind}: {p.value}
@@ -510,16 +510,16 @@ function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-3">
       <dt className="text-[#6b7280]">{label}</dt>
-      <dd className="text-right text-[#c4c2d0]">{value}</dd>
+      <dd className="text-right text-[#3a4660]">{value}</dd>
     </div>
   );
 }
 
 function Metric({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-xl border border-white/[0.08] p-3">
+    <div className="rounded-xl border border-[#0b152a]/[0.08] p-3">
       <p className="text-[10px] text-[#6b7280]">{label}</p>
-      <p className="mt-1 text-[1.25rem] font-semibold text-white">{value}</p>
+      <p className="mt-1 text-[1.25rem] font-semibold text-[var(--fg-1)]">{value}</p>
     </div>
   );
 }

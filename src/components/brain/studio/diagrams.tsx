@@ -31,14 +31,14 @@ export function ArchitectureFlow({ nodes }: { nodes: FlowNode[] }) {
                 width="160"
                 height="40"
                 rx="12"
-                fill="#111111"
-                stroke="rgba(255,255,255,0.08)"
+                fill="#ffffff"
+                stroke="rgba(11,21,42,0.08)"
               />
               <text
                 x="120"
                 y={y + 8}
                 textAnchor="middle"
-                fill="#f5f5f4"
+                fill="#0b152a"
                 fontSize="12"
                 fontFamily="ui-sans-serif, system-ui"
               >
@@ -104,10 +104,10 @@ export function ErDiagram({
                 width="160"
                 height="96"
                 rx="14"
-                fill="#111111"
-                stroke="rgba(255,255,255,0.08)"
+                fill="#ffffff"
+                stroke="rgba(11,21,42,0.08)"
               />
-              <text x={x + 16} y="48" fill="#f5f5f4" fontSize="12">
+              <text x={x + 16} y="48" fill="#0b152a" fontSize="12">
                 {table.name}
               </text>
               {table.columns.slice(0, 3).map((column, cIndex) => (
@@ -115,7 +115,7 @@ export function ErDiagram({
                   key={column.name}
                   x={x + 16}
                   y={70 + cIndex * 14}
-                  fill="#a8a29e"
+                  fill="#5a6479"
                   fontSize="10"
                 >
                   {column.name}: {column.type}
@@ -162,12 +162,12 @@ export function GanttTimeline({
       {positioned.map((phase) => (
         <div key={phase.name}>
           <div className="mb-2 flex items-center justify-between gap-3 text-[13px]">
-            <p className="text-stone-200">{phase.name}</p>
+            <p className="text-stone-800">{phase.name}</p>
             <p className="text-stone-500">{phase.durationWeeks}w</p>
           </div>
-          <div className="relative h-9 overflow-hidden rounded-full bg-white/[0.04]">
+          <div className="relative h-9 overflow-hidden rounded-full bg-[#0b152a]/[0.04]">
             <div
-              className="absolute inset-y-1 rounded-full bg-stone-200/90"
+              className="absolute inset-y-1 rounded-full bg-stone-800/90"
               style={{
                 left: `${phase.left}%`,
                 width: `${Math.max(phase.width, 8)}%`,

@@ -18,7 +18,7 @@ export function BlueprintSection({
 }: BlueprintSectionProps) {
   return (
     <motion.section
-      className="border-t border-white/[0.06] py-12 sm:py-16"
+      className="border-t border-[#0b152a]/[0.06] py-12 sm:py-16"
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
@@ -27,10 +27,10 @@ export function BlueprintSection({
       <p className="mb-3 text-[12px] uppercase tracking-[0.18em] text-stone-500">
         {eyebrow}
       </p>
-      <h2 className="font-display text-[clamp(1.75rem,4vw,2.35rem)] tracking-[-0.03em] text-stone-50">
+      <h2 className="font-display text-[clamp(1.75rem,4vw,2.35rem)] tracking-[-0.03em] text-stone-950">
         {title}
       </h2>
-      <div className="mt-8 space-y-6 text-[15px] leading-relaxed text-stone-300">
+      <div className="mt-8 space-y-6 text-[15px] leading-relaxed text-stone-700">
         {children}
       </div>
     </motion.section>
@@ -49,7 +49,7 @@ export function Field({
       <p className="mb-2 text-[12px] uppercase tracking-[0.14em] text-stone-500">
         {label}
       </p>
-      <div className="text-stone-200">{children}</div>
+      <div className="text-stone-800">{children}</div>
     </div>
   );
 }
@@ -73,7 +73,7 @@ export function ChipRow({ items }: { items: string[] }) {
       {items.map((item) => (
         <span
           key={item}
-          className="rounded-full bg-stone-900/80 px-3 py-1.5 text-[13px] text-stone-300 ring-1 ring-white/10"
+          className="rounded-full bg-stone-100/80 px-3 py-1.5 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
         >
           {item}
         </span>

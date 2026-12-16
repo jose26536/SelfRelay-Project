@@ -16,7 +16,7 @@ function raw(value: unknown) {
   return { provenance: "raw" as const, value };
 }
 
-const UA = "NORO-Data/1.0 (https://n0ro.com/data; ECB statistics client)";
+const UA = "SelfRelay-Data/1.0 (https://selfrelay.com/data; ECB statistics client)";
 const DAILY = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml";
 
 export function createEcbXmlProvider(opts?: { fetchImpl?: FetchLike }): DataProvider {
@@ -32,7 +32,7 @@ export function createEcbXmlProvider(opts?: { fetchImpl?: FetchLike }): DataProv
       return action === "latest" || action === "convert";
     },
     estimateCost() {
-      return money(0.00001, "Official ECB XML; NORO egress");
+      return money(0.00001, "Official ECB XML; SelfRelay egress");
     },
     async fetch(input): Promise<ProviderFetchResult> {
       requests += 1;

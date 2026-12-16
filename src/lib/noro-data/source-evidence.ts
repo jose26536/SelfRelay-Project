@@ -192,7 +192,7 @@ const FOCUS_DISPLAY: Record<string, string> = {
   meta_threads: "Meta (Threads)",
   apollo: "Apollo",
   coresignal: "Coresignal",
-  "noro-fetch": "NORO web collector",
+  "noro-fetch": "SelfRelay web collector",
   "frankfurter-ecb": "ECB / Frankfurter",
 };
 
@@ -216,7 +216,7 @@ const FOCUS_META: Record<
     dataClasses: ["domain"],
   },
   "noro-fetch": {
-    name: "NORO web collector",
+    name: "SelfRelay web collector",
     why: "Customer-directed fetch. Not a page corpus.",
     dataClasses: ["domain"],
   },
@@ -225,7 +225,7 @@ const FOCUS_META: Record<
   youtube: { name: "YouTube", why: "Not proven as a live company-graph source in this revision.", dataClasses: ["video"] },
   brave: {
     name: "Brave Search",
-    why: "Brave ToS forbid redistribute/resell of search results. Not wired as a NORO corpus source. NOT PROVEN.",
+    why: "Brave ToS forbid redistribute/resell of search results. Not wired as a SelfRelay corpus source. NOT PROVEN.",
     dataClasses: ["web.search"],
   },
   news: {

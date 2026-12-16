@@ -14,8 +14,8 @@ import { NORO_PRODUCTS } from "./products";
 import { createMemoryStore } from "./store";
 import { issueDataSession, parseDataSession, sessionCookieOptions } from "./account-auth";
 
-describe("NORO AI-native product architecture", () => {
-  it("keeps exactly three products and no Ask NORO product", () => {
+describe("SelfRelay AI-native product architecture", () => {
+  it("keeps exactly three products and no Ask SelfRelay product", () => {
     assert.deepEqual(
       NORO_PRODUCTS.map((p) => p.id),
       ["api", "leads", "intelligence"],

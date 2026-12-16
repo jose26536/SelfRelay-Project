@@ -13,7 +13,7 @@ import { normalizePrismaDatabaseUrl } from "../src/lib/noro-data/database-url";
 const proofRoot = process.env.NORO_DATA_ROOT || "/tmp";
 const statePath = `${proofRoot}/noro-billing-test-proof.json`;
 const proofPath = `${proofRoot}/noro-billing-test-results.json`;
-const origin = "https://n0ro.com";
+const origin = "https://selfrelay.com";
 if (!/^(sk|rk)_test_/.test(process.env.STRIPE_SECRET_KEY ?? "")) throw new Error("TEST_KEY_REQUIRED");
 if (/^(true|1|yes)$/i.test(process.env.NORO_STRIPE_LIVE_CHECKOUT_ENABLED ?? "")) throw new Error("LIVE_CHECKOUT_MUST_REMAIN_OFF");
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
@@ -54,7 +54,7 @@ async function main() {
   if (action === "prepare") {
     assert.ok(!fs.existsSync(statePath), "PROOF_ALREADY_PREPARED");
     const a = await signup(); const b = await signup(); prove("SIGNUP", true);
-    const clock = await stripe.testHelpers.testClocks.create({ frozen_time: Math.floor(Date.now() / 1000), name: "NORO billing hardening TEST proof" });
+    const clock = await stripe.testHelpers.testClocks.create({ frozen_time: Math.floor(Date.now() / 1000), name: "SelfRelay billing hardening TEST proof" });
     const customer = await stripe.customers.create({ test_clock: clock.id, metadata: { noro_account_id: a.accountId, noro_audit: "billing_test_proof" } });
     assert.equal(customer.livemode, false);
     await bindBillingCustomer(a.accountId, "test", customer.id);

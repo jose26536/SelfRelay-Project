@@ -383,7 +383,7 @@ describe("marketplace vertical slice service", () => {
           represents: "French B2B company directory",
           origin: "Internal CRM export",
           hasShareSellRights: true,
-          licenceName: "N0RO commercial v1",
+          licenceName: "SelfRelay commercial v1",
           apiConnectionRequested: false,
         },
       },
@@ -420,7 +420,7 @@ describe("marketplace vertical slice service", () => {
         priceCents: 10000,
         pricingModel: "subscription",
         deliveryModes: ["csv_download", "api"],
-        licenceName: "N0RO commercial v1",
+        licenceName: "SelfRelay commercial v1",
       },
       r,
     );

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { billingStatus, stripeMode } from "./billing";
 import { createMemoryStore } from "./store";
 
-describe("NORO Data billing", () => {
+describe("SelfRelay Data billing", () => {
   it("refuses to pretend Stripe is live when unconfigured", () => {
     const prev = process.env.STRIPE_SECRET_KEY;
     delete process.env.STRIPE_SECRET_KEY;

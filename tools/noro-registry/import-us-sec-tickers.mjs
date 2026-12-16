@@ -3,7 +3,7 @@
  * Import SEC company_tickers.json into NoroRegistryCompany (sourceCode=us_sec).
  * Scratch DB only.
  *
- *   SEC_USER_AGENT='NORO Registry Importer (contact@example.com)' \
+ *   SEC_USER_AGENT='SelfRelay Registry Importer (contact@example.com)' \
  *   REGISTRY_DATABASE_URL=… node tools/noro-registry/import-us-sec-tickers.mjs
  *   node tools/noro-registry/import-us-sec-tickers.mjs --file=./fixtures/sec-tickers-sample.json
  */

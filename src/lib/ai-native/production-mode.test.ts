@@ -31,8 +31,8 @@ test("ledger root allowlist accepts /data/ai-native and local tmp only", async (
 test("originAllowed requires same-origin browser posts", () => {
   assert.equal(originAllowed("LOCAL", new Headers({ host: "127.0.0.1:3252", origin: "http://127.0.0.1:3252" })), true);
   assert.equal(originAllowed("LOCAL", new Headers({ host: "127.0.0.1:3252", origin: "https://evil.example" })), false);
-  assert.equal(originAllowed("PRODUCTION", new Headers({ host: "n0ro.com", origin: "https://n0ro.com", "sec-fetch-site": "same-origin" })), true);
-  assert.equal(originAllowed("PRODUCTION", new Headers({ host: "n0ro.com", origin: "https://evil.example" })), false);
+  assert.equal(originAllowed("PRODUCTION", new Headers({ host: "selfrelay.com", origin: "https://selfrelay.com", "sec-fetch-site": "same-origin" })), true);
+  assert.equal(originAllowed("PRODUCTION", new Headers({ host: "selfrelay.com", origin: "https://evil.example" })), false);
 });
 
 test("storage_low fails closed when free space is below the production headroom", async () => {

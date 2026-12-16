@@ -7,7 +7,7 @@ export function signalFacts(explanation: Explanation): EvidenceFact[] {
   return explanation.whatChanged.slice(0, 20).map((text, i) => ({
     id: `signal:fact:${i}`,
     kind: "SIGNAL_FACT" as const,
-    source: explanation.evidenceReferences[0] ?? "NORO commerce signal",
+    source: explanation.evidenceReferences[0] ?? "SelfRelay commerce signal",
     text,
   }));
 }

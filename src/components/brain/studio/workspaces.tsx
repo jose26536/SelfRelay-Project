@@ -77,18 +77,18 @@ export function BusinessWorkspace({ blueprint }: { blueprint: BlueprintPayload }
       </div>
       <StudioCard>
         <PanelTitle title="Executive summary" />
-        <p className="text-[15px] leading-relaxed text-stone-300">
+        <p className="text-[15px] leading-relaxed text-stone-700">
           {business.businessSummary}
         </p>
       </StudioCard>
       <div className="grid gap-4 lg:grid-cols-2">
         <StudioCard>
           <PanelTitle title="Problem" />
-          <p className="text-[15px] leading-relaxed text-stone-300">{business.problem}</p>
+          <p className="text-[15px] leading-relaxed text-stone-700">{business.problem}</p>
         </StudioCard>
         <StudioCard>
           <PanelTitle title="Solution" />
-          <p className="text-[15px] leading-relaxed text-stone-300">{business.solution}</p>
+          <p className="text-[15px] leading-relaxed text-stone-700">{business.solution}</p>
         </StudioCard>
       </div>
       <StudioCard>
@@ -97,7 +97,7 @@ export function BusinessWorkspace({ blueprint }: { blueprint: BlueprintPayload }
           {business.targetCustomers.map((item) => (
             <span
               key={item}
-              className="rounded-full bg-white/[0.04] px-3 py-1.5 text-[13px] text-stone-300 ring-1 ring-white/10"
+              className="rounded-full bg-[#0b152a]/[0.04] px-3 py-1.5 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
             >
               {item}
             </span>
@@ -107,13 +107,13 @@ export function BusinessWorkspace({ blueprint }: { blueprint: BlueprintPayload }
       <div className="grid gap-4 lg:grid-cols-2">
         <StudioCard>
           <PanelTitle title="Business model" />
-          <p className="text-[15px] leading-relaxed text-stone-300">
+          <p className="text-[15px] leading-relaxed text-stone-700">
             {business.businessModel}
           </p>
         </StudioCard>
         <StudioCard>
           <PanelTitle title="Market opportunity" />
-          <p className="text-[15px] leading-relaxed text-stone-300">
+          <p className="text-[15px] leading-relaxed text-stone-700">
             {business.marketOpportunity}
           </p>
         </StudioCard>
@@ -123,7 +123,7 @@ export function BusinessWorkspace({ blueprint }: { blueprint: BlueprintPayload }
           <PanelTitle title="Business risks" />
           <ul className="space-y-2">
             {business.risks.map((risk) => (
-              <li key={risk} className="flex gap-3 text-[14px] text-stone-300">
+              <li key={risk} className="flex gap-3 text-[14px] text-stone-700">
                 <span className="mt-2 h-1 w-1 rounded-full bg-stone-500" />
                 {risk}
               </li>
@@ -134,7 +134,7 @@ export function BusinessWorkspace({ blueprint }: { blueprint: BlueprintPayload }
           <PanelTitle title="Recommendations" />
           <ul className="space-y-2">
             {business.recommendations.map((item) => (
-              <li key={item} className="flex gap-3 text-[14px] text-stone-300">
+              <li key={item} className="flex gap-3 text-[14px] text-stone-700">
                 <span className="mt-2 h-1 w-1 rounded-full bg-stone-500" />
                 {item}
               </li>
@@ -161,22 +161,22 @@ export function ProductWorkspace({ blueprint }: { blueprint: BlueprintPayload })
         {features.map((feature) => (
           <StudioCard key={feature.name}>
             <div className="mb-3 flex items-center justify-between gap-3">
-              <p className="text-[15px] text-stone-100">{feature.name}</p>
+              <p className="text-[15px] text-stone-900">{feature.name}</p>
               <PriorityBadge priority={feature.priority} />
             </div>
-            <p className="text-[14px] leading-relaxed text-stone-400">
+            <p className="text-[14px] leading-relaxed text-stone-600">
               {feature.description}
             </p>
-            <div className="mt-4 flex flex-wrap gap-2 text-[12px] text-[#9b98a8]">
-              <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1">
+            <div className="mt-4 flex flex-wrap gap-2 text-[12px] text-[#5a6479]">
+              <span className="rounded-full border border-[#0b152a]/[0.08] bg-[#0b152a]/[0.03] px-2.5 py-1">
                 Priority {feature.priority}
               </span>
               {feature.priority === "P2" ? (
-                <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1">
+                <span className="rounded-full border border-[#0b152a]/[0.08] bg-[#0b152a]/[0.03] px-2.5 py-1">
                   Deferred to v1.1+
                 </span>
               ) : (
-                <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1">
+                <span className="rounded-full border border-[#0b152a]/[0.08] bg-[#0b152a]/[0.03] px-2.5 py-1">
                   Planned for v1
                 </span>
               )}
@@ -188,8 +188,8 @@ export function ProductWorkspace({ blueprint }: { blueprint: BlueprintPayload })
         <PanelTitle title="User roles" />
         <div className="grid gap-4 sm:grid-cols-3">
           {roles.map((role) => (
-            <div key={role.role} className="rounded-xl bg-white/[0.03] p-4">
-              <p className="text-stone-100">{role.role}</p>
+            <div key={role.role} className="rounded-xl bg-[#0b152a]/[0.03] p-4">
+              <p className="text-stone-900">{role.role}</p>
               <p className="mt-2 text-[12px] leading-relaxed text-stone-500">
                 {role.permissions.join(" · ")}
               </p>
@@ -212,11 +212,11 @@ export function UxWorkspace({ blueprint }: { blueprint: BlueprintPayload }) {
         <div className="flex flex-wrap gap-3">
           {product.applicationPages.map((page, index) => (
             <div key={page.name} className="flex items-center gap-3">
-              <div className="rounded-xl bg-white/[0.04] px-4 py-3 ring-1 ring-white/10">
-                <p className="text-[13px] text-stone-100">{page.name}</p>
+              <div className="rounded-xl bg-[#0b152a]/[0.04] px-4 py-3 ring-1 ring-[#0b152a]/10">
+                <p className="text-[13px] text-stone-900">{page.name}</p>
               </div>
               {index < product.applicationPages.length - 1 ? (
-                <span className="text-stone-600">→</span>
+                <span className="text-stone-400">→</span>
               ) : null}
             </div>
           ))}
@@ -229,13 +229,13 @@ export function UxWorkspace({ blueprint }: { blueprint: BlueprintPayload }) {
           {product.navigationStructure.map((nav) => (
             <div
               key={nav.label}
-              className="flex flex-wrap items-center gap-2 rounded-xl bg-white/[0.03] px-4 py-3"
+              className="flex flex-wrap items-center gap-2 rounded-xl bg-[#0b152a]/[0.03] px-4 py-3"
             >
-              <span className="text-[14px] text-stone-100">{nav.label}</span>
+              <span className="text-[14px] text-stone-900">{nav.label}</span>
               {(nav.children ?? []).map((child) => (
                 <span
                   key={child}
-                  className="rounded-full bg-stone-900 px-2.5 py-1 text-[12px] text-stone-400 ring-1 ring-white/10"
+                  className="rounded-full bg-stone-100 px-2.5 py-1 text-[12px] text-stone-600 ring-1 ring-[#0b152a]/10"
                 >
                   {child}
                 </span>
@@ -248,22 +248,22 @@ export function UxWorkspace({ blueprint }: { blueprint: BlueprintPayload }) {
       <div className="grid gap-4 lg:grid-cols-2">
         {product.applicationPages.map((page) => (
           <StudioCard key={page.name}>
-            <p className="text-[15px] text-stone-100">{page.name}</p>
-            <p className="mt-2 text-[14px] text-stone-400">{page.purpose}</p>
+            <p className="text-[15px] text-stone-900">{page.name}</p>
+            <p className="mt-2 text-[14px] text-stone-600">{page.purpose}</p>
             <div className="mt-4 space-y-2 text-[12px]">
               <p className="text-stone-500">Primary actions</p>
               <div className="flex flex-wrap gap-2">
                 {page.primaryActions.map((action) => (
                   <span
                     key={action}
-                    className="rounded-full bg-stone-100 px-2.5 py-1 text-stone-950"
+                    className="rounded-full bg-stone-900 px-2.5 py-1 text-stone-50"
                   >
                     {action}
                   </span>
                 ))}
               </div>
               <p className="pt-2 text-stone-500">Empty state</p>
-              <p className="text-stone-400">
+              <p className="text-stone-600">
                 Guide the user toward “{page.primaryActions[0] ?? "Get started"}”
                 with a single calm prompt.
               </p>
@@ -276,7 +276,7 @@ export function UxWorkspace({ blueprint }: { blueprint: BlueprintPayload }) {
         <PanelTitle title="UX recommendations" />
         <ul className="space-y-2">
           {product.uxRecommendations.map((item) => (
-            <li key={item} className="flex gap-3 text-[14px] text-stone-300">
+            <li key={item} className="flex gap-3 text-[14px] text-stone-700">
               <span className="mt-2 h-1 w-1 rounded-full bg-stone-500" />
               {item}
             </li>
@@ -336,32 +336,32 @@ export function ArchitectureWorkspace({
       <div className="grid gap-4 md:grid-cols-2">
         <StudioCard>
           <PanelTitle title="Authentication" />
-          <p className="text-[14px] leading-relaxed text-stone-300">
+          <p className="text-[14px] leading-relaxed text-stone-700">
             {architecture.authentication}
           </p>
         </StudioCard>
         <StudioCard>
           <PanelTitle title="Payments" />
-          <p className="text-[14px] leading-relaxed text-stone-300">
+          <p className="text-[14px] leading-relaxed text-stone-700">
             {architecture.payments}
           </p>
         </StudioCard>
         <StudioCard>
           <PanelTitle title="Storage" />
-          <p className="text-[14px] leading-relaxed text-stone-300">
+          <p className="text-[14px] leading-relaxed text-stone-700">
             {architecture.storage}
           </p>
         </StudioCard>
         <StudioCard>
           <PanelTitle title="Notifications" />
-          <p className="text-[14px] leading-relaxed text-stone-300">
+          <p className="text-[14px] leading-relaxed text-stone-700">
             {architecture.notifications}
           </p>
         </StudioCard>
       </div>
       <StudioCard>
         <PanelTitle title="Folder structure" />
-        <pre className="overflow-x-auto rounded-xl bg-black/40 p-4 font-mono text-[12px] leading-relaxed text-stone-400">
+        <pre className="overflow-x-auto rounded-xl bg-[#0b152a]/[0.04] p-4 font-mono text-[12px] leading-relaxed text-stone-600">
           {architecture.folderStructure.join("\n")}
         </pre>
       </StudioCard>
@@ -407,7 +407,7 @@ export function DatabaseWorkspace({ blueprint }: { blueprint: BlueprintPayload }
       <div className="grid gap-4 lg:grid-cols-2">
         {database.tables.map((table) => (
           <StudioCard key={table.name}>
-            <p className="font-mono text-[14px] text-stone-100">{table.name}</p>
+            <p className="font-mono text-[14px] text-stone-900">{table.name}</p>
             <p className="mt-1 text-[13px] text-stone-500">{table.purpose}</p>
             <div className="mt-4 space-y-1">
               {table.columns.map((column) => (
@@ -415,8 +415,8 @@ export function DatabaseWorkspace({ blueprint }: { blueprint: BlueprintPayload }
                   key={column.name}
                   className="flex justify-between gap-3 text-[12px]"
                 >
-                  <span className="text-stone-300">{column.name}</span>
-                  <span className="text-stone-600">
+                  <span className="text-stone-700">{column.name}</span>
+                  <span className="text-stone-400">
                     {column.type}
                     {column.notes ? ` · ${column.notes}` : ""}
                   </span>
@@ -459,9 +459,9 @@ export function ApiWorkspace({ blueprint }: { blueprint: BlueprintPayload }) {
           {Object.keys(modules).map((moduleName) => (
             <div
               key={moduleName}
-              className="rounded-xl bg-white/[0.04] px-4 py-3 ring-1 ring-white/10"
+              className="rounded-xl bg-[#0b152a]/[0.04] px-4 py-3 ring-1 ring-[#0b152a]/10"
             >
-              <p className="text-[13px] text-stone-100">{moduleName}</p>
+              <p className="text-[13px] text-stone-900">{moduleName}</p>
               <p className="mt-1 text-[11px] text-stone-500">
                 {modules[moduleName].length} endpoints
               </p>
@@ -481,12 +481,12 @@ export function ApiWorkspace({ blueprint }: { blueprint: BlueprintPayload }) {
               { id: "api", label: "Protected API" },
             ]}
           />
-          <p className="mt-4 text-[14px] text-stone-400">{api.authModel}</p>
+          <p className="mt-4 text-[14px] text-stone-600">{api.authModel}</p>
         </StudioCard>
         <StudioCard>
           <PanelTitle title="Contract" />
-          <p className="text-[14px] text-stone-300">{api.versioning}</p>
-          <p className="mt-3 text-[14px] text-stone-400">{api.errorStrategy}</p>
+          <p className="text-[14px] text-stone-700">{api.versioning}</p>
+          <p className="mt-3 text-[14px] text-stone-600">{api.errorStrategy}</p>
         </StudioCard>
       </div>
 
@@ -497,23 +497,23 @@ export function ApiWorkspace({ blueprint }: { blueprint: BlueprintPayload }) {
             {endpoints.map((endpoint) => (
               <div
                 key={`${endpoint.method}-${endpoint.path}`}
-                className="rounded-xl bg-black/30 px-4 py-3"
+                className="rounded-xl bg-[#0b152a]/[0.04] px-4 py-3"
               >
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="rounded-md bg-stone-100 px-2 py-0.5 font-mono text-[11px] text-stone-950">
+                  <span className="rounded-md bg-stone-900 px-2 py-0.5 font-mono text-[11px] text-stone-50">
                     {endpoint.method}
                   </span>
-                  <span className="font-mono text-[13px] text-stone-200">
+                  <span className="font-mono text-[13px] text-stone-800">
                     {endpoint.path}
                   </span>
                   <span className="text-[11px] text-stone-500">
                     {endpoint.auth ? "Auth required" : "Public"}
                   </span>
                 </div>
-                <p className="mt-2 text-[13px] text-stone-400">
+                <p className="mt-2 text-[13px] text-stone-600">
                   {endpoint.description}
                 </p>
-                <pre className="mt-3 overflow-x-auto rounded-lg bg-[#0a0a0a] p-3 font-mono text-[11px] text-stone-500">
+                <pre className="mt-3 overflow-x-auto rounded-lg bg-[#ffffff] p-3 font-mono text-[11px] text-stone-500">
 {`{
   "ok": true,
   "data": { "id": "…" }
@@ -555,7 +555,7 @@ export function RoadmapWorkspace({ blueprint }: { blueprint: BlueprintPayload })
                 className="flex items-start justify-between gap-3"
               >
                 <div>
-                  <p className="text-[14px] text-stone-100">
+                  <p className="text-[14px] text-stone-900">
                     {member.count}× {member.role}
                   </p>
                   <p className="text-[12px] text-stone-500">{member.focus}</p>
@@ -604,10 +604,10 @@ export function PricingWorkspace({ blueprint }: { blueprint: BlueprintPayload })
           {pricing.priceBreakdown.map((row) => (
             <div
               key={row.item}
-              className="flex items-center justify-between border-b border-white/[0.04] py-3 text-[14px]"
+              className="flex items-center justify-between border-b border-[#0b152a]/[0.04] py-3 text-[14px]"
             >
-              <span className="text-stone-300">{row.item}</span>
-              <span className="tabular-nums text-stone-100">
+              <span className="text-stone-700">{row.item}</span>
+              <span className="tabular-nums text-stone-900">
                 {money(row.amount, pricing.currency)}
               </span>
             </div>
@@ -619,12 +619,12 @@ export function PricingWorkspace({ blueprint }: { blueprint: BlueprintPayload })
         {scenarios.map((scenario, index) => (
           <StudioCard
             key={scenario.name}
-            className={index === 1 ? "ring-1 ring-stone-200/30" : ""}
+            className={index === 1 ? "ring-1 ring-stone-800/30" : ""}
           >
             <p className="text-[12px] uppercase tracking-[0.14em] text-stone-500">
               {scenario.name}
             </p>
-            <p className="mt-3 font-display text-[2rem] text-stone-50">
+            <p className="mt-3 font-display text-[2rem] text-stone-950">
               {money(scenario.amount, pricing.currency)}
             </p>
           </StudioCard>
@@ -661,7 +661,7 @@ function ChipList({ items }: { items: string[] }) {
       {items.map((item) => (
         <span
           key={item}
-          className="rounded-full bg-white/[0.04] px-3 py-1.5 text-[13px] text-stone-300 ring-1 ring-white/10"
+          className="rounded-full bg-[#0b152a]/[0.04] px-3 py-1.5 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
         >
           {item}
         </span>
@@ -674,7 +674,7 @@ function Bullet({ items }: { items: string[] }) {
   return (
     <ul className="space-y-2">
       {items.map((item) => (
-        <li key={item} className="flex gap-3 text-[14px] text-stone-300">
+        <li key={item} className="flex gap-3 text-[14px] text-stone-700">
           <span className="mt-2 h-1 w-1 rounded-full bg-stone-500" />
           {item}
         </li>
@@ -693,12 +693,12 @@ function ExportBlock({ title, content }: { title: string; content: string }) {
         <button
           type="button"
           onClick={() => void navigator.clipboard.writeText(content)}
-          className="rounded-full px-3 py-1 text-[11px] text-stone-300 ring-1 ring-white/10"
+          className="rounded-full px-3 py-1 text-[11px] text-stone-700 ring-1 ring-[#0b152a]/10"
         >
           Copy
         </button>
       </div>
-      <pre className="max-h-48 overflow-auto rounded-xl bg-black/40 p-3 font-mono text-[10px] leading-relaxed text-stone-500">
+      <pre className="max-h-48 overflow-auto rounded-xl bg-[#0b152a]/[0.04] p-3 font-mono text-[10px] leading-relaxed text-stone-500">
         {content}
       </pre>
     </StudioCard>

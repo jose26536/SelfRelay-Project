@@ -2,14 +2,14 @@ import { createHash } from "node:crypto";
 import { behaviorProduct, productForPath, type BehaviorName } from "./behavior-events";
 
 export function authProduct(next: string) {
-  const path = new URL(next, "https://n0ro.com");
+  const path = new URL(next, "https://selfrelay.com");
   return behaviorProduct(path.searchParams.get("product")) || productForPath(path.pathname) || undefined;
 }
 /** PKCE and product cookies are host-only. Keep auth on the same trusted public host. */
 export function authOrigin(incoming: string, configured: string) {
   const fallback = new URL(configured).origin;
   const url = new URL(incoming);
-  return url.origin === fallback || (url.protocol === "https:" && !url.port && ["n0ro.com", "www.n0ro.com"].includes(url.hostname)) ? url.origin : fallback;
+  return url.origin === fallback || (url.protocol === "https:" && !url.port && ["selfrelay.com", "www.selfrelay.com"].includes(url.hostname)) ? url.origin : fallback;
 }
 
 /** Canonicalize before PKCE issuance; Fly's internal request URL may be HTTP. */

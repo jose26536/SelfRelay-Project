@@ -15,7 +15,7 @@ function raw(value: unknown) {
   return { provenance: "raw" as const, value };
 }
 
-const UA = "NORO-Data/1.0 (https://n0ro.com/data; World Bank CC BY 4.0 client)";
+const UA = "SelfRelay-Data/1.0 (https://selfrelay.com/data; World Bank CC BY 4.0 client)";
 
 export function createWorldBankProvider(opts?: { fetchImpl?: FetchLike }): DataProvider {
   const fetchImpl = opts?.fetchImpl ?? fetch;
@@ -29,7 +29,7 @@ export function createWorldBankProvider(opts?: { fetchImpl?: FetchLike }): DataP
       return action === "indicator" || action === "search";
     },
     estimateCost() {
-      return money(0.00002, "World Bank Open Data; NORO egress");
+      return money(0.00002, "World Bank Open Data; SelfRelay egress");
     },
     async fetch(input): Promise<ProviderFetchResult> {
       requests += 1;

@@ -47,7 +47,7 @@ test('robots redirects validate HTTPS and every destination; absent robots are e
 });
 test('manual import requires account, operator, same origin, bounds and rate limit before detection', async () => {
   let calls = 0; const deps = { account: async () => 'one', operator: async () => true, rateLimit: async () => false, provider: { id:'fixture', detect: async () => { calls++; throw new Error('No evidence'); } }, registry: {} as never };
-  const req = (body = JSON.stringify(row), origin = 'https://n0ro.com') => new Request('https://n0ro.com/api?format=manual',{method:'POST',headers:{origin},body});
+  const req = (body = JSON.stringify(row), origin = 'https://selfrelay.com') => new Request('https://selfrelay.com/api?format=manual',{method:'POST',headers:{origin},body});
   assert.equal((await discoveryHttp(req(),{...deps,account:async()=>null})).status,401);
   assert.equal((await discoveryHttp(req(),{...deps,operator:async()=>false})).status,403);
   assert.equal((await discoveryHttp(req('{}','https://foreign.example'),deps)).status,403);

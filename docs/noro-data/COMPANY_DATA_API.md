@@ -6,7 +6,7 @@ Catalog endpoints are public (no auth).
 
 ## Customer path (minimum)
 
-1. Sign in via N0RO console / Google OAuth (`/auth/google` → product return).
+1. Sign in via SelfRelay console / Google OAuth (`/auth/google` → product return).
 2. Start an **API** launch trial (Stripe **test** mode until you authorize live checkout).
 3. Issue an API key from the console (`/data/api` → `issueKey` scopes include `company-data` or `*`).
 4. Call search:
@@ -68,12 +68,12 @@ Fetch one company by id.
 
 See `COMPANY_DATA_PRICING_DRAFT` in code: Starter $250 / Growth $500 / Scale $1500 / Enterprise from $599. Contractor Intelligence listing $299/mo — **purchase disabled**.
 
-## Product: N0RO Contractor Intelligence
+## Product: SelfRelay Contractor Intelligence
 
-- **Brand:** N0RO Contractor Intelligence  
+- **Brand:** SelfRelay Contractor Intelligence  
 - **Description:** A curated directory of active home improvement contractors, with business identity, address, and available business phone data.  
 - **List price:** $299/month (purchase disabled until source terms confirmed)  
-- **Claims:** N0RO does **not** independently verify every record and does **not** own the underlying source data.  
+- **Claims:** SelfRelay does **not** independently verify every record and does **not** own the underlying source data.  
 - **Legal notice:** API/UI responses include a required attribution/disclaimer and snapshot date under `legal`.
 
 ## Verify enrichment

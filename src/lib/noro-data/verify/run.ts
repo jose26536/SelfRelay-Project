@@ -157,7 +157,7 @@ function profileFromFlat(
     },
     sourcesUsed: secCik ? [GLEIF_SOURCE, SEC_SOURCE] : [GLEIF_SOURCE],
     disclaimer:
-      "Facts below come from official/open registries (primarily GLEIF). Parent links marked REPORTED_NOT_PROVEN mean GLEIF did not report a parent — NORO does not invent one.",
+      "Facts below come from official/open registries (primarily GLEIF). Parent links marked REPORTED_NOT_PROVEN mean GLEIF did not report a parent — SelfRelay does not invent one.",
   };
 }
 
@@ -168,7 +168,7 @@ async function lookupSecByName(
   try {
     const res = await fetchImpl("https://www.sec.gov/files/company_tickers.json", {
       headers: {
-        "user-agent": "NORO-Verify/1.0 (https://n0ro.com/verify; verify@n0ro.com)",
+        "user-agent": "SelfRelay-Verify/1.0 (https://selfrelay.com/verify; verify@selfrelay.com)",
         accept: "application/json",
       },
       signal: AbortSignal.timeout(15_000),
@@ -210,8 +210,8 @@ export function defaultVerifyUserAgent(env: NodeJS.ProcessEnv = process.env): st
   const contact = (env.NORO_GLEIF_CONTACT ?? env.NORO_VERIFY_CONTACT ?? "").trim();
   if (ua && contact) return `${ua} (${contact})`;
   if (ua) return ua;
-  if (contact) return `NORO-Verify/1.0 (${contact})`;
-  return "NORO-Verify/1.0 (https://n0ro.com/verify; verify@n0ro.com)";
+  if (contact) return `SelfRelay-Verify/1.0 (${contact})`;
+  return "SelfRelay-Verify/1.0 (https://selfrelay.com/verify; verify@selfrelay.com)";
 }
 
 export type VerifyRunInput = {

@@ -49,7 +49,7 @@ export const GitHubPackageView = memo(function GitHubPackageView({
   }
   if (!data) {
     return (
-      <div className="px-6 text-stone-400">{error ?? "Unavailable"}</div>
+      <div className="px-6 text-stone-600">{error ?? "Unavailable"}</div>
     );
   }
 
@@ -76,10 +76,10 @@ export const GitHubPackageView = memo(function GitHubPackageView({
         title="GitHub Package"
         description="Branch strategy, PR/issue templates, milestones, CI, CODEOWNERS — synchronized with Project Specification."
       />
-      {error ? <p className="mt-4 text-[13px] text-rose-400">{error}</p> : null}
+      {error ? <p className="mt-4 text-[13px] text-rose-600">{error}</p> : null}
       {blocked ? (
         <StudioCard className="mt-4">
-          <ul className="list-disc pl-5 text-[12px] text-amber-200">
+          <ul className="list-disc pl-5 text-[12px] text-amber-800">
             {data.blockingIssues.map((i) => (
               <li key={i}>{i}</li>
             ))}
@@ -90,7 +90,7 @@ export const GitHubPackageView = memo(function GitHubPackageView({
         type="button"
         disabled={busy || blocked}
         onClick={() => run(() => runGitHubPackageGenerator(projectId))}
-        className="mt-6 rounded-full bg-stone-100 px-4 py-2 text-[12px] font-medium text-stone-950 disabled:opacity-50"
+        className="mt-6 rounded-full bg-stone-900 px-4 py-2 text-[12px] font-medium text-stone-50 disabled:opacity-50"
       >
         Generate GitHub Package
       </button>
@@ -109,10 +109,10 @@ export const GitHubPackageView = memo(function GitHubPackageView({
         />
       </div>
       <StudioCard className="mt-6">
-        <ul className="space-y-2 text-[12px] text-stone-300">
+        <ul className="space-y-2 text-[12px] text-stone-700">
           {(session?.milestones ?? []).map((m) => (
             <li key={m.id}>
-              <span className="text-stone-100">{m.title}</span> — {m.description}
+              <span className="text-stone-900">{m.title}</span> — {m.description}
             </li>
           ))}
         </ul>
@@ -127,7 +127,7 @@ export const GitHubPackageView = memo(function GitHubPackageView({
               onClick={() =>
                 run(() => exportGitHubPackageSession(session.id, format))
               }
-              className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10"
+              className="rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10"
             >
               Export {format}
             </button>

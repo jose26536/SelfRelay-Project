@@ -27,7 +27,7 @@ describe("sender abstraction", () => {
   it("detects Resend without exposing the key", () => {
     const config = detectSenderConfig({
       RESEND_API_KEY: "re_test_key_present_12",
-      RESEND_FROM: "NORO <data@n0ro.com>",
+      RESEND_FROM: "SelfRelay <data@selfrelay.com>",
     });
     assert.equal(config.configured, true);
     assert.equal(config.provider, "resend");

@@ -130,7 +130,7 @@ export function buildSourceRegistry(env: NodeJS.ProcessEnv = process.env): Sourc
       availability: "YELLOW",
       authMode: "none",
       credentialStatus: "not_required",
-      estimatedProviderCost: { amountUsd: 0.0004, kind: "ASSUMPTION", note: "NORO egress/CPU" },
+      estimatedProviderCost: { amountUsd: 0.0004, kind: "ASSUMPTION", note: "SelfRelay egress/CPU" },
       rateLimit: "20/min",
       cacheTTL: 300,
       freshnessSLA: 300,
@@ -149,7 +149,7 @@ export function buildSourceRegistry(env: NodeJS.ProcessEnv = process.env): Sourc
       availability: "YELLOW",
       authMode: "none",
       credentialStatus: "not_required",
-      estimatedProviderCost: { amountUsd: 0.0002, kind: "ASSUMPTION", note: "NORO egress/CPU" },
+      estimatedProviderCost: { amountUsd: 0.0002, kind: "ASSUMPTION", note: "SelfRelay egress/CPU" },
       rateLimit: "30/min",
       cacheTTL: 300,
       freshnessSLA: 300,
@@ -222,7 +222,7 @@ export function buildSourceRegistry(env: NodeJS.ProcessEnv = process.env): Sourc
       normalizerVersion: NORMALIZER,
       notes: youtubeKey
         ? "TTL cache ≤30 days. Not a YouTube substitute."
-        : "NORO-owned YOUTUBE_API_KEY missing. Customers do not supply a Google key.",
+        : "SelfRelay-owned YOUTUBE_API_KEY missing. Customers do not supply a Google key.",
     },
     {
       source: "youtube",
@@ -412,7 +412,7 @@ export function buildSourceRegistry(env: NodeJS.ProcessEnv = process.env): Sourc
       commercialUseStatus: "cleared_with_conditions",
       customerBYOKSupported: false,
       normalizerVersion: NORMALIZER,
-      notes: "LIVE. AUTO never includes reddit/meta/x/tiktok. YouTube only when NORO key is present.",
+      notes: "LIVE. AUTO never includes reddit/meta/x/tiktok. YouTube only when SelfRelay key is present.",
     },
     {
       source: "noro-store",
@@ -500,7 +500,7 @@ export function buildSourceRegistry(env: NodeJS.ProcessEnv = process.env): Sourc
       estimatedProviderCost: {
         amountUsd: 0,
         kind: "FACT",
-        note: "Search/filter is free. Collect is customer-funded trial credits, never a NORO bulk buy.",
+        note: "Search/filter is free. Collect is customer-funded trial credits, never a SelfRelay bulk buy.",
       },
       rateLimit: "20/min; max 3 collects per customer request",
       cacheTTL: cap("companies.search")?.cacheTtlSeconds ?? 86400,
@@ -512,7 +512,7 @@ export function buildSourceRegistry(env: NodeJS.ProcessEnv = process.env): Sourc
       customerBYOKSupported: false,
       normalizerVersion: NORMALIZER,
       notes: coresignalKey
-        ? "LIVE discovery. Collect only on companies.profile, reserved from the caller's prepaid NORO balance. No pre-enrichment."
+        ? "LIVE discovery. Collect only on companies.profile, reserved from the caller's prepaid SelfRelay balance. No pre-enrichment."
         : "CORESIGNAL_API_KEY missing. Customers still authenticate with noro_ keys only.",
     },
     {
@@ -525,7 +525,7 @@ export function buildSourceRegistry(env: NodeJS.ProcessEnv = process.env): Sourc
       estimatedProviderCost: {
         amountUsd: 0.01,
         kind: "ASSUMPTION",
-        note: "Collect 10 Coresignal credits ≈ $0.01. Customer-funded. NORO subsidy $0.",
+        note: "Collect 10 Coresignal credits ≈ $0.01. Customer-funded. SelfRelay subsidy $0.",
       },
       rateLimit: "30/min; max 3 paid units per request",
       cacheTTL: cap("companies.profile")?.cacheTtlSeconds ?? 86400,
@@ -536,7 +536,7 @@ export function buildSourceRegistry(env: NodeJS.ProcessEnv = process.env): Sourc
       commercialUseStatus: "cleared_with_conditions",
       customerBYOKSupported: false,
       normalizerVersion: NORMALIZER,
-      notes: "PAID_UPSTREAM_CUSTOMER_FUNDED. Insufficient NORO credits ⇒ 402, provider is not called.",
+      notes: "PAID_UPSTREAM_CUSTOMER_FUNDED. Insufficient SelfRelay credits ⇒ 402, provider is not called.",
     },
     {
       source: "apollo",
@@ -560,7 +560,7 @@ export function buildSourceRegistry(env: NodeJS.ProcessEnv = process.env): Sourc
       customerBYOKSupported: false,
       normalizerVersion: NORMALIZER,
       notes: apolloKey
-        ? "NORO-owned Apollo key. Confirmed 2026-09-18: mixed search and enrich are PLAN_BLOCKED on the Free plan. Fail closed. No fabricated contacts."
+        ? "SelfRelay-owned Apollo key. Confirmed 2026-09-18: mixed search and enrich are PLAN_BLOCKED on the Free plan. Fail closed. No fabricated contacts."
         : "APOLLO_API_KEY missing. Not acquired.",
     },
     {
@@ -589,7 +589,7 @@ export function buildSourceRegistry(env: NodeJS.ProcessEnv = process.env): Sourc
       availability: "GREEN",
       authMode: "none",
       credentialStatus: "not_required",
-      estimatedProviderCost: { amountUsd: 0, kind: "FACT", note: "Store-first Ask NORO. No provider call." },
+      estimatedProviderCost: { amountUsd: 0, kind: "FACT", note: "Store-first Ask SelfRelay. No provider call." },
       rateLimit: "20/min",
       cacheTTL: 30,
       freshnessSLA: 300,
@@ -608,7 +608,7 @@ export function buildSourceRegistry(env: NodeJS.ProcessEnv = process.env): Sourc
       availability: "GREEN",
       authMode: "none",
       credentialStatus: "not_required",
-      estimatedProviderCost: { amountUsd: 0, kind: "FACT", note: "Official public HTTP. NORO egress only." },
+      estimatedProviderCost: { amountUsd: 0, kind: "FACT", note: "Official public HTTP. SelfRelay egress only." },
       rateLimit: "10/s fair-access; User-Agent required",
       cacheTTL: 86_400,
       freshnessSLA: 86_400,
@@ -627,7 +627,7 @@ export function buildSourceRegistry(env: NodeJS.ProcessEnv = process.env): Sourc
       availability: "GREEN",
       authMode: "noro_owned_key",
       credentialStatus: "not_required",
-      estimatedProviderCost: { amountUsd: 0, kind: "FACT", note: "OpenAlex CC0. NORO egress only." },
+      estimatedProviderCost: { amountUsd: 0, kind: "FACT", note: "OpenAlex CC0. SelfRelay egress only." },
       rateLimit: "polite pool via mailto/api_key",
       cacheTTL: 604_800,
       freshnessSLA: 604_800,

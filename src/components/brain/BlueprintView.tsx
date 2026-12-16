@@ -268,7 +268,7 @@ export function BlueprintView({ projectId }: BlueprintViewProps) {
 
   if (loading) {
     return (
-      <div className="min-h-dvh bg-[#05060a]">
+      <div className="min-h-dvh bg-[#f6f7fb]">
         <DashboardSkeleton />
       </div>
     );
@@ -276,12 +276,12 @@ export function BlueprintView({ projectId }: BlueprintViewProps) {
 
   if (error || !blueprint) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-[#05060a] px-6">
+      <div className="flex min-h-dvh items-center justify-center bg-[#f6f7fb] px-6">
         <EmptyState
           title="Blueprint not ready"
           description={
             error ??
-            "Complete the interview so N0RO can synthesize a Blueprint for this project."
+            "Complete the interview so SelfRelay can synthesize a Blueprint for this project."
           }
         />
       </div>
@@ -323,9 +323,9 @@ export function BlueprintView({ projectId }: BlueprintViewProps) {
   return (
     <>
       {/* Mobile top bar */}
-      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-white/[0.08] bg-[#05060a]/90 px-4 py-3 backdrop-blur-xl lg:hidden">
+      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-[#0b152a]/[0.08] bg-[#f6f7fb]/90 px-4 py-3 backdrop-blur-xl lg:hidden">
         <div className="min-w-0">
-          <p className="truncate text-[13px] font-semibold text-white">
+          <p className="truncate text-[13px] font-semibold text-[var(--fg-1)]">
             {blueprint.startupName}
           </p>
           <p className="truncate text-[11px] text-[#6b7280]">
@@ -336,13 +336,13 @@ export function BlueprintView({ projectId }: BlueprintViewProps) {
         <button
           type="button"
           onClick={() => setMobileNav((v) => !v)}
-          className="rounded-full border border-white/[0.08] px-3 py-1.5 text-[12px] text-[#c4c2d0]"
+          className="rounded-full border border-[#0b152a]/[0.08] px-3 py-1.5 text-[12px] text-[#3a4660]"
         >
           Modules
         </button>
       </div>
       {mobileNav ? (
-        <div className="border-b border-white/[0.08] bg-[#090b11] px-4 py-3 lg:hidden">
+        <div className="border-b border-[#0b152a]/[0.08] bg-[#ffffff] px-4 py-3 lg:hidden">
           {customerNav.map((g) => (
             <div key={g.label} className="mb-3">
               <p className="mb-1 text-[10px] uppercase tracking-wider text-[#6b7280]">
@@ -359,8 +359,8 @@ export function BlueprintView({ projectId }: BlueprintViewProps) {
                     }}
                     className={`rounded-full px-3 py-1.5 text-[12px] ${
                       mode === item.id
-                        ? "bg-gradient-to-r from-[#a855f7] to-[#6ea8ff] text-white"
-                        : "border border-white/[0.08] text-[#9b98a8]"
+                        ? "bg-gradient-to-r from-[#3330b9] to-[#2563eb] text-white"
+                        : "border border-[#0b152a]/[0.08] text-[#5a6479]"
                     }`}
                   >
                     {item.label}

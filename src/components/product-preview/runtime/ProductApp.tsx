@@ -91,7 +91,7 @@ function ProductShell({
 
   return (
     <div
-      className={`relative mx-auto overflow-hidden border shadow-[0_30px_80px_rgba(0,0,0,0.45)] ${radius(app)} ${shellWidth}`}
+      className={`relative mx-auto overflow-hidden border shadow-[0_30px_80px_rgba(11,21,42,0.135)] ${radius(app)} ${shellWidth}`}
       style={{
         background: colors.background,
         color: colors.text,
@@ -153,7 +153,7 @@ function ProductShell({
       <AnimatePresence>
         {toast ? (
           <motion.div
-            className="absolute bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-full px-4 py-2 text-[12px] font-medium text-white shadow-lg"
+            className="absolute bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-full px-4 py-2 text-[12px] font-medium text-[var(--fg-1)] shadow-lg"
             style={{ background: colors.primary }}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -290,7 +290,7 @@ function TopNav({
             type="button"
             onClick={() => setPath(item.path)}
             className={`rounded-full px-3 py-1.5 text-[12px] ${
-              path === item.path ? "font-medium text-white" : "opacity-70"
+              path === item.path ? "font-medium text-[var(--fg-1)]" : "opacity-70"
             }`}
             style={{
               background: path === item.path ? colors.primary : "transparent",
@@ -365,7 +365,7 @@ function HeaderBar({
         <button
           type="button"
           onClick={() => setPath("/app/profile")}
-          className="rounded-full px-3 py-1.5 text-[11px] font-medium text-white"
+          className="rounded-full px-3 py-1.5 text-[11px] font-medium text-[var(--fg-1)]"
           style={{ background: colors.primary }}
         >
           Profile
@@ -492,7 +492,7 @@ function LandingPage({
           <button
             type="button"
             onClick={() => setPath("/app")}
-            className="rounded-full px-5 py-2.5 text-[13px] font-semibold text-white"
+            className="rounded-full px-5 py-2.5 text-[13px] font-semibold text-[var(--fg-1)]"
             style={{ background: colors.primary }}
           >
             Open workspace
@@ -551,7 +551,7 @@ function OnboardingPage({
       <button
         type="button"
         onClick={() => complete()}
-        className="mt-8 rounded-full px-6 py-2.5 text-[13px] font-semibold text-white"
+        className="mt-8 rounded-full px-6 py-2.5 text-[13px] font-semibold text-[var(--fg-1)]"
         style={{ background: colors.primary }}
       >
         Enter product
@@ -716,7 +716,7 @@ function EntityListPage({
             <button
               type="button"
               onClick={() => openCreate(entityId)}
-              className="rounded-full px-4 py-2 text-[12px] font-semibold text-white"
+              className="rounded-full px-4 py-2 text-[12px] font-semibold text-[var(--fg-1)]"
               style={{ background: colors.primary }}
             >
               Create {entity.name}
@@ -762,7 +762,7 @@ function EntityListPage({
           <button
             type="button"
             onClick={() => openCreate(entityId)}
-            className="mt-4 rounded-full px-4 py-2 text-[12px] font-semibold text-white"
+            className="mt-4 rounded-full px-4 py-2 text-[12px] font-semibold text-[var(--fg-1)]"
             style={{ background: colors.primary }}
           >
             Create {entity.name}
@@ -1007,7 +1007,7 @@ function SettingsPage({
             <button
               type="button"
               onClick={() => setToast("Settings saved")}
-              className="rounded-full px-4 py-2 text-[12px] font-semibold text-white"
+              className="rounded-full px-4 py-2 text-[12px] font-semibold text-[var(--fg-1)]"
               style={{ background: colors.primary }}
             >
               Save
@@ -1052,7 +1052,7 @@ function BillingPage({
               <button
                 type="button"
                 onClick={() => setToast(`${p.name} selected`)}
-                className="mt-4 w-full rounded-full py-2 text-[12px] font-semibold text-white"
+                className="mt-4 w-full rounded-full py-2 text-[12px] font-semibold text-[var(--fg-1)]"
                 style={{ background: colors.primary }}
               >
                 Choose
@@ -1097,7 +1097,7 @@ function AdminPage({
         <button
           type="button"
           onClick={() => setToast("Invite sent")}
-          className="mt-4 rounded-full px-4 py-2 text-[12px] font-semibold text-white"
+          className="mt-4 rounded-full px-4 py-2 text-[12px] font-semibold text-[var(--fg-1)]"
           style={{ background: colors.primary }}
         >
           Invite member
@@ -1127,7 +1127,7 @@ function ProfilePage({
         <button
           type="button"
           onClick={() => setToast("Profile updated")}
-          className="mt-4 rounded-full px-4 py-2 text-[12px] font-semibold text-white"
+          className="mt-4 rounded-full px-4 py-2 text-[12px] font-semibold text-[var(--fg-1)]"
           style={{ background: colors.primary }}
         >
           Save profile
@@ -1183,7 +1183,7 @@ function EntityDialog({
                 <button
                   type="button"
                   onClick={() => confirmDelete(dialog.entityId)}
-                  className="rounded-full px-3 py-1.5 text-[12px] font-semibold text-white"
+                  className="rounded-full px-3 py-1.5 text-[12px] font-semibold text-[var(--fg-1)]"
                   style={{ background: colors.danger }}
                 >
                   Delete
@@ -1230,7 +1230,7 @@ function EntityDialog({
                 <button
                   type="button"
                   onClick={() => saveDraft(dialog.entityId)}
-                  className="rounded-full px-3 py-1.5 text-[12px] font-semibold text-white"
+                  className="rounded-full px-3 py-1.5 text-[12px] font-semibold text-[var(--fg-1)]"
                   style={{ background: colors.primary }}
                 >
                   Save

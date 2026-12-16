@@ -27,16 +27,16 @@ function PriceChart({ rows }: { rows: Observation[] }) {
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[560px]" role="img" aria-label={`Observed price history in ${points.currency}`}>
         {ticks.map(t => (
           <g key={t}>
-            <line x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} stroke="rgba(255,255,255,0.06)" />
-            <text x={P.l - 8} y={y(t) + 4} textAnchor="end" fontSize="12.5" fill="#6B6F86" fontFamily="var(--font-geist-mono)">{t.toFixed(2)}</text>
+            <line x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} stroke="rgba(11,21,42,0.06)" />
+            <text x={P.l - 8} y={y(t) + 4} textAnchor="end" fontSize="12.5" fill="#5a6479" fontFamily="var(--font-geist-mono)">{t.toFixed(2)}</text>
           </g>
         ))}
         <path d={`${d}V${H - P.b}H${x(points.pts[0].t)}Z`} fill="url(#ph)" opacity="0.5" />
-        <defs><linearGradient id="ph" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#C77DFF" stopOpacity="0.35" /><stop offset="1" stopColor="#C77DFF" stopOpacity="0" /></linearGradient></defs>
-        <path d={d} fill="none" stroke="#C77DFF" strokeWidth="1.75" />
-        {points.pts.map(pt => <circle key={pt.at} cx={x(pt.t)} cy={y(pt.p)} r="3" fill="#0B0D16" stroke="#C77DFF" strokeWidth="1.5"><title>{`${pt.at.slice(0, 16).replace('T', ' ')} · ${pt.p} ${points.currency}`}</title></circle>)}
-        <text x={P.l} y={H - 8} fontSize="12.5" fill="#6B6F86" fontFamily="var(--font-geist-mono)">{new Date(t0).toISOString().slice(0, 10)}</text>
-        <text x={W - P.r} y={H - 8} textAnchor="end" fontSize="12.5" fill="#6B6F86" fontFamily="var(--font-geist-mono)">{new Date(t1).toISOString().slice(0, 10)}</text>
+        <defs><linearGradient id="ph" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#9333ea" stopOpacity="0.35" /><stop offset="1" stopColor="#9333ea" stopOpacity="0" /></linearGradient></defs>
+        <path d={d} fill="none" stroke="#9333ea" strokeWidth="1.75" />
+        {points.pts.map(pt => <circle key={pt.at} cx={x(pt.t)} cy={y(pt.p)} r="3" fill="#0B0D16" stroke="#9333ea" strokeWidth="1.5"><title>{`${pt.at.slice(0, 16).replace('T', ' ')} · ${pt.p} ${points.currency}`}</title></circle>)}
+        <text x={P.l} y={H - 8} fontSize="12.5" fill="#5a6479" fontFamily="var(--font-geist-mono)">{new Date(t0).toISOString().slice(0, 10)}</text>
+        <text x={W - P.r} y={H - 8} textAnchor="end" fontSize="12.5" fill="#5a6479" fontFamily="var(--font-geist-mono)">{new Date(t1).toISOString().slice(0, 10)}</text>
       </svg>
       </div>
       <p className="n-mono mt-2 text-[12px] text-[var(--fg-4)]">Lowest variant price per stored observation · {points.currency} · step line between observations, no interpolation</p>

@@ -8,7 +8,7 @@ import type { GatewayResponse } from "./types";
 
 /**
  * Public SDK contract: noro.data.<category>.<action>(...)
- * Callers never receive upstream credentials — only a scoped NORO gateway key.
+ * Callers never receive upstream credentials — only a scoped SelfRelay gateway key.
  */
 export type NoroDataClient = ReturnType<typeof createNoroDataClient>;
 

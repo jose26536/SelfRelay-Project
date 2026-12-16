@@ -48,12 +48,12 @@ export function Selectable({
       <span
         className={`pointer-events-none absolute inset-0 rounded-[inherit] transition ${
           selected
-            ? "ring-2 ring-[#a855f7] ring-offset-2 ring-offset-transparent"
-            : "hover:ring-1 hover:ring-[#6ea8ff]/70"
+            ? "ring-2 ring-[#3330b9] ring-offset-2 ring-offset-transparent"
+            : "hover:ring-1 hover:ring-[#2563eb]/70"
         } ${locked ? "bg-amber-500/5" : ""}`}
       />
       {selected ? (
-        <span className="pointer-events-none absolute -top-2 left-2 rounded-full bg-[#a855f7] px-2 py-0.5 text-[9px] font-semibold text-white">
+        <span className="pointer-events-none absolute -top-2 left-2 rounded-full bg-[#3330b9] px-2 py-0.5 text-[9px] font-semibold text-white">
           {locked ? "Locked" : "Selected"}
         </span>
       ) : null}

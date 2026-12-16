@@ -6,7 +6,7 @@ test("known internal, staff and test accounts are excluded", () => {
   const prior = process.env.NORO_INTERNAL_ADMINS;
   process.env.NORO_INTERNAL_ADMINS = "owner@customer.com";
   try {
-    for (const email of ["owner@customer.com", "launch-proof@example.com", "staff@n0ro.com", "smoke@customer.com"]) assert.equal(isRealLaunchAccount({ email, external: true }), false);
+    for (const email of ["owner@customer.com", "launch-proof@example.com", "staff@selfrelay.com", "smoke@customer.com"]) assert.equal(isRealLaunchAccount({ email, external: true }), false);
     assert.equal(isRealLaunchAccount({ email: "person@customer.com", external: false }), false);
     assert.equal(isRealLaunchAccount({ email: "person@customer.com", external: true }), true);
   } finally { if (prior === undefined) delete process.env.NORO_INTERNAL_ADMINS; else process.env.NORO_INTERNAL_ADMINS = prior; }
@@ -71,13 +71,13 @@ test("metrics use rolling windows, unique users, LIVE payments, active MRR and p
   const prior = process.env.NORO_INTERNAL_OPERATOR_KEY;
   process.env.NORO_INTERNAL_OPERATOR_KEY = "test-operator";
   try {
-    const denied = await runWithAuthRuntime({ userId: null, operatorKey: null }, () => GET(new NextRequest("https://n0ro.com/internal/launch")));
+    const denied = await runWithAuthRuntime({ userId: null, operatorKey: null }, () => GET(new NextRequest("https://selfrelay.com/internal/launch")));
     assert.equal(denied.status, 403); assert.equal(await denied.text(), "DENIED");
-    const allowed = await runWithAuthRuntime({ userId: null, operatorKey: "test-operator" }, () => GET(new NextRequest("https://n0ro.com/internal/launch")));
+    const allowed = await runWithAuthRuntime({ userId: null, operatorKey: "test-operator" }, () => GET(new NextRequest("https://selfrelay.com/internal/launch")));
     assert.equal(allowed.status, 200); assert.match(allowed.headers.get("cache-control")!, /no-store/); assert.match(allowed.headers.get("set-cookie")!, /noro_internal=1/);
     assert.match(await allowed.text(), /REAL_VISITORS/);
     stub(prisma.noroDataUsage, "findMany", async () => { throw new Error("unavailable"); });
-    const unavailable = await runWithAuthRuntime({ userId: null, operatorKey: "test-operator" }, () => GET(new NextRequest("https://n0ro.com/internal/launch")));
+    const unavailable = await runWithAuthRuntime({ userId: null, operatorKey: "test-operator" }, () => GET(new NextRequest("https://selfrelay.com/internal/launch")));
     assert.equal(unavailable.status, 503);
   } finally { if (prior === undefined) delete process.env.NORO_INTERNAL_OPERATOR_KEY; else process.env.NORO_INTERNAL_OPERATOR_KEY = prior; }
 });

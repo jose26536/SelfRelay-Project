@@ -6,7 +6,7 @@ export type AiNativeRuntimeStatus = {
   provider: string | null;
   model: string | null;
   pricedModels: string[];
-  /** N0RO capability modes — product-facing names only. */
+  /** SelfRelay capability modes — product-facing names only. */
   modes: {
     activation: "product_readiness";
     orchestration: "mission_control";

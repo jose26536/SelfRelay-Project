@@ -41,7 +41,7 @@ next-env.d.ts
 *.db-journal
 /prisma/dev.db
 
-# local NORO runtime data
+# local SelfRelay runtime data
 .noro-data/
 
 # Local registry dump / Mac restore scratch (may contain connection notes — never commit)

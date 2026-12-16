@@ -39,16 +39,16 @@ export function IntelWorkspaceHeader({
   const comments = state.comments.filter((c) => c.section === workspaceId);
 
   return (
-    <div className="mb-8 border-b border-white/[0.06] pb-6">
+    <div className="mb-8 border-b border-[#0b152a]/[0.06] pb-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0 max-w-2xl">
           <div className="mb-3 flex flex-wrap items-center gap-2">
             <StatusBadge status={section.status} />
-            <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[11px] text-stone-400">
+            <span className="rounded-full bg-[#0b152a]/[0.04] px-2.5 py-1 text-[11px] text-stone-600">
               v{section.version}
             </span>
           </div>
-          <h2 className="font-display text-[clamp(1.8rem,4vw,2.4rem)] tracking-[-0.035em] text-stone-50">
+          <h2 className="font-display text-[clamp(1.8rem,4vw,2.4rem)] tracking-[-0.035em] text-stone-950">
             {title}
           </h2>
           <p className="mt-2 text-[14px] leading-relaxed text-stone-500">
@@ -61,7 +61,7 @@ export function IntelWorkspaceHeader({
             <button
               type="button"
               onClick={onApprove}
-              className="rounded-full bg-stone-100 px-4 py-2 text-[13px] font-medium text-stone-950"
+              className="rounded-full bg-stone-900 px-4 py-2 text-[13px] font-medium text-stone-50"
             >
               Approve
             </button>
@@ -69,7 +69,7 @@ export function IntelWorkspaceHeader({
             <button
               type="button"
               onClick={onReopen}
-              className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+              className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
             >
               Reopen
             </button>
@@ -78,28 +78,28 @@ export function IntelWorkspaceHeader({
             type="button"
             disabled={regenerating}
             onClick={onRegenerate}
-            className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-50"
+            className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
           >
             {regenerating ? "Regenerating…" : "Regenerate"}
           </button>
           <button
             type="button"
             onClick={onExport}
-            className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+            className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
           >
             Export
           </button>
           <button
             type="button"
             onClick={() => setShowHistory((v) => !v)}
-            className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+            className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
           >
             History
           </button>
           <button
             type="button"
             onClick={() => setShowComments((v) => !v)}
-            className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+            className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
           >
             Comments
           </button>
@@ -107,7 +107,7 @@ export function IntelWorkspaceHeader({
       </div>
 
       {showHistory ? (
-        <div className="mt-5 space-y-2 rounded-2xl bg-black/30 p-4 ring-1 ring-white/[0.05]">
+        <div className="mt-5 space-y-2 rounded-2xl bg-[#0b152a]/[0.04] p-4 ring-1 ring-[#0b152a]/[0.05]">
           {history.length === 0 ? (
             <p className="text-[13px] text-stone-500">No history yet.</p>
           ) : (
@@ -116,11 +116,11 @@ export function IntelWorkspaceHeader({
                 key={event.id}
                 className="flex items-start justify-between gap-3 text-[13px]"
               >
-                <p className="text-stone-300">
-                  <span className="text-stone-100">{event.action}</span> —{" "}
+                <p className="text-stone-700">
+                  <span className="text-stone-900">{event.action}</span> —{" "}
                   {event.note}
                 </p>
-                <p className="shrink-0 text-stone-600">
+                <p className="shrink-0 text-stone-400">
                   {new Date(event.createdAt).toLocaleString()}
                 </p>
               </div>
@@ -130,13 +130,13 @@ export function IntelWorkspaceHeader({
       ) : null}
 
       {showComments ? (
-        <div className="mt-5 space-y-3 rounded-2xl bg-black/30 p-4 ring-1 ring-white/[0.05]">
+        <div className="mt-5 space-y-3 rounded-2xl bg-[#0b152a]/[0.04] p-4 ring-1 ring-[#0b152a]/[0.05]">
           <div className="flex gap-2">
             <input
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="Add an internal comment…"
-              className="flex-1 rounded-xl border border-white/10 bg-transparent px-3 py-2 text-[13px] text-stone-100 outline-none"
+              className="flex-1 rounded-xl border border-[#0b152a]/10 bg-transparent px-3 py-2 text-[13px] text-stone-900 outline-none"
             />
             <button
               type="button"
@@ -145,7 +145,7 @@ export function IntelWorkspaceHeader({
                 onAddComment(comment.trim());
                 setComment("");
               }}
-              className="rounded-full bg-stone-100 px-4 py-2 text-[13px] font-medium text-stone-950"
+              className="rounded-full bg-stone-900 px-4 py-2 text-[13px] font-medium text-stone-50"
             >
               Post
             </button>
@@ -155,8 +155,8 @@ export function IntelWorkspaceHeader({
           ) : (
             comments.map((item) => (
               <div key={item.id} className="text-[13px]">
-                <p className="text-stone-200">{item.body}</p>
-                <p className="mt-1 text-stone-600">
+                <p className="text-stone-800">{item.body}</p>
+                <p className="mt-1 text-stone-400">
                   {item.author} · {new Date(item.createdAt).toLocaleString()}
                 </p>
               </div>

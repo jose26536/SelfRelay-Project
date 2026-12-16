@@ -183,9 +183,9 @@ export function CommercialProposalPhase({
 
   if (loading) {
     return (
-      <div className="min-h-dvh bg-[#05060a] p-6">
+      <div className="min-h-dvh bg-[#f6f7fb] p-6">
         <DashboardSkeleton />
-        <p className="mt-6 text-center text-[13px] text-[#9b98a8]">
+        <p className="mt-6 text-center text-[13px] text-[#5a6479]">
           AI Commercial Intelligence — analysing complexity, pricing, timeline…
         </p>
       </div>
@@ -194,7 +194,7 @@ export function CommercialProposalPhase({
 
   if (!proposal || !workspace) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-[#05060a] px-6 text-[13px] text-[#9b98a8]">
+      <div className="flex min-h-dvh items-center justify-center bg-[#f6f7fb] px-6 text-[13px] text-[#5a6479]">
         {error ?? "Commercial workspace unavailable."}
       </div>
     );
@@ -212,13 +212,13 @@ export function CommercialProposalPhase({
   ];
 
   return (
-    <div className="min-h-dvh bg-[#05060a] text-white">
+    <div className="min-h-dvh bg-[#f6f7fb] text-[var(--fg-1)]">
       <div
         className="pointer-events-none absolute inset-0"
         aria-hidden
         style={{
           background:
-            "radial-gradient(ellipse 45% 30% at 10% 0%, rgba(52,211,153,0.12), transparent 50%), radial-gradient(ellipse 40% 28% at 90% 5%, rgba(110,168,255,0.1), transparent 45%)",
+            "radial-gradient(ellipse 45% 30% at 10% 0%, rgba(52,211,153,0.12), transparent 50%), radial-gradient(ellipse 40% 28% at 90% 5%, rgba(37,99,235,0.1), transparent 45%)",
         }}
       />
 
@@ -226,7 +226,7 @@ export function CommercialProposalPhase({
         <SectionHeader
           eyebrow="AI Commercial Intelligence"
           title="Interactive proposal"
-          description="Transparent scope, live pricing, timeline, ROI, and payment options — edit anything and N0RO recalculates. Execution unlocks only after payment."
+          description="Transparent scope, live pricing, timeline, ROI, and payment options — edit anything and SelfRelay recalculates. Execution unlocks only after payment."
           action={
             <div className="flex flex-wrap gap-2">
               <StatusPill label={`v${proposal.currentVersion}`} tone="neutral" />
@@ -240,7 +240,7 @@ export function CommercialProposalPhase({
         />
 
         {error ? (
-          <p className="mb-4 text-[13px] text-amber-200" role="alert">
+          <p className="mb-4 text-[13px] text-amber-800" role="alert">
             {error}
           </p>
         ) : null}
@@ -266,7 +266,7 @@ export function CommercialProposalPhase({
           ].map((card) => (
             <div
               key={card.label}
-              className="rounded-2xl border border-white/[0.08] bg-[#0e1118]/90 p-4"
+              className="rounded-2xl border border-[#0b152a]/[0.08] bg-[#ffffff]/90 p-4"
             >
               <p className="text-[11px] uppercase tracking-[0.14em] text-[#6b7280]">
                 {card.label}
@@ -286,8 +286,8 @@ export function CommercialProposalPhase({
               onClick={() => setTab(t.id)}
               className={`rounded-full px-3 py-1.5 text-[12px] ${
                 tab === t.id
-                  ? "bg-white text-black"
-                  : "border border-white/10 text-[#9b98a8] hover:text-white"
+                  ? "bg-[#0b152a] text-white"
+                  : "border border-[#0b152a]/10 text-[#5a6479] hover:text-[var(--fg-1)]"
               }`}
             >
               {t.label}
@@ -302,13 +302,13 @@ export function CommercialProposalPhase({
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="rounded-2xl border border-white/[0.08] bg-[#0e1118]/90 p-5 sm:p-6"
+              className="rounded-2xl border border-[#0b152a]/[0.08] bg-[#ffffff]/90 p-5 sm:p-6"
             >
               {tab === "summary" ? (
                 <div className="space-y-5">
                   <div>
                     <h3 className="text-[1.2rem] font-semibold">{proposal.title}</h3>
-                    <p className="mt-2 text-[13px] leading-relaxed text-[#c4c2d0]">
+                    <p className="mt-2 text-[13px] leading-relaxed text-[#3a4660]">
                       {workspace.analysis.summary}
                     </p>
                   </div>
@@ -330,17 +330,17 @@ export function CommercialProposalPhase({
                     <p className="text-[11px] uppercase tracking-[0.14em] text-[#6b7280]">
                       User types
                     </p>
-                    <p className="mt-1 text-[13px] text-[#c4c2d0]">
+                    <p className="mt-1 text-[13px] text-[#3a4660]">
                       {workspace.analysis.userTypes.join(" · ")}
                     </p>
                   </div>
                   <div className="space-y-3">
                     {narrativeSections.slice(0, 4).map((s) => (
-                      <div key={s.key} className="rounded-xl bg-white/[0.03] p-3">
-                        <p className="text-[12px] font-medium text-emerald-300/90">
+                      <div key={s.key} className="rounded-xl bg-[#0b152a]/[0.03] p-3">
+                        <p className="text-[12px] font-medium text-emerald-700/90">
                           {s.title}
                         </p>
-                        <p className="mt-1 text-[12px] text-[#9b98a8]">
+                        <p className="mt-1 text-[12px] text-[#5a6479]">
                           {[
                             s.content.headline,
                             ...(s.content.paragraphs ?? []),
@@ -357,7 +357,7 @@ export function CommercialProposalPhase({
 
               {tab === "scope" ? (
                 <div className="space-y-3">
-                  <p className="text-[13px] text-[#9b98a8]">
+                  <p className="text-[13px] text-[#5a6479]">
                     Toggle inclusions — AI recalculates price, milestones, and ROI
                     instantly. Must-have lines stay locked.
                   </p>
@@ -368,8 +368,8 @@ export function CommercialProposalPhase({
                         key={item.id}
                         className={`flex cursor-pointer gap-3 rounded-xl border p-3 ${
                           item.included
-                            ? "border-white/[0.1] bg-white/[0.03]"
-                            : "border-dashed border-white/[0.06] opacity-60"
+                            ? "border-[#0b152a]/[0.1] bg-[#0b152a]/[0.03]"
+                            : "border-dashed border-[#0b152a]/[0.06] opacity-60"
                         }`}
                       >
                         <input
@@ -394,7 +394,7 @@ export function CommercialProposalPhase({
                               {money(item.amount, workspace.currency)}
                             </span>
                           </span>
-                          <span className="mt-1 block text-[12px] text-[#9b98a8]">
+                          <span className="mt-1 block text-[12px] text-[#5a6479]">
                             {item.explanation}
                           </span>
                           <span className="mt-1 text-[10px] uppercase tracking-wide text-[#6b7280]">
@@ -415,11 +415,11 @@ export function CommercialProposalPhase({
                         className={`min-w-[88px] rounded-xl border p-2 text-center text-[11px] ${
                           w.onCriticalPath
                             ? "border-emerald-500/40 bg-emerald-500/10"
-                            : "border-white/[0.08]"
+                            : "border-[#0b152a]/[0.08]"
                         }`}
                       >
                         <p className="font-medium">W{w.week}</p>
-                        <p className="mt-1 text-[#9b98a8] line-clamp-2">{w.focus}</p>
+                        <p className="mt-1 text-[#5a6479] line-clamp-2">{w.focus}</p>
                       </div>
                     ))}
                   </div>
@@ -430,16 +430,16 @@ export function CommercialProposalPhase({
                     {workspace.milestones.map((m) => (
                       <div
                         key={m.id}
-                        className="flex flex-wrap items-center gap-3 rounded-xl border border-white/[0.08] p-3"
+                        className="flex flex-wrap items-center gap-3 rounded-xl border border-[#0b152a]/[0.08] p-3"
                       >
                         <div className="min-w-0 flex-1">
                           <p className="text-[13px] font-medium">{m.name}</p>
-                          <p className="text-[12px] text-[#9b98a8]">
+                          <p className="text-[12px] text-[#5a6479]">
                             {m.percent}% · {money(m.amount, workspace.currency)} ·{" "}
                             {m.deliverables.join(", ")}
                           </p>
                         </div>
-                        <label className="text-[11px] text-[#9b98a8]">
+                        <label className="text-[11px] text-[#5a6479]">
                           Week
                           <input
                             type="number"
@@ -456,7 +456,7 @@ export function CommercialProposalPhase({
                                 }),
                               )
                             }
-                            className="ml-2 w-16 rounded-lg border border-white/10 bg-transparent px-2 py-1 text-white"
+                            className="ml-2 w-16 rounded-lg border border-[#0b152a]/10 bg-transparent px-2 py-1 text-[var(--fg-1)]"
                           />
                         </label>
                       </div>
@@ -473,10 +473,10 @@ export function CommercialProposalPhase({
                       .map((item) => (
                         <li
                           key={item.id}
-                          className="flex justify-between gap-3 border-b border-white/[0.05] py-2 text-[12px]"
+                          className="flex justify-between gap-3 border-b border-[#0b152a]/[0.05] py-2 text-[12px]"
                         >
                           <span>
-                            <span className="text-white">{item.label}</span>
+                            <span className="text-[var(--fg-1)]">{item.label}</span>
                             <span className="mt-0.5 block text-[#6b7280]">
                               {item.explanation.slice(0, 100)}
                             </span>
@@ -525,8 +525,8 @@ export function CommercialProposalPhase({
                           }
                           className={`w-full rounded-xl border p-3 text-left ${
                             workspace.selectedPaymentPlan === opt.id
-                              ? "border-emerald-400/50 bg-emerald-500/10"
-                              : "border-white/[0.08] hover:bg-white/[0.03]"
+                              ? "border-emerald-600/50 bg-emerald-500/10"
+                              : "border-[#0b152a]/[0.08] hover:bg-[#0b152a]/[0.03]"
                           }`}
                         >
                           <div className="flex flex-wrap items-center gap-2">
@@ -535,7 +535,7 @@ export function CommercialProposalPhase({
                               <StatusPill label="AI recommends" tone="ok" />
                             ) : null}
                           </div>
-                          <p className="mt-1 text-[12px] text-[#9b98a8]">
+                          <p className="mt-1 text-[12px] text-[#5a6479]">
                             {opt.description} — {opt.why}
                           </p>
                         </button>
@@ -572,8 +572,8 @@ export function CommercialProposalPhase({
                       value={`${workspace.roi.paybackMonths} months`}
                     />
                   </dl>
-                  <p className="text-[#c4c2d0]">{workspace.roi.growthPotential}</p>
-                  <ul className="space-y-1 text-[#9b98a8]">
+                  <p className="text-[#3a4660]">{workspace.roi.growthPotential}</p>
+                  <ul className="space-y-1 text-[#5a6479]">
                     {workspace.roi.businessImpact.map((b) => (
                       <li key={b}>· {b}</li>
                     ))}
@@ -587,7 +587,7 @@ export function CommercialProposalPhase({
                     {workspace.risks.map((r) => (
                       <li
                         key={r.id}
-                        className="rounded-xl border border-white/[0.08] p-3"
+                        className="rounded-xl border border-[#0b152a]/[0.08] p-3"
                       >
                         <div className="flex flex-wrap items-center gap-2">
                           <StatusPill
@@ -605,7 +605,7 @@ export function CommercialProposalPhase({
                             {r.owner}
                           </span>
                         </div>
-                        <p className="mt-1 text-[12px] text-[#9b98a8]">{r.detail}</p>
+                        <p className="mt-1 text-[12px] text-[#5a6479]">{r.detail}</p>
                       </li>
                     ))}
                   </ul>
@@ -613,7 +613,7 @@ export function CommercialProposalPhase({
                     <p className="text-[11px] uppercase tracking-[0.14em] text-[#6b7280]">
                       Assumptions
                     </p>
-                    <ul className="mt-2 space-y-1 text-[12px] text-[#c4c2d0]">
+                    <ul className="mt-2 space-y-1 text-[12px] text-[#3a4660]">
                       {workspace.assumptions.map((a) => (
                         <li key={a}>· {a}</li>
                       ))}
@@ -623,7 +623,7 @@ export function CommercialProposalPhase({
                     <p className="text-[11px] uppercase tracking-[0.14em] text-[#6b7280]">
                       Customer responsibilities
                     </p>
-                    <ul className="mt-2 space-y-1 text-[12px] text-[#c4c2d0]">
+                    <ul className="mt-2 space-y-1 text-[12px] text-[#3a4660]">
                       {workspace.customerResponsibilities.map((a) => (
                         <li key={a}>· {a}</li>
                       ))}
@@ -634,8 +634,8 @@ export function CommercialProposalPhase({
 
               {tab === "negotiate" ? (
                 <div className="space-y-4">
-                  <p className="text-[13px] text-[#9b98a8]">
-                    Tell N0RO what feels off — price, timeline, cash flow. AI proposes
+                  <p className="text-[13px] text-[#5a6479]">
+                    Tell SelfRelay what feels off — price, timeline, cash flow. AI proposes
                     options without silently cutting quality.
                   </p>
                   <textarea
@@ -643,7 +643,7 @@ export function CommercialProposalPhase({
                     onChange={(e) => setNegotiateMsg(e.target.value)}
                     rows={3}
                     placeholder='e.g. "This is too expensive" or "We need monthly payments"'
-                    className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-[13px] outline-none"
+                    className="w-full rounded-xl border border-[#0b152a]/[0.08] bg-[#0b152a]/[0.03] px-3 py-2 text-[13px] outline-none"
                   />
                   <PrimaryButton
                     disabled={busy || !negotiateMsg.trim()}
@@ -663,18 +663,18 @@ export function CommercialProposalPhase({
                   {workspace.negotiationLog.map((entry) => (
                     <div
                       key={entry.id}
-                      className="rounded-xl border border-white/[0.08] p-3"
+                      className="rounded-xl border border-[#0b152a]/[0.08] p-3"
                     >
-                      <p className="text-[12px] text-white">“{entry.message}”</p>
+                      <p className="text-[12px] text-[var(--fg-1)]">“{entry.message}”</p>
                       <ul className="mt-2 space-y-2">
                         {entry.suggestions.map((s) => (
                           <li
                             key={s.id}
-                            className="rounded-lg bg-white/[0.03] p-2 text-[12px]"
+                            className="rounded-lg bg-[#0b152a]/[0.03] p-2 text-[12px]"
                           >
                             <p className="font-medium">{s.title}</p>
-                            <p className="text-[#9b98a8]">{s.detail}</p>
-                            <p className="mt-1 text-[11px] text-emerald-300/80">
+                            <p className="text-[#5a6479]">{s.detail}</p>
+                            <p className="mt-1 text-[11px] text-emerald-700/80">
                               {s.impact}
                             </p>
                             <GhostButton
@@ -718,8 +718,8 @@ export function CommercialProposalPhase({
                         }
                         className={`w-full rounded-xl border p-3 text-left ${
                           viewingVersion === v.versionNumber
-                            ? "border-emerald-400/40 bg-emerald-500/10"
-                            : "border-white/[0.08]"
+                            ? "border-emerald-600/40 bg-emerald-500/10"
+                            : "border-[#0b152a]/[0.08]"
                         }`}
                       >
                         <p className="text-[13px] font-medium">
@@ -728,7 +728,7 @@ export function CommercialProposalPhase({
                             ? ` · ${money(v.total, v.currency)}`
                             : ""}
                         </p>
-                        <p className="mt-1 text-[12px] text-[#9b98a8]">
+                        <p className="mt-1 text-[12px] text-[#5a6479]">
                           {v.changeNote ?? "Revision"}
                         </p>
                         <p className="text-[10px] text-[#6b7280]">
@@ -744,14 +744,14 @@ export function CommercialProposalPhase({
 
           <aside className="space-y-4">
             <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/10 p-5">
-              <TestModePaymentNotice className="text-[12px] font-medium tracking-wide text-amber-200" />
-              <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-emerald-300/90">
+              <TestModePaymentNotice className="text-[12px] font-medium tracking-wide text-amber-800" />
+              <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-emerald-700/90">
                 Ready when you are
               </p>
               <p className="mt-2 text-[1.5rem] font-semibold">
                 {money(workspace.depositAmount, workspace.currency)}
               </p>
-              <p className="mt-1 text-[12px] text-[#c4c2d0]">
+              <p className="mt-1 text-[12px] text-[#3a4660]">
                 Deposit under {workspace.selectedPaymentPlan.replace(/_/g, " ")} ·
                 remaining {money(workspace.total - workspace.depositAmount, workspace.currency)}
               </p>
@@ -778,25 +778,25 @@ export function CommercialProposalPhase({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/[0.08] bg-[#0e1118]/90 p-4">
+            <div className="rounded-2xl border border-[#0b152a]/[0.08] bg-[#ffffff]/90 p-4">
               <p className="text-[11px] uppercase tracking-[0.14em] text-[#6b7280]">
                 After test payment confirmation
               </p>
-              <ol className="mt-2 list-decimal space-y-1 pl-4 text-[12px] text-[#c4c2d0]">
+              <ol className="mt-2 list-decimal space-y-1 pl-4 text-[12px] text-[#3a4660]">
                 <li>Local test mark-paid is stored (not a verified charge)</li>
                 <li>Build dashboard opens in test mode</li>
                 <li>Operational workers remain gated until independently enabled</li>
               </ol>
             </div>
 
-            <div className="rounded-2xl border border-white/[0.08] bg-[#0e1118]/90 p-4 text-[12px]">
+            <div className="rounded-2xl border border-[#0b152a]/[0.08] bg-[#ffffff]/90 p-4 text-[12px]">
               <p className="text-[11px] uppercase tracking-[0.14em] text-[#6b7280]">
                 Change log
               </p>
-              <ul className="mt-2 max-h-48 space-y-2 overflow-y-auto text-[#9b98a8]">
+              <ul className="mt-2 max-h-48 space-y-2 overflow-y-auto text-[#5a6479]">
                 {workspace.changeLog.slice(0, 8).map((c) => (
                   <li key={c.id}>
-                    <span className="text-white">{c.note}</span>
+                    <span className="text-[var(--fg-1)]">{c.note}</span>
                     <span className="mt-0.5 block text-[10px]">
                       {money(c.totalBefore, workspace.currency)} →{" "}
                       {money(c.totalAfter, workspace.currency)}
@@ -814,9 +814,9 @@ export function CommercialProposalPhase({
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between gap-3 rounded-lg bg-white/[0.03] px-3 py-2">
+    <div className="flex justify-between gap-3 rounded-lg bg-[#0b152a]/[0.03] px-3 py-2">
       <dt className="text-[#6b7280]">{label}</dt>
-      <dd className="text-right font-medium text-white">{value}</dd>
+      <dd className="text-right font-medium text-[var(--fg-1)]">{value}</dd>
     </div>
   );
 }

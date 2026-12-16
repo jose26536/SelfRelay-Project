@@ -29,7 +29,7 @@ export function createNoroFetchProvider(opts?: {
 
   async function load(urlRaw: string) {
     const headers = {
-      "user-agent": "NORO-Data/0.1 (+https://n0ro.com/data; customer-directed-fetch)",
+      "user-agent": "SelfRelay-Data/0.1 (+https://selfrelay.com/data; customer-directed-fetch)",
       accept: "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.1",
     };
     let current = urlRaw;

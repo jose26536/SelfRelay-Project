@@ -16,7 +16,7 @@ export async function generateMetadata({
   const { endpoint } = await params;
   const spec = CAPABILITIES.find((c) => c.id === endpoint);
   return {
-    title: spec ? `${spec.id} — N0RO Data` : "N0RO Data",
+    title: spec ? `${spec.id} — SelfRelay Data` : "SelfRelay Data",
     description: spec?.summary,
   };
 }
@@ -55,8 +55,8 @@ export default async function EndpointDoc({
                 : '{ "base": "EUR" }';
 
   const host =
-    (process.env.NEXT_PUBLIC_SITE_URL ?? process.env.NEXT_PUBLIC_APP_URL ?? "https://n0ro.com")
-      .replace(/\/$/, "") || "https://n0ro.com";
+    (process.env.NEXT_PUBLIC_SITE_URL ?? process.env.NEXT_PUBLIC_APP_URL ?? "https://selfrelay.com")
+      .replace(/\/$/, "") || "https://selfrelay.com";
   const path = `/api/v1/noro-data/${spec.category}/${spec.action}`;
   const curl = `curl -sS ${host}${path} \\\n  -H "Authorization: Bearer noro_YOUR_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${sample}'`;
   const js = `const res = await fetch("${host}${path}", {\n  method: "POST",\n  headers: {\n    Authorization: "Bearer noro_YOUR_KEY",\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify(${sample}),\n});\nconsole.log(await res.json());`;
@@ -81,10 +81,10 @@ export default async function EndpointDoc({
             : spec.id === "companies.search"
               ? "STORE_HIT on a fresh discovery record. REFRESH runs customer-funded provider search only after prepaid credits are reserved. Apollo plan_blocked is returned honestly."
               : spec.id === "companies.profile"
-                ? "STORE_HIT serves a reusable stored profile with $0 provider COGS. On miss, N0RO estimates collect cost, reserves prepaid credits, then calls Coresignal. Insufficient balance returns 402 and does not call the provider."
+                ? "STORE_HIT serves a reusable stored profile with $0 provider COGS. On miss, SelfRelay estimates collect cost, reserves prepaid credits, then calls Coresignal. Insufficient balance returns 402 and does not call the provider."
                 : spec.id === "people.search" || spec.id === "leads.search"
                   ? "Store-first people/lead join. Contact enrichment is on demand and customer-funded. Not a bulk dump."
-          : "SEARCH over stored N0RO records. YouTube is acquired only when requested and configured.";
+          : "SEARCH over stored SelfRelay records. YouTube is acquired only when requested and configured.";
 
   return (
     <div className="mx-auto w-full max-w-[880px] px-4 py-8 sm:px-8">

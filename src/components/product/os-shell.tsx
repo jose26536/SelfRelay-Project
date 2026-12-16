@@ -29,23 +29,23 @@ export function OsShell({
   children: ReactNode;
 }) {
   return (
-    <div className="relative min-h-dvh bg-[#05060a] text-white">
+    <div className="relative min-h-dvh bg-[#f6f7fb] text-[var(--fg-1)]">
       <div
         className="pointer-events-none absolute inset-0"
         aria-hidden
         style={{
           background:
-            "radial-gradient(ellipse 50% 40% at 10% 0%, rgba(168,85,247,0.12), transparent 55%), radial-gradient(ellipse 40% 35% at 90% 10%, rgba(110,168,255,0.08), transparent 50%)",
+            "radial-gradient(ellipse 50% 40% at 10% 0%, rgba(51,48,185,0.12), transparent 55%), radial-gradient(ellipse 40% 35% at 90% 10%, rgba(37,99,235,0.08), transparent 50%)",
         }}
       />
 
       <div className="relative z-10 mx-auto grid min-h-dvh max-w-[1600px] lg:grid-cols-[240px_minmax(0,1fr)_280px]">
         {/* Left nav */}
-        <aside className="hidden border-r border-white/[0.08] bg-[#090b11]/80 backdrop-blur-xl lg:flex lg:flex-col">
-          <div className="flex items-center gap-2.5 border-b border-white/[0.08] px-4 py-4">
+        <aside className="hidden border-r border-[#0b152a]/[0.08] bg-[#ffffff]/80 backdrop-blur-xl lg:flex lg:flex-col">
+          <div className="flex items-center gap-2.5 border-b border-[#0b152a]/[0.08] px-4 py-4">
             <Image
-              src="/nor3.png"
-              alt="N0RO"
+              src="/selfrelay-mark.png"
+              alt="SelfRelay"
               width={28}
               height={28}
               unoptimized
@@ -53,7 +53,7 @@ export function OsShell({
             />
             <div className="min-w-0">
               <p className="text-[13px] font-semibold tracking-tight">
-                {brand ?? "N0RO"}
+                {brand ?? "SelfRelay"}
               </p>
               <p className="truncate text-[11px] text-[#6b7280]">{projectName}</p>
             </div>
@@ -74,8 +74,8 @@ export function OsShell({
                           onClick={() => onNavigate(item.id)}
                           className={`w-full rounded-xl px-3 py-2 text-left text-[13px] transition ${
                             active
-                              ? "bg-gradient-to-r from-[rgba(168,85,247,0.25)] to-[rgba(110,168,255,0.12)] font-medium text-white shadow-[inset_0_0_0_1px_rgba(168,85,247,0.35)]"
-                              : "text-[#9b98a8] hover:bg-white/[0.04] hover:text-white"
+                              ? "bg-gradient-to-r from-[rgba(51,48,185,0.25)] to-[rgba(37,99,235,0.12)] font-medium text-white shadow-[inset_0_0_0_1px_rgba(51,48,185,0.35)]"
+                              : "text-[#5a6479] hover:bg-[#0b152a]/[0.04] hover:text-[var(--fg-1)]"
                           }`}
                         >
                           {item.label}
@@ -104,7 +104,7 @@ export function OsShell({
         </main>
 
         {/* Right context */}
-        <div className="hidden border-l border-white/[0.08] bg-[#090b11]/60 backdrop-blur-xl lg:block">
+        <div className="hidden border-l border-[#0b152a]/[0.08] bg-[#ffffff]/60 backdrop-blur-xl lg:block">
           {context}
         </div>
       </div>

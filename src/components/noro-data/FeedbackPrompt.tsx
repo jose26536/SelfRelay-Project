@@ -91,14 +91,14 @@ export function FeedbackPrompt({
           id="n-feedback-panel"
           role="dialog"
           aria-label="Feedback"
-          className="n-pop absolute right-0 top-full z-[60] mt-2 w-[min(calc(100vw-2rem),320px)] rounded-[var(--r-lg)] border border-[var(--line-2)] bg-[var(--ink-2)] p-4 shadow-[0_16px_40px_rgba(0,0,0,0.5)]"
+          className="n-pop absolute right-0 top-full z-[60] mt-2 w-[min(calc(100vw-2rem),320px)] rounded-[var(--r-lg)] border border-[var(--line-2)] bg-[var(--ink-2)] p-4 shadow-[0_16px_40px_rgba(11,21,42,0.15)]"
         >
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[14px] font-semibold">How useful was N0RO?</p>
+              <p className="text-[14px] font-semibold">How useful was SelfRelay?</p>
               <p className="mt-0.5 text-[12px] text-[var(--fg-3)]">Optional. About your use of {product}.</p>
             </div>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close feedback" className="-mr-2 -mt-2 grid h-10 w-10 place-items-center rounded-[var(--r-sm)] text-[var(--fg-3)] hover:bg-white/5 hover:text-[var(--fg-1)]">
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close feedback" className="-mr-2 -mt-2 grid h-10 w-10 place-items-center rounded-[var(--r-sm)] text-[var(--fg-3)] hover:bg-[#0b152a]/5 hover:text-[var(--fg-1)]">
               <X className="h-4 w-4" aria-hidden />
             </button>
           </div>
@@ -112,7 +112,7 @@ export function FeedbackPrompt({
                 aria-label={`${n} of 5`}
                 onClick={() => setRating(n)}
                 className={`h-10 rounded-[var(--r-sm)] border text-[13px] font-medium tabular-nums ${
-                  rating === n ? "border-[var(--fg-2)] bg-white/[0.08] text-[var(--fg-1)]" : "border-[var(--line-1)] text-[var(--fg-3)] hover:border-[var(--line-3)] hover:text-[var(--fg-1)]"
+                  rating === n ? "border-[var(--fg-2)] bg-[#0b152a]/[0.08] text-[var(--fg-1)]" : "border-[var(--line-1)] text-[var(--fg-3)] hover:border-[var(--line-3)] hover:text-[var(--fg-1)]"
                 }`}
               >
                 {n}
@@ -125,7 +125,7 @@ export function FeedbackPrompt({
                 <span className="sr-only">What should we improve?</span>
                 <textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={2} placeholder="What should we improve? (optional)" className="n-textarea resize-none text-[13px]" />
               </label>
-              {error ? <p role="alert" className="mt-2 text-[12px] text-[var(--warn-fg,#F5B942)]">{error}</p> : null}
+              {error ? <p role="alert" className="mt-2 text-[12px] text-[var(--warn-fg,#b7791f)]">{error}</p> : null}
               <button type="button" disabled={busy} onClick={() => void submit()} className="n-btn n-btn--primary n-btn--sm mt-3 w-full">
                 {busy ? "Sending…" : "Send feedback"}
               </button>

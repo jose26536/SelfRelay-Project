@@ -12,7 +12,7 @@ import {
   quoteLeadResult,
 } from "./products";
 
-describe("NORO three-product commercialization", () => {
+describe("SelfRelay three-product commercialization", () => {
   it("keeps three distinct product surfaces and one shared account", async () => {
     assert.deepEqual(
       NORO_PRODUCTS.map((p) => p.id),

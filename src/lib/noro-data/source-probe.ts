@@ -143,7 +143,7 @@ async function probeOpenAlex(fetchImpl: FetchLike, env: NodeJS.ProcessEnv): Prom
   const key = present(env.OPENALEX_API_KEY, 8);
   const url = new URL("https://api.openalex.org/institutions");
   url.searchParams.set("per-page", "1");
-  url.searchParams.set("mailto", "data@n0ro.com");
+  url.searchParams.set("mailto", "data@selfrelay.com");
   if (key) url.searchParams.set("api_key", key);
   try {
     const { status, json } = await jsonCall(fetchImpl, url.toString());
@@ -268,7 +268,7 @@ async function probeApollo(fetchImpl: FetchLike, env: NodeJS.ProcessEnv): Promis
   }
   try {
     const { status, json } = await jsonCall(fetchImpl, "https://api.apollo.io/api/v1/auth/health", {
-      headers: { "x-api-key": key, accept: "application/json", "user-agent": "NORO-Data/1.0" },
+      headers: { "x-api-key": key, accept: "application/json", "user-agent": "SelfRelay-Data/1.0" },
     });
     const body = json as { healthy?: boolean; is_logged_in?: boolean } | null;
     const useful = status === 200 && body?.healthy === true;
@@ -446,7 +446,7 @@ async function probeBrave(fetchImpl: FetchLike, env: NodeJS.ProcessEnv): Promise
       COST_OR_QUOTA: "Paid Search API. ToS forbid redistribute/resell.",
       STORAGE_POLICY_STATUS: pol.storage,
       REDISTRIBUTION_POLICY_STATUS: pol.redistribution,
-      NORO_USE_CASE: "Not a NORO corpus source. Probe only.",
+      NORO_USE_CASE: "Not a SelfRelay corpus source. Probe only.",
       FINAL_STATUS: "PERMISSION REQUIRED",
       contribution: "Web search is not stored.",
       note: "No Brave Search key. Results would not be stored even with a key.",
@@ -454,7 +454,7 @@ async function probeBrave(fetchImpl: FetchLike, env: NodeJS.ProcessEnv): Promise
   }
   try {
     const url = new URL("https://api.search.brave.com/res/v1/web/search");
-    url.searchParams.set("q", "n0ro.com");
+    url.searchParams.set("q", "selfrelay.com");
     url.searchParams.set("count", "1");
     const { status, json } = await jsonCall(fetchImpl, url.toString(), {
       headers: { Accept: "application/json", "X-Subscription-Token": key, "user-agent": OWNED_UA },
@@ -488,7 +488,7 @@ async function probeBrave(fetchImpl: FetchLike, env: NodeJS.ProcessEnv): Promise
       COST_OR_QUOTA: "Paid Search API.",
       STORAGE_POLICY_STATUS: "do_not_store",
       REDISTRIBUTION_POLICY_STATUS: "forbidden",
-      NORO_USE_CASE: "Not a NORO corpus source.",
+      NORO_USE_CASE: "Not a SelfRelay corpus source.",
       FINAL_STATUS: "NOT PROVEN",
       contribution: "Web search is not stored.",
       note: error instanceof Error ? error.message : "brave_probe_failed",

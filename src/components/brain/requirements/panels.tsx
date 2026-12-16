@@ -54,10 +54,10 @@ export function OverviewPanel({ data }: { data: RequirementsOverview }) {
         />
       </div>
       <StudioCard>
-        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
           Diff
         </p>
-        <p className="mt-2 text-[14px] text-stone-300">{current.diff.summary}</p>
+        <p className="mt-2 text-[14px] text-stone-700">{current.diff.summary}</p>
         <div className="mt-4 flex flex-wrap gap-3 text-[12px] text-stone-500">
           <span>+{current.diff.addedIds.length} added</span>
           <span>−{current.diff.removedIds.length} removed</span>
@@ -74,26 +74,26 @@ export function OverviewPanel({ data }: { data: RequirementsOverview }) {
         ) : null}
       </StudioCard>
       <StudioCard>
-        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
           Source inventory
         </p>
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
           {current.sourceInventory.map((item) => (
             <div
               key={item.ref}
-              className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.02] px-3 py-2"
+              className="flex items-center justify-between gap-3 rounded-xl bg-[#0b152a]/[0.02] px-3 py-2"
             >
               <div>
-                <p className="text-[13px] text-stone-200">{item.label}</p>
-                <p className="text-[11px] text-stone-600">
+                <p className="text-[13px] text-stone-800">{item.label}</p>
+                <p className="text-[11px] text-stone-400">
                   {item.layer} · {item.section}
                 </p>
               </div>
               <span
                 className={`rounded-full px-2 py-0.5 text-[11px] ring-1 ${
                   item.present
-                    ? "bg-emerald-500/10 text-emerald-300 ring-emerald-500/20"
-                    : "bg-white/[0.03] text-stone-500 ring-white/10"
+                    ? "bg-emerald-500/10 text-emerald-700 ring-emerald-500/20"
+                    : "bg-[#0b152a]/[0.03] text-stone-500 ring-[#0b152a]/10"
                 }`}
               >
                 {item.present ? "Present" : "Missing"}
@@ -102,7 +102,7 @@ export function OverviewPanel({ data }: { data: RequirementsOverview }) {
           ))}
         </div>
       </StudioCard>
-      <p className="text-[12px] text-stone-600">
+      <p className="text-[12px] text-stone-400">
         Requirements Intelligence adds Coverage, Conflicts, Dependency Graph,
         Gap Analysis, and Completeness. No technology is selected here.
       </p>
@@ -131,8 +131,8 @@ export function FunctionalPanel({
               <PriorityPill value={req.priority} />
               <StatusPill value={req.status} />
             </div>
-            <p className="mt-3 text-[15px] text-stone-50">{req.title}</p>
-            <p className="mt-2 text-[13px] leading-relaxed text-stone-400">
+            <p className="mt-3 text-[15px] text-stone-950">{req.title}</p>
+            <p className="mt-2 text-[13px] leading-relaxed text-stone-600">
               {req.description}
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -171,12 +171,12 @@ export function FunctionalPanel({
               />
             </div>
             <div className="mt-4">
-              <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+              <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
                 Acceptance criteria
               </p>
               <ul className="mt-2 space-y-1">
                 {req.acceptanceCriteria.map((c) => (
-                  <li key={c} className="text-[13px] text-stone-400">
+                  <li key={c} className="text-[13px] text-stone-600">
                     — {c}
                   </li>
                 ))}
@@ -213,13 +213,13 @@ export function NonFunctionalPanel({
           <StudioCard key={req.id}>
             <div className="flex flex-wrap items-center gap-2">
               <IdPill value={req.id} />
-              <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[11px] text-stone-400 ring-1 ring-white/10">
+              <span className="rounded-full bg-[#0b152a]/[0.04] px-2.5 py-1 text-[11px] text-stone-600 ring-1 ring-[#0b152a]/10">
                 {req.category}
               </span>
               <PriorityPill value={req.priority} />
             </div>
-            <p className="mt-3 text-[15px] text-stone-50">{req.title}</p>
-            <p className="mt-2 text-[13px] text-stone-400">{req.description}</p>
+            <p className="mt-3 text-[15px] text-stone-950">{req.title}</p>
+            <p className="mt-2 text-[13px] text-stone-600">{req.description}</p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <Field label="Metric" value={req.metric} />
               <Field label="Target" value={req.target} />
@@ -233,11 +233,11 @@ export function NonFunctionalPanel({
               <Field label="Monitoring" value={req.monitoringStrategy} />
               <Field label="Priority" value={req.priority} />
             </div>
-            <div className="mt-4 rounded-xl bg-white/[0.03] px-3 py-2">
-              <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+            <div className="mt-4 rounded-xl bg-[#0b152a]/[0.03] px-3 py-2">
+              <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
                 Measurable target
               </p>
-              <p className="mt-1 text-[13px] text-stone-200">
+              <p className="mt-1 text-[13px] text-stone-800">
                 {req.measurableTarget}
               </p>
             </div>
@@ -269,7 +269,7 @@ export function ConstraintsPanel({
               <IdPill value={c.id} />
               <span className="text-[11px] text-stone-500">{c.category}</span>
             </div>
-            <p className="mt-3 text-[14px] text-stone-200">{c.statement}</p>
+            <p className="mt-3 text-[14px] text-stone-800">{c.statement}</p>
             <Sources sources={c.sources} />
           </StudioCard>
         ))}
@@ -281,7 +281,7 @@ export function ConstraintsPanel({
               <IdPill value={c.id} />
               <span className="text-[11px] text-stone-500">{c.category}</span>
             </div>
-            <p className="mt-3 text-[14px] text-stone-200">{c.statement}</p>
+            <p className="mt-3 text-[14px] text-stone-800">{c.statement}</p>
             <Sources sources={c.sources} />
           </StudioCard>
         ))}
@@ -290,7 +290,7 @@ export function ConstraintsPanel({
         {current.assumptions.map((a) => (
           <StudioCard key={a.id}>
             <IdPill value={a.id} />
-            <p className="mt-3 text-[14px] text-stone-200">{a.statement}</p>
+            <p className="mt-3 text-[14px] text-stone-800">{a.statement}</p>
             <Sources sources={a.sources} />
           </StudioCard>
         ))}
@@ -318,9 +318,9 @@ export function TraceabilityPanel({
         <MetricTile label="Defects" value={String(matrix.defectCount)} />
         <MetricTile label="Coverage" value={`${matrix.coveragePercent}%`} />
       </div>
-      <div className="overflow-x-auto rounded-2xl ring-1 ring-white/[0.06]">
+      <div className="overflow-x-auto rounded-2xl ring-1 ring-[#0b152a]/[0.06]">
         <table className="min-w-full text-left text-[13px]">
-          <thead className="bg-white/[0.03] text-stone-500">
+          <thead className="bg-[#0b152a]/[0.03] text-stone-500">
             <tr>
               <th className="px-4 py-3 font-medium">ID</th>
               <th className="px-4 py-3 font-medium">Section</th>
@@ -332,12 +332,12 @@ export function TraceabilityPanel({
           </thead>
           <tbody>
             {matrix.rows.map((row) => (
-              <tr key={row.requirementId} className="border-t border-white/[0.04]">
-                <td className="px-4 py-3 text-stone-100">{row.requirementId}</td>
-                <td className="px-4 py-3 capitalize text-stone-400">
+              <tr key={row.requirementId} className="border-t border-[#0b152a]/[0.04]">
+                <td className="px-4 py-3 text-stone-900">{row.requirementId}</td>
+                <td className="px-4 py-3 capitalize text-stone-600">
                   {row.section.replace("_", " ")}
                 </td>
-                <td className="px-4 py-3 text-stone-300">{row.title}</td>
+                <td className="px-4 py-3 text-stone-700">{row.title}</td>
                 <td className="px-4 py-3 text-stone-500">
                   {row.blueprintSources.map((s) => s.ref).join(", ") || "—"}
                 </td>
@@ -346,9 +346,9 @@ export function TraceabilityPanel({
                 </td>
                 <td className="px-4 py-3">
                   {row.complete ? (
-                    <span className="text-emerald-300">OK</span>
+                    <span className="text-emerald-700">OK</span>
                   ) : (
-                    <span className="text-amber-200" title={row.defect}>
+                    <span className="text-amber-800" title={row.defect}>
                       Defect
                     </span>
                   )}
@@ -381,7 +381,7 @@ export function HistoryPanel({ data }: { data: RequirementsOverview }) {
             className="flex flex-wrap items-center justify-between gap-3"
           >
             <div>
-              <p className="text-[15px] text-stone-50">v{item.version}</p>
+              <p className="text-[15px] text-stone-950">v{item.version}</p>
               <p className="mt-1 text-[12px] text-stone-500">
                 {new Date(item.createdAt).toLocaleString()}
                 {item.approvedAt
@@ -394,7 +394,7 @@ export function HistoryPanel({ data }: { data: RequirementsOverview }) {
         ))}
       </div>
       <StudioCard>
-        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
           Package events
         </p>
         <div className="mt-3 space-y-2">
@@ -410,11 +410,11 @@ export function HistoryPanel({ data }: { data: RequirementsOverview }) {
                   key={event.id}
                   className="flex items-start justify-between gap-3 text-[13px]"
                 >
-                  <p className="text-stone-300">
-                    <span className="text-stone-100">{event.action}</span> —{" "}
+                  <p className="text-stone-700">
+                    <span className="text-stone-900">{event.action}</span> —{" "}
                     {event.note}
                   </p>
-                  <p className="shrink-0 text-stone-600">
+                  <p className="shrink-0 text-stone-400">
                     {new Date(event.createdAt).toLocaleString()}
                   </p>
                 </div>
@@ -448,35 +448,35 @@ export function CoveragePanel({
         {coverage.categories.map((cat) => (
           <StudioCard key={cat.category}>
             <div className="flex items-center justify-between gap-3">
-              <p className="text-[15px] text-stone-50">{cat.category}</p>
+              <p className="text-[15px] text-stone-950">{cat.category}</p>
               <p className="font-display text-[1.4rem]">{cat.percent}%</p>
             </div>
-            <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-stone-600">
+            <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-stone-400">
               Present
             </p>
             <ul className="mt-1 space-y-1">
               {cat.present.length ? (
                 cat.present.map((p) => (
-                  <li key={p} className="text-[12px] text-stone-400">
+                  <li key={p} className="text-[12px] text-stone-600">
                     — {p}
                   </li>
                 ))
               ) : (
-                <li className="text-[12px] text-stone-600">None</li>
+                <li className="text-[12px] text-stone-400">None</li>
               )}
             </ul>
-            <p className="mt-3 text-[11px] uppercase tracking-[0.14em] text-stone-600">
+            <p className="mt-3 text-[11px] uppercase tracking-[0.14em] text-stone-400">
               Missing
             </p>
             <ul className="mt-1 space-y-1">
               {cat.missing.length ? (
                 cat.missing.map((m) => (
-                  <li key={m} className="text-[12px] text-amber-200/90">
+                  <li key={m} className="text-[12px] text-amber-800/90">
                     — {m}
                   </li>
                 ))
               ) : (
-                <li className="text-[12px] text-stone-600">None</li>
+                <li className="text-[12px] text-stone-400">None</li>
               )}
             </ul>
           </StudioCard>
@@ -505,14 +505,14 @@ export function ConflictsPanel({
         {conflicts.map((c) => (
           <StudioCard key={c.id}>
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-[11px] text-amber-200 ring-1 ring-amber-500/20">
+              <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-[11px] text-amber-800 ring-1 ring-amber-500/20">
                 {c.type.replace(/_/g, " ")}
               </span>
-              <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[11px] text-stone-400 ring-1 ring-white/10">
+              <span className="rounded-full bg-[#0b152a]/[0.04] px-2.5 py-1 text-[11px] text-stone-600 ring-1 ring-[#0b152a]/10">
                 {c.severity}
               </span>
             </div>
-            <p className="mt-3 text-[14px] text-stone-100">{c.summary}</p>
+            <p className="mt-3 text-[14px] text-stone-900">{c.summary}</p>
             <p className="mt-2 text-[12px] text-stone-500">
               {c.requirementIds.join(" · ")}
             </p>
@@ -566,7 +566,7 @@ export function GapAnalysisPanel({
             <p className="text-[11px] uppercase tracking-[0.14em] text-stone-500">
               {item.area}
             </p>
-            <p className="mt-2 text-[14px] text-stone-200">{item.observation}</p>
+            <p className="mt-2 text-[14px] text-stone-800">{item.observation}</p>
             {item.relatedRequirementIds.length ? (
               <p className="mt-2 text-[12px] text-stone-500">
                 Related: {item.relatedRequirementIds.join(", ")}
@@ -609,8 +609,8 @@ export function CompletenessPanel({
         {completeness.factors.map((f) => (
           <StudioCard key={f.key}>
             <div className="flex items-center justify-between gap-3">
-              <p className="text-[14px] text-stone-100">{f.label}</p>
-              <p className="text-[13px] text-stone-300">
+              <p className="text-[14px] text-stone-900">{f.label}</p>
+              <p className="text-[13px] text-stone-700">
                 {f.value} × {f.weight} = {f.contribution}
               </p>
             </div>
@@ -641,10 +641,10 @@ function EmptyIntel() {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
         {label}
       </p>
-      <p className="mt-1 text-[13px] leading-relaxed text-stone-300">{value}</p>
+      <p className="mt-1 text-[13px] leading-relaxed text-stone-700">{value}</p>
     </div>
   );
 }
@@ -676,7 +676,7 @@ function Sources({
       {sources.map((s) => (
         <span
           key={`${s.layer}-${s.ref}-${s.excerpt ?? ""}`}
-          className="rounded-full bg-white/[0.03] px-2.5 py-1 text-[11px] text-stone-500 ring-1 ring-white/10"
+          className="rounded-full bg-[#0b152a]/[0.03] px-2.5 py-1 text-[11px] text-stone-500 ring-1 ring-[#0b152a]/10"
           title={s.excerpt}
         >
           {s.layer}:{s.section}
@@ -688,7 +688,7 @@ function Sources({
 
 function IdPill({ value }: { value: string }) {
   return (
-    <span className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-stone-200">
+    <span className="rounded-full bg-[#0b152a]/[0.06] px-2.5 py-1 text-[11px] text-stone-800">
       {value}
     </span>
   );
@@ -696,7 +696,7 @@ function IdPill({ value }: { value: string }) {
 
 function PriorityPill({ value }: { value: string }) {
   return (
-    <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[11px] text-stone-950">
+    <span className="rounded-full bg-stone-900 px-2 py-0.5 text-[11px] text-stone-50">
       {value}
     </span>
   );
@@ -705,10 +705,10 @@ function PriorityPill({ value }: { value: string }) {
 function StatusPill({ value }: { value: string }) {
   const tone =
     value === "approved"
-      ? "bg-emerald-500/15 text-emerald-300 ring-emerald-500/20"
+      ? "bg-emerald-500/15 text-emerald-700 ring-emerald-500/20"
       : value === "archived"
-        ? "bg-stone-500/15 text-stone-400 ring-stone-500/20"
-        : "bg-white/[0.04] text-stone-300 ring-white/10";
+        ? "bg-stone-500/15 text-stone-600 ring-stone-500/20"
+        : "bg-[#0b152a]/[0.04] text-stone-700 ring-[#0b152a]/10";
   return (
     <span
       className={`inline-flex rounded-full px-2.5 py-1 text-[11px] capitalize ring-1 ${tone}`}

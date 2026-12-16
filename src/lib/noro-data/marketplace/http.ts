@@ -1103,7 +1103,7 @@ export async function handleMarketplaceSellerConnectPost(request: NextRequest) {
       requestId,
       ...started,
       message:
-        "Stripe Connect test onboarding link created. N0RO payouts remain disabled until explicit A7/A8 approval.",
+        "Stripe Connect test onboarding link created. SelfRelay payouts remain disabled until explicit A7/A8 approval.",
     });
   } catch (e) {
     const code = (e as { code?: string }).code || "error";

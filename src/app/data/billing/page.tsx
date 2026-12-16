@@ -3,7 +3,7 @@ import { TrialRecoveryNotice } from '@/components/noro-data/TrialRecoveryNotice'
 import { AuthGate } from "@/components/noro-data/AuthGate";
 import { BillingBoard } from "@/components/noro-data/ProductWorkspace";
 
-export const metadata = { title: "N0RO billing" };
+export const metadata = { title: "SelfRelay billing" };
 
 export default function BillingPage() {
   return (

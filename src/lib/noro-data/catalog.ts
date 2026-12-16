@@ -99,7 +99,7 @@ export const CAPABILITIES: CapabilitySpec[] = [
     internalCogsUsd: usd(
       0.00002,
       "ASSUMPTION",
-      "Lite API is free; COGS is NORO egress + cache",
+      "Lite API is free; COGS is SelfRelay egress + cache",
     ),
   },
   {
@@ -167,9 +167,9 @@ export const CAPABILITIES: CapabilitySpec[] = [
     id: "content.search",
     category: "content",
     action: "search",
-    title: "Search NORO stored intelligence",
+    title: "Search SelfRelay stored intelligence",
     summary:
-      "Normalized search over the NORO Data Store. Pass sources=youtube to acquire public YouTube search into the store (TTL cache, attribution required). Reddit is not acquired.",
+      "Normalized search over the SelfRelay Data Store. Pass sources=youtube to acquire public YouTube search into the store (TTL cache, attribution required). Reddit is not acquired.",
     state: "internal-beta",
     sourceClass: "C",
     legal: "CLEARED WITH CONDITIONS",
@@ -192,7 +192,7 @@ export const CAPABILITIES: CapabilitySpec[] = [
     action: "video",
     title: "Normalized video",
     summary:
-      "Public video metadata via the NORO provider router. Current cleared source: YouTube Data API v3.",
+      "Public video metadata via the SelfRelay provider router. Current cleared source: YouTube Data API v3.",
     state: "internal-beta",
     sourceClass: "C",
     legal: "CLEARED WITH CONDITIONS",
@@ -235,7 +235,7 @@ export const CAPABILITIES: CapabilitySpec[] = [
     category: "youtube",
     action: "search",
     title: "YouTube search",
-    summary: "Public YouTube search. NORO owns the upstream key; customers use a noro_ key.",
+    summary: "Public YouTube search. SelfRelay owns the upstream key; customers use a noro_ key.",
     state: "internal-beta",
     sourceClass: "C",
     legal: "CLEARED WITH CONDITIONS",
@@ -384,12 +384,12 @@ export const CAPABILITIES: CapabilitySpec[] = [
     action: "multi",
     title: "Universal search",
     summary:
-      "Multi-source search over store-first NORO sources. sources=[\"auto\"] uses cleared, credentialed sources only.",
+      "Multi-source search over store-first SelfRelay sources. sources=[\"auto\"] uses cleared, credentialed sources only.",
     state: "internal-beta",
     sourceClass: "C",
     legal: "CLEARED WITH CONDITIONS",
     legalNote:
-      "Composes LIVE/cleared sources only. YouTube included when NORO credential is present. Reddit/Meta/X/TikTok are not acquired.",
+      "Composes LIVE/cleared sources only. YouTube included when SelfRelay credential is present. Reddit/Meta/X/TikTok are not acquired.",
     credits: 1,
     freshnessSlaSeconds: 300,
     cacheTtlSeconds: 30,
@@ -432,7 +432,7 @@ export const CAPABILITIES: CapabilitySpec[] = [
     state: "internal-beta",
     sourceClass: "E",
     legal: "CLEARED",
-    legalNote: "NORO-owned test fixture. Not a customer product. Not advertised LIVE.",
+    legalNote: "SelfRelay-owned test fixture. Not a customer product. Not advertised LIVE.",
     credits: 1,
     freshnessSlaSeconds: 0,
     cacheTtlSeconds: 0,
@@ -450,12 +450,12 @@ export const CAPABILITIES: CapabilitySpec[] = [
     action: "search",
     title: "Company search",
     summary:
-      "Store-first B2B company discovery. NORO corpus first, then customer-funded provider discovery. Contact enrichment is on demand.",
+      "Store-first B2B company discovery. SelfRelay corpus first, then customer-funded provider discovery. Contact enrichment is on demand.",
     state: "internal-beta",
     sourceClass: "B",
     legal: "CLEARED WITH CONDITIONS",
     legalNote:
-      "Normalized NORO companies. Coresignal search is free; collect is customer-funded trial credits. Apollo discovery is plan-gated. Raw provider dumps are not redistributed. Retrieved 2026-09-16.",
+      "Normalized SelfRelay companies. Coresignal search is free; collect is customer-funded trial credits. Apollo discovery is plan-gated. Raw provider dumps are not redistributed. Retrieved 2026-09-16.",
     credits: 1,
     freshnessSlaSeconds: 86_400,
     cacheTtlSeconds: 86_400,
@@ -472,7 +472,7 @@ export const CAPABILITIES: CapabilitySpec[] = [
     category: "companies",
     action: "profile",
     title: "Company profile",
-    summary: "Normalized company entity from the NORO graph, with on-demand collect if missing and customer-funded.",
+    summary: "Normalized company entity from the SelfRelay graph, with on-demand collect if missing and customer-funded.",
     state: "internal-beta",
     sourceClass: "B",
     legal: "CLEARED WITH CONDITIONS",
@@ -536,7 +536,7 @@ export const CAPABILITIES: CapabilitySpec[] = [
     category: "contacts",
     action: "enrich",
     title: "Contact enrichment",
-    summary: "On-demand contact enrichment. Customer-funded. NORO never fabricates email or phone.",
+    summary: "On-demand contact enrichment. Customer-funded. SelfRelay never fabricates email or phone.",
     state: "internal-beta",
     sourceClass: "B",
     legal: "CLEARED WITH CONDITIONS",
@@ -648,7 +648,7 @@ export const CANDIDATES: ScoredCandidate[] = (
   },
   {
     id: "web.extract",
-    title: "Clean text from URL (NORO-owned fetch)",
+    title: "Clean text from URL (SelfRelay-owned fetch)",
     axes: {
       demand: 9,
       margin: 7,
@@ -787,7 +787,7 @@ export function publicLiveEndpoints(): CapabilitySpec[] {
 
 /** Intelligence APIs sold on the same noro_ key. Not routed through the raw gateway. */
 export const INTEL_ENDPOINTS = [
-  { id: "intel.ask", path: "/api/v1/noro-data/ask", credits: 1, summary: "Ask NORO: natural-language plan over stored companies" },
+  { id: "intel.ask", path: "/api/v1/noro-data/ask", credits: 1, summary: "Ask SelfRelay: natural-language plan over stored companies" },
   { id: "intel.search", path: "/api/v1/noro-data/search", credits: 1, summary: "Store-first intelligence search" },
   { id: "intel.trends", path: "/api/v1/noro-data/trends", credits: 1, summary: "Explainable rankings from stored observations" },
   { id: "intel.entities", path: "/api/v1/noro-data/entities/{id}", credits: 1, summary: "Entity graph, history, provenance" },

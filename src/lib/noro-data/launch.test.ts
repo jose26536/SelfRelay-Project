@@ -190,7 +190,7 @@ describe("customer-funded premium enrichment", () => {
   });
 });
 
-describe("Ask NORO launch queries", () => {
+describe("Ask SelfRelay launch queries", () => {
   beforeEach(() => {
     resetKnowledgeStore();
     resetOwnedCorpus();
@@ -432,7 +432,7 @@ describe("product UI launch positioning", () => {
     assert.equal(HERO.primaryHref, "/verify");
     assert.equal(HERO.secondaryHref, "#products");
     assert.ok(HERO.primaryCta.length > 0 && HERO.secondaryCta.length > 0);
-    assert.doesNotMatch(HERO.subtext, /NORO Pay|NORO Card/);
+    assert.doesNotMatch(HERO.subtext, /SelfRelay Pay|SelfRelay Card/);
     assert.ok(NAV_LINKS.some((link) => link.href === "/data/api"));
     assert.ok(!NAV_LINKS.some((link) => /idea|start building|ask noro/i.test(link.label)));
   });

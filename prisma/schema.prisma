@@ -1040,7 +1040,7 @@ model NoroDataRateWindow {
   @@unique([bucket, window])
 }
 
-/// Reusable (or TTL-cached) normalized NORO Data records. Deduped by canonicalKey.
+/// Reusable (or TTL-cached) normalized SelfRelay Data records. Deduped by canonicalKey.
 model NoroDataRecord {
   id                   String   @id
   capabilityId         String

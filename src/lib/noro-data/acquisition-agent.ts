@@ -86,7 +86,7 @@ export const ACQUISITION_CANDIDATES: AcquisitionCandidate[] = [
     redistributionAllowed: false,
     attribution: "Data from YouTube. YouTube Branding Guidelines.",
     cachePolicy:
-      "Non-Authorized Data may be stored ≤30 days then delete or refresh (Developer Policies III.E.4.d). NORO TTLs are hours, not 30 days.",
+      "Non-Authorized Data may be stored ≤30 days then delete or refresh (Developer Policies III.E.4.d). SelfRelay TTLs are hours, not 30 days.",
     costPer1kCustomerRequests: {
       amountUsd: 0,
       kind: "FACT",
@@ -111,7 +111,7 @@ export const ACQUISITION_CANDIDATES: AcquisitionCandidate[] = [
     storageAllowed: true,
     redistributionAllowed: true,
     attribution: "Wikidata, CC0.",
-    cachePolicy: "Reusable. NORO 24h TTL.",
+    cachePolicy: "Reusable. SelfRelay 24h TTL.",
     costPer1kCustomerRequests: {
       amountUsd: 0.02,
       kind: "ASSUMPTION",
@@ -132,7 +132,7 @@ export const ACQUISITION_CANDIDATES: AcquisitionCandidate[] = [
     storageAllowed: true,
     redistributionAllowed: true,
     attribution: "Source: World Bank Open Data. CC BY 4.0.",
-    cachePolicy: "Reusable with attribution. NORO 24h TTL.",
+    cachePolicy: "Reusable with attribution. SelfRelay 24h TTL.",
     costPer1kCustomerRequests: {
       amountUsd: 0.02,
       kind: "ASSUMPTION",
@@ -159,7 +159,7 @@ export const ACQUISITION_CANDIDATES: AcquisitionCandidate[] = [
       kind: "ASSUMPTION",
       note: "Unknown until commercial quote.",
     },
-    notes: ["CONTRACT_REQUIRED for NORO commercial resale."],
+    notes: ["CONTRACT_REQUIRED for SelfRelay commercial resale."],
   },
   {
     providerId: "brave_search",
@@ -254,7 +254,7 @@ export function runAcquisition(
     humanAction =
       "Google Cloud: enable YouTube Data API v3, create an API key restricted to that API, then `fly secrets set YOUTUBE_API_KEY=... --app n0ro` (YOUTUBE_DATA_API_KEY is also accepted). Do not reuse GEMINI_API_KEY. Do not paste the key into git, frontend, logs, or docs.";
   } else if (classification === "HUMAN_CREDENTIAL_REQUIRED") {
-    humanAction = `Set ${candidate.envCredential ?? "the provider credential"} on the NORO host. Do not bypass signup, CAPTCHA, OAuth consent, or billing confirmation.`;
+    humanAction = `Set ${candidate.envCredential ?? "the provider credential"} on the SelfRelay host. Do not bypass signup, CAPTCHA, OAuth consent, or billing confirmation.`;
   } else if (classification === "CONTRACT_REQUIRED") {
     humanAction = `Sign the commercial ${candidate.title} contract, then provide the production credential.`;
   }

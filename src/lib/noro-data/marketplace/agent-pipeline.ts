@@ -359,7 +359,7 @@ export function runMarketplaceAgentPipeline(input: {
       name,
       type: col?.inferredType || "string",
       description: name.startsWith("_noro_")
-        ? "N0RO pipeline field (provenance / enrichment)"
+        ? "SelfRelay pipeline field (provenance / enrichment)"
         : `Source field "${name}"`,
       sourceDate: now().slice(0, 10),
     };
@@ -391,7 +391,7 @@ export function runMarketplaceAgentPipeline(input: {
     agent("data_product_builder", "Build final product package: schema, docs, quality report, export modes.", [
       `${fieldDefinitions.length} field definitions`,
       `Delivery: ${product.deliveryModes.join(", ")} · pricing: ${product.pricingModel}`,
-      `Revenue example (not final): owner ${product.ownerShareBps / 100}% / N0RO ${product.commissionBps / 100}%`,
+      `Revenue example (not final): owner ${product.ownerShareBps / 100}% / SelfRelay ${product.commissionBps / 100}%`,
     ], { fields: fieldDefinitions.length }),
   );
 

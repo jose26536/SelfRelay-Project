@@ -196,7 +196,7 @@ export type PurchaseIntent = {
 export const EXAMPLE_REVENUE_SHARE = {
   ownerBps: 8500,
   noroBps: 1500,
-  note: "Example only ($100 → owner $85 / N0RO $15). Storage, AI, support, payment fees, refunds, and enrichment can reduce N0RO margin. API subscription share must be attributable to a seller dataset.",
+  note: "Example only ($100 → owner $85 / SelfRelay $15). Storage, AI, support, payment fees, refunds, and enrichment can reduce SelfRelay margin. API subscription share must be attributable to a seller dataset.",
 } as const;
 
 export const MARKETPLACE_AGENTS = {
@@ -236,7 +236,7 @@ export type ProductListing = {
   deliveryModes: Array<"csv_download" | "json_download" | "api">;
   licenceName: string;
   buyerPermissions: string;
-  /** N0RO commission in basis points (example default 1500 = 15%). */
+  /** SelfRelay commission in basis points (example default 1500 = 15%). */
   commissionBps: number;
   ownerShareBps: number;
   apiSchema: Record<string, unknown>;

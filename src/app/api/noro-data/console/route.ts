@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
     const message = error instanceof Error ? error.message : "";
     if (/Can't reach database|session_secret_missing|P1001|P1017/i.test(message)) {
       return jsonError(
-        "NORO cannot reach the account store right now. Try again shortly.",
+        "SelfRelay cannot reach the account store right now. Try again shortly.",
         503,
         "store_unavailable",
       );
@@ -424,7 +424,7 @@ async function postConsole(request: NextRequest) {
     if (account?.killSwitch) return jsonError("Account paused", 423, "kill_switch");
     const { verifyAnalysis } = await import("@/lib/noro-data/verify/analysis");
     const result = await verifyAnalysis(store, accountId, { lei: typeof body.lei === "string" ? body.lei : undefined, query: typeof body.query === "string" ? body.query : undefined });
-    if (!result.ok) return jsonError(result.code === "intelligence_plan_required" ? "AI analysis uses your NORO Intelligence allowance. Start an Intelligence trial or manage billing." : result.code === "rate_limited" ? "Too many analysis requests. Wait a minute and try again." : result.code === "kill_switch" ? "Account paused" : "Verification could not be re-read for analysis.", result.status, result.code);
+    if (!result.ok) return jsonError(result.code === "intelligence_plan_required" ? "AI analysis uses your SelfRelay Intelligence allowance. Start an Intelligence trial or manage billing." : result.code === "rate_limited" ? "Too many analysis requests. Wait a minute and try again." : result.code === "kill_switch" ? "Account paused" : "Verification could not be re-read for analysis.", result.status, result.code);
     return NextResponse.json({ ok: true, result: { verified: result.verified, ask: result.ask }, ...(await consoleSnapshot(accountId)) });
   }
 
@@ -482,7 +482,7 @@ async function postConsole(request: NextRequest) {
   }
 
   if (action === "premium_enrich") {
-    return jsonError("Contact enrichment is not included in current NORO plans. Nothing was charged.", 403, "contacts_not_included");
+    return jsonError("Contact enrichment is not included in current SelfRelay plans. Nothing was charged.", 403, "contacts_not_included");
   }
 
   if (action === "pipeline_upsert") {

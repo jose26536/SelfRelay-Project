@@ -1,5 +1,5 @@
 import { socialApiProjection } from "./social";
-/** Additive HTTP view of existing NORO results. Never acquires, stores or verifies data. */
+/** Additive HTTP view of existing SelfRelay results. Never acquires, stores or verifies data. */
 export type NoroCoreResponse<T = unknown> = {
   schemaVersion: "noro.core.v1";
   data: T | null;

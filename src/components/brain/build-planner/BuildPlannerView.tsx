@@ -131,7 +131,7 @@ export const BuildPlannerView = memo(function BuildPlannerView({
 
   if (!data) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-400">
+      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-600">
         {error ?? "Build Planner unavailable."}
       </div>
     );
@@ -142,7 +142,7 @@ export const BuildPlannerView = memo(function BuildPlannerView({
   const plan = data.current;
 
   return (
-    <div className="relative min-h-dvh bg-[#070707] text-stone-50">
+    <div className="relative min-h-dvh bg-[#f6f7fb] text-stone-950">
       <div className="pointer-events-none absolute inset-0 bg-atmosphere-subtle" />
       <div className="relative z-10 mx-auto max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
@@ -163,7 +163,7 @@ export const BuildPlannerView = memo(function BuildPlannerView({
               type="button"
               disabled={busy || !ctoReady || !engReady}
               onClick={() => void run()}
-              className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+              className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
             >
               {plan ? "Regenerate plan" : "Run planner"}
             </button>
@@ -171,7 +171,7 @@ export const BuildPlannerView = memo(function BuildPlannerView({
               type="button"
               disabled={busy || !plan || plan.status !== "draft"}
               onClick={() => void transition("review")}
-              className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+              className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
             >
               Send to review
             </button>
@@ -184,7 +184,7 @@ export const BuildPlannerView = memo(function BuildPlannerView({
                 plan.validation.some((v) => v.severity === "error")
               }
               onClick={() => void transition("approved")}
-              className="rounded-full bg-stone-100 px-4 py-2 text-[13px] font-medium text-stone-950 disabled:opacity-40"
+              className="rounded-full bg-stone-900 px-4 py-2 text-[13px] font-medium text-stone-50 disabled:opacity-40"
             >
               Approve plan
             </button>
@@ -192,14 +192,14 @@ export const BuildPlannerView = memo(function BuildPlannerView({
         </div>
 
         {!engReady || !ctoReady ? (
-          <div className="mb-6 rounded-2xl bg-amber-500/10 px-4 py-3 text-[13px] text-amber-100 ring-1 ring-amber-500/20">
+          <div className="mb-6 rounded-2xl bg-amber-500/10 px-4 py-3 text-[13px] text-amber-900 ring-1 ring-amber-500/20">
             Approve the Engineering Session and CTO Review before running Build
             Planner.
           </div>
         ) : null}
 
         {error ? (
-          <div className="mb-6 rounded-2xl bg-red-500/10 px-4 py-3 text-[13px] text-red-200 ring-1 ring-red-500/20">
+          <div className="mb-6 rounded-2xl bg-red-500/10 px-4 py-3 text-[13px] text-red-800 ring-1 ring-red-500/20">
             {error}
           </div>
         ) : null}
@@ -212,8 +212,8 @@ export const BuildPlannerView = memo(function BuildPlannerView({
               onClick={() => setTab(item.id)}
               className={`rounded-full px-3.5 py-1.5 text-[12px] transition ${
                 tab === item.id
-                  ? "bg-white/[0.08] text-stone-50"
-                  : "text-stone-400 hover:text-stone-200"
+                  ? "bg-[#0b152a]/[0.08] text-stone-950"
+                  : "text-stone-600 hover:text-stone-800"
               }`}
             >
               {item.label}
@@ -307,8 +307,8 @@ function Graph({ plan }: { plan: BuildPlanPayload }) {
     <div className="space-y-3">
       {plan.executionGraph.nodes.map((n) => (
         <StudioCard key={n.id}>
-          <p className="text-[15px] text-stone-50">{n.label}</p>
-          <p className="mt-2 text-[13px] text-stone-400">
+          <p className="text-[15px] text-stone-950">{n.label}</p>
+          <p className="mt-2 text-[13px] text-stone-600">
             depends on: {n.dependsOn.join(", ") || "—"}
           </p>
         </StudioCard>
@@ -330,7 +330,7 @@ function Matrix({ plan }: { plan: BuildPlanPayload }) {
     <div className="space-y-3">
       {plan.dependencyMatrix.map((row) => (
         <StudioCard key={row.packageId}>
-          <p className="text-[15px] text-stone-50">{row.packageId}</p>
+          <p className="text-[15px] text-stone-950">{row.packageId}</p>
           <p className="mt-2 text-[12px] text-stone-500">
             depends_on: {row.dependsOn.join(", ") || "—"}
           </p>
@@ -352,7 +352,7 @@ function Matrix({ plan }: { plan: BuildPlanPayload }) {
 function CriticalPath({ plan }: { plan: BuildPlanPayload }) {
   return (
     <StudioCard>
-      <p className="text-[18px] text-stone-50">
+      <p className="text-[18px] text-stone-950">
         {plan.criticalPath.join(" → ")}
       </p>
     </StudioCard>
@@ -364,8 +364,8 @@ function Parallel({ plan }: { plan: BuildPlanPayload }) {
     <div className="space-y-3">
       {plan.parallelGroups.map((g) => (
         <StudioCard key={g.id}>
-          <p className="text-[15px] text-stone-50">{g.label}</p>
-          <p className="mt-2 text-[13px] text-stone-400">
+          <p className="text-[15px] text-stone-950">{g.label}</p>
+          <p className="mt-2 text-[13px] text-stone-600">
             {g.packages.join(", ")}
           </p>
         </StudioCard>
@@ -379,10 +379,10 @@ function Phases({ plan }: { plan: BuildPlanPayload }) {
     <div className="space-y-3">
       {plan.phases.map((p) => (
         <StudioCard key={p.id}>
-          <p className="text-[15px] text-stone-50">
+          <p className="text-[15px] text-stone-950">
             Phase {p.order}: {p.name}
           </p>
-          <p className="mt-2 text-[13px] text-stone-400">
+          <p className="mt-2 text-[13px] text-stone-600">
             {p.packages.join(", ")}
           </p>
           <p className="mt-2 text-[12px] text-stone-500">
@@ -400,8 +400,8 @@ function Milestones({ plan }: { plan: BuildPlanPayload }) {
     <div className="space-y-3">
       {plan.milestones.map((m) => (
         <StudioCard key={m.id}>
-          <p className="text-[15px] text-stone-50">{m.name}</p>
-          <p className="mt-2 text-[13px] text-stone-400">{m.summary}</p>
+          <p className="text-[15px] text-stone-950">{m.name}</p>
+          <p className="mt-2 text-[13px] text-stone-600">{m.summary}</p>
         </StudioCard>
       ))}
     </div>
@@ -415,10 +415,10 @@ function Effort({ plan }: { plan: BuildPlanPayload }) {
         const phase = plan.phases.find((p) => p.id === e.phaseId);
         return (
           <StudioCard key={e.phaseId}>
-            <p className="text-[15px] text-stone-50">
+            <p className="text-[15px] text-stone-950">
               {phase?.name ?? e.phaseId}
             </p>
-            <p className="mt-2 text-[13px] text-stone-400">
+            <p className="mt-2 text-[13px] text-stone-600">
               {e.storyPoints} pts · {e.durationDays}d · {e.complexity} ·{" "}
               {e.risk}
             </p>
@@ -436,7 +436,7 @@ function Risks({ plan }: { plan: BuildPlanPayload }) {
         {plan.riskTimeline.map((r) => (
           <StudioCard key={r.id}>
             <Pill>{r.kind.replace(/_/g, " ")}</Pill>
-            <p className="mt-3 text-[14px] text-stone-100">{r.summary}</p>
+            <p className="mt-3 text-[14px] text-stone-900">{r.summary}</p>
           </StudioCard>
         ))}
       </div>
@@ -447,7 +447,7 @@ function Risks({ plan }: { plan: BuildPlanPayload }) {
               <Pill>{b.severity}</Pill>
               <Pill>{b.type.replace(/_/g, " ")}</Pill>
             </div>
-            <p className="mt-3 text-[14px] text-stone-100">{b.summary}</p>
+            <p className="mt-3 text-[14px] text-stone-900">{b.summary}</p>
           </StudioCard>
         ))}
       </div>
@@ -462,10 +462,10 @@ function Resources({ plan }: { plan: BuildPlanPayload }) {
         const phase = plan.phases.find((p) => p.id === r.phaseId);
         return (
           <StudioCard key={r.phaseId}>
-            <p className="text-[15px] text-stone-50">
+            <p className="text-[15px] text-stone-950">
               {phase?.name ?? r.phaseId}
             </p>
-            <p className="mt-2 text-[13px] text-stone-400">
+            <p className="mt-2 text-[13px] text-stone-600">
               BE {r.backendEngineers} · FE {r.frontendEngineers} · QA{" "}
               {r.qaEngineers} · DevOps {r.devops} · AI {r.aiEngineers} · Design{" "}
               {r.designers} · Product {r.product}
@@ -489,7 +489,7 @@ function Validation({ plan }: { plan: BuildPlanPayload }) {
             <Pill>{v.severity}</Pill>
             <Pill>{v.type.replace(/_/g, " ")}</Pill>
           </div>
-          <p className="mt-3 text-[14px] text-stone-100">{v.summary}</p>
+          <p className="mt-3 text-[14px] text-stone-900">{v.summary}</p>
         </StudioCard>
       ))}
     </div>
@@ -514,8 +514,8 @@ function History({
       <StudioCard>
         <ul className="space-y-2">
           {[...plan.history].reverse().map((h) => (
-            <li key={h.id} className="text-[13px] text-stone-400">
-              <span className="text-stone-200">{h.action}</span> — {h.note}
+            <li key={h.id} className="text-[13px] text-stone-600">
+              <span className="text-stone-800">{h.action}</span> — {h.note}
             </li>
           ))}
         </ul>
@@ -525,13 +525,13 @@ function History({
           value={comment}
           onChange={(e) => onCommentChange(e.target.value)}
           placeholder="Add a review comment"
-          className="min-w-[240px] flex-1 rounded-full bg-white/[0.04] px-4 py-2 text-[13px] text-stone-200 ring-1 ring-white/10 outline-none"
+          className="min-w-[240px] flex-1 rounded-full bg-[#0b152a]/[0.04] px-4 py-2 text-[13px] text-stone-800 ring-1 ring-[#0b152a]/10 outline-none"
         />
         <button
           type="button"
           disabled={busy || !comment.trim()}
           onClick={onComment}
-          className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+          className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
         >
           Comment
         </button>
@@ -556,7 +556,7 @@ function Export({ plan }: { plan: BuildPlanPayload }) {
     <button
       type="button"
       onClick={download}
-      className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+      className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
     >
       Export Build Plan JSON
     </button>
@@ -566,12 +566,12 @@ function Export({ plan }: { plan: BuildPlanPayload }) {
 function List({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="mt-4 first:mt-0">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
         {title}
       </p>
       <ul className="mt-2 space-y-1">
         {items.map((item) => (
-          <li key={item} className="text-[13px] text-stone-400">
+          <li key={item} className="text-[13px] text-stone-600">
             — {item}
           </li>
         ))}
@@ -582,7 +582,7 @@ function List({ title, items }: { title: string; items: string[] }) {
 
 function Pill({ children }: { children: string }) {
   return (
-    <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-300 ring-1 ring-white/10">
+    <span className="rounded-full bg-[#0b152a]/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-700 ring-1 ring-[#0b152a]/10">
       {children}
     </span>
   );

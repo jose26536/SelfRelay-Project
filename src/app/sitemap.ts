@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { publicLiveEndpoints } from "@/lib/noro-data/catalog";
 
-const SITE_URL = "https://n0ro.com";
+const SITE_URL = "https://selfrelay.com";
 
 // Keep this list limited to public pages that are intended to appear in search.
 // Workspace, authentication, account, billing, API, and token routes stay out.

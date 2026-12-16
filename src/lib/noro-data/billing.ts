@@ -32,7 +32,7 @@ export function publicSiteOrigin(candidate?: string) {
   if (fromEnv && !/0\.0\.0\.0|127\.0\.0\.1|localhost/i.test(fromEnv)) {
     return fromEnv.replace(/\/$/, "");
   }
-  return "https://n0ro.com";
+  return "https://selfrelay.com";
 }
 
 export function stripeMode(): "test" | "live" | "unset" {
@@ -203,7 +203,7 @@ async function createCheckout(input: {
         trial_period_days: 2,
         trial_settings: { end_behavior: { missing_payment_method: "cancel" as const } },
       } : {}) },
-      custom_text: { submit: { message: trial ? `$0 today. 2-day free trial, then $${input.amountCents / 100} every month automatically unless you cancel before the trial ends. Manage or cancel in NORO Billing.` : `$${input.amountCents / 100} every month.` } },
+      custom_text: { submit: { message: trial ? `$0 today. 2-day free trial, then $${input.amountCents / 100} every month automatically unless you cancel before the trial ends. Manage or cancel in SelfRelay Billing.` : `$${input.amountCents / 100} every month.` } },
     } : { payment_intent_data: { metadata } }),
     success_url: `${origin}${landing}?billing=success&session_id={CHECKOUT_SESSION_ID}${returnQuery}`,
     cancel_url: `${origin}${landing}?billing=cancel${returnQuery}`,
@@ -237,13 +237,13 @@ export async function createVerifyCheckout(opts: { accountId: string; origin: st
 export async function createCreditCheckout(opts: { accountId: string; packId: string; origin: string }) {
   const pack = CREDIT_PACKS.find((p) => p.id === opts.packId);
   if (!pack) return fail("unknown_pack");
-  return createCheckout({ ...opts, product: "credits", plan: pack.id, amountCents: pack.priceUsd * 100, credits: pack.credits, name: `NORO Data ${pack.credits} credits` });
+  return createCheckout({ ...opts, product: "credits", plan: pack.id, amountCents: pack.priceUsd * 100, credits: pack.credits, name: `SelfRelay Data ${pack.credits} credits` });
 }
 export async function createIntelligenceCheckout(opts: { accountId: string; planId: string; origin: string }) {
   const plan = intelligencePlanById(opts.planId);
   if (plan.id !== opts.planId || plan.id === "trial") return fail("invalid_paid_plan");
   if (plan.id === "enterprise" || plan.monthlyUsd == null) return fail("enterprise_not_self_serve");
-  return createCheckout({ ...opts, product: "intelligence", plan: plan.id, amountCents: plan.monthlyUsd * 100, credits: 0, name: `NORO Intelligence ${plan.name}` });
+  return createCheckout({ ...opts, product: "intelligence", plan: plan.id, amountCents: plan.monthlyUsd * 100, credits: 0, name: `SelfRelay Intelligence ${plan.name}` });
 }
 
 const HANDLED = new Set(["checkout.session.completed", "payment_intent.succeeded", "customer.subscription.updated", "customer.subscription.deleted", "invoice.paid", "invoice.payment_failed"]);

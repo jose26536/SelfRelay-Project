@@ -42,7 +42,7 @@ function mockFx(): DataProvider {
   };
 }
 
-describe("NORO Data Postgres persistence", () => {
+describe("SelfRelay Data Postgres persistence", () => {
   let prisma: PrismaClient;
   let db = false;
 

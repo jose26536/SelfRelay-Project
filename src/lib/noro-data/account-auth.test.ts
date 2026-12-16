@@ -10,7 +10,7 @@ import {
 import { publicLiveEndpoints } from "./catalog";
 import { createMemoryStore } from "./store";
 
-describe("NORO Data account auth", () => {
+describe("SelfRelay Data account auth", () => {
   it("rejects short passwords and issues signed sessions", async () => {
     assert.ok(validatePassword("short"));
     assert.equal(validatePassword("long-enough-password"), null);

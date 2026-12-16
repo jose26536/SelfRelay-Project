@@ -1,5 +1,5 @@
 /**
- * NORO intelligence graph: entities, deterministic joins, append-only snapshots,
+ * SelfRelay intelligence graph: entities, deterministic joins, append-only snapshots,
  * change events, derived signals, rankings, watchlists, agent audit.
  *
  * Numerical metrics are computed only from stored observations.
@@ -972,7 +972,7 @@ function ingestB2bCompanies(
         source: String(row.source ?? lic.source),
         provenance: JSON.stringify({
           provider: providerId,
-          note: "NORO observation of a customer-funded collect. Not provider historical backfill.",
+          note: "SelfRelay observation of a customer-funded collect. Not provider historical backfill.",
         }),
         confidence: 1,
       });
@@ -1081,7 +1081,7 @@ export async function bootstrapEcbHistory(
   const started = Date.now();
   const fetchImpl = opts?.fetchImpl ?? fetch;
   const res = await fetchImpl("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml", {
-    headers: { accept: "application/xml,text/xml", "user-agent": "NORO-Data/1.0 (https://n0ro.com/data; ECB statistics client)" },
+    headers: { accept: "application/xml,text/xml", "user-agent": "SelfRelay-Data/1.0 (https://selfrelay.com/data; ECB statistics client)" },
     signal: AbortSignal.timeout(20_000),
   });
   if (!res.ok) throw new Error(`ecb_http_${res.status}`);

@@ -49,7 +49,7 @@ export const ClaudePackageView = memo(function ClaudePackageView({
   }
   if (!data) {
     return (
-      <div className="px-6 text-stone-400">{error ?? "Unavailable"}</div>
+      <div className="px-6 text-stone-600">{error ?? "Unavailable"}</div>
     );
   }
 
@@ -76,10 +76,10 @@ export const ClaudePackageView = memo(function ClaudePackageView({
         title="Claude Package"
         description="Architecture, security, performance, and production readiness reviews from Project Specification only — no implementation code."
       />
-      {error ? <p className="mt-4 text-[13px] text-rose-400">{error}</p> : null}
+      {error ? <p className="mt-4 text-[13px] text-rose-600">{error}</p> : null}
       {blocked ? (
         <StudioCard className="mt-4">
-          <ul className="list-disc pl-5 text-[12px] text-amber-200">
+          <ul className="list-disc pl-5 text-[12px] text-amber-800">
             {data.blockingIssues.map((i) => (
               <li key={i}>{i}</li>
             ))}
@@ -90,7 +90,7 @@ export const ClaudePackageView = memo(function ClaudePackageView({
         type="button"
         disabled={busy || blocked}
         onClick={() => run(() => runClaudePackageGenerator(projectId))}
-        className="mt-6 rounded-full bg-stone-100 px-4 py-2 text-[12px] font-medium text-stone-950 disabled:opacity-50"
+        className="mt-6 rounded-full bg-stone-900 px-4 py-2 text-[12px] font-medium text-stone-50 disabled:opacity-50"
       >
         Generate Claude Package
       </button>
@@ -111,10 +111,10 @@ export const ClaudePackageView = memo(function ClaudePackageView({
         />
       </div>
       <StudioCard className="mt-6">
-        <ul className="space-y-2 text-[12px] text-stone-300">
+        <ul className="space-y-2 text-[12px] text-stone-700">
           {(session?.reviews ?? []).map((r) => (
             <li key={r.id}>
-              <span className="text-stone-100">{r.title}</span> — score {r.score}
+              <span className="text-stone-900">{r.title}</span> — score {r.score}
             </li>
           ))}
         </ul>
@@ -129,7 +129,7 @@ export const ClaudePackageView = memo(function ClaudePackageView({
               onClick={() =>
                 run(() => exportClaudePackageSession(session.id, format))
               }
-              className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10"
+              className="rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10"
             >
               Export {format}
             </button>

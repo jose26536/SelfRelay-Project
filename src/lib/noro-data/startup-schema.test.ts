@@ -25,7 +25,7 @@ it("includes Verify's differently named migration and billing receipts", () => {
   assert.ok(files.some((p) => p.includes("noro_data_marketplace")));
 });
 
-it("fails closed instead of silently skipping an unclassified NORO migration", () => {
+it("fails closed instead of silently skipping an unclassified SelfRelay migration", () => {
   const root = mkdtempSync(join(tmpdir(), "noro-migration-selection-"));
   const dir = join(root, "20260929000000_noro_new_billing");
   mkdirSync(dir);

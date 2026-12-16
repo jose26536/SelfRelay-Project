@@ -87,7 +87,7 @@ export function createFrankfurterProvider(opts?: {
       return action === "latest" || action === "convert";
     },
     estimateCost() {
-      return money(0.00001, "Free upstream + NORO cache");
+      return money(0.00001, "Free upstream + SelfRelay cache");
     },
     async fetch(input): Promise<ProviderFetchResult> {
       requests += 1;

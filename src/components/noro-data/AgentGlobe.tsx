@@ -182,7 +182,7 @@ export function AgentGlobe({ phase, keptRatio = 1 }: { phase: GlobePhase; keptRa
       const halo = ctx!.createRadialGradient(cx, cy, R * 0.55, cx, cy, R * 2.05);
       halo.addColorStop(0, `rgba(${rgb},${working ? 0.42 : 0.32})`);
       halo.addColorStop(0.45, `rgba(${rgb},0.12)`);
-      halo.addColorStop(1, "rgba(0,0,0,0)");
+      halo.addColorStop(1, "rgba(11,21,42,0.0)");
       ctx!.fillStyle = halo;
       ctx!.fillRect(0, 0, w, h);
 
@@ -221,7 +221,7 @@ export function AgentGlobe({ phase, keptRatio = 1 }: { phase: GlobePhase; keptRa
 
       const rim = ctx!.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
       rim.addColorStop(0, `rgba(${rgb},0.85)`);
-      rim.addColorStop(0.5, "rgba(255,255,255,0.22)");
+      rim.addColorStop(0.5, "rgba(11,21,42,0.22)");
       rim.addColorStop(1, `rgba(${rgb},0.55)`);
       ctx!.beginPath();
       ctx!.arc(cx, cy, R * 1.015, 0, Math.PI * 2);

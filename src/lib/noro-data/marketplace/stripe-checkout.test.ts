@@ -56,7 +56,7 @@ describe("createMarketplaceCheckoutSession", () => {
     process.env.NORO_MARKETPLACE_PURCHASES_ENABLED = "1";
     process.env.NORO_MARKETPLACE_PURCHASE_MODE = "stripe_test";
     process.env.NORO_MARKETPLACE_STRIPE_SECRET_KEY = "sk_test_unit";
-    process.env.NEXT_PUBLIC_SITE_URL = "https://www.n0ro.com";
+    process.env.NEXT_PUBLIC_SITE_URL = "https://www.selfrelay.com";
 
     const created: unknown[] = [];
     const client = {

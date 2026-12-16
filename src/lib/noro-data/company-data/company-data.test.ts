@@ -194,7 +194,7 @@ describe("company-data HTTP auth, revoke, quota, provenance", () => {
 describe("company-data pricing draft", () => {
   it("keeps enterprise contact and draft-only payments flag", () => {
     assert.equal(COMPANY_DATA_PRICING_DRAFT.livePayments, false);
-    assert.equal(COMPANY_DATA_PRICING_DRAFT.enterprise.contactEmail, "contact@n0ro.com");
+    assert.equal(COMPANY_DATA_PRICING_DRAFT.enterprise.contactEmail, "contact@selfrelay.com");
     assert.equal(COMPANY_DATA_PRICING_DRAFT.enterprise.fromMonthlyUsd, 599);
     assert.deepEqual([...COMPANY_DATA_PRICING_DRAFT.spendOptionsUsd], [250, 500, 1500]);
     assert.equal(COMPANY_DATA_PRICING_DRAFT.nicheListings[0]?.purchaseAvailable, false);
@@ -202,13 +202,13 @@ describe("company-data pricing draft", () => {
   });
 });
 
-describe("N0RO Contractor Intelligence catalog", () => {
-  it("lists N0RO Contractor Intelligence as the customer-facing product brand", () => {
+describe("SelfRelay Contractor Intelligence catalog", () => {
+  it("lists SelfRelay Contractor Intelligence as the customer-facing product brand", () => {
     const listed = listCompanyDataDatasets();
     assert.ok(listed.some((d) => d.id === NORO_CONTRACTOR_INTELLIGENCE_ID));
     const ds = getCompanyDataDataset("noro-contractor-intelligence");
     assert.ok(ds);
-    assert.equal(ds.title, "N0RO Contractor Intelligence");
+    assert.equal(ds.title, "SelfRelay Contractor Intelligence");
     assert.match(ds.shortDescription, /curated directory of active home improvement contractors/i);
     assert.equal(ds.coverage.activeRecords, 13_385);
     assert.equal(ds.coverage.withOrganizationPhone, 12_983);
@@ -220,10 +220,10 @@ describe("N0RO Contractor Intelligence catalog", () => {
     assert.equal(ds.commercial.liveCheckoutEnabled, false);
     assert.equal(datasetPurchaseAllowed(ds, false), false);
     // Legacy id still resolves; brand label does not use NYC Open Data wording
-    assert.equal(getCompanyDataDataset("nyc_active_home_improvement_contractor")?.title, "N0RO Contractor Intelligence");
+    assert.equal(getCompanyDataDataset("nyc_active_home_improvement_contractor")?.title, "SelfRelay Contractor Intelligence");
     const pub = publicDatasetCatalogEntry(ds, false);
     assert.equal(pub.commercial.purchaseAvailable, false);
-    assert.equal(pub.title, "N0RO Contractor Intelligence");
+    assert.equal(pub.title, "SelfRelay Contractor Intelligence");
     assert.equal(pub.legal.independentlyVerified, false);
     assert.equal(pub.legal.ownsUnderlyingSourceData, false);
     assert.ok(pub.legal.attribution.length > 0);
@@ -245,7 +245,7 @@ describe("N0RO Contractor Intelligence catalog", () => {
     const listBody = await list.json();
     assert.equal(listBody.ok, true);
     assert.ok(listBody.datasets.length >= 1);
-    assert.equal(listBody.datasets[0].title, "N0RO Contractor Intelligence");
+    assert.equal(listBody.datasets[0].title, "SelfRelay Contractor Intelligence");
     assert.equal(listBody.datasets[0].commercial.purchaseAvailable, false);
     assert.ok(!JSON.stringify(listBody.datasets[0]).includes("NYC Open Data"));
 
@@ -255,7 +255,7 @@ describe("N0RO Contractor Intelligence catalog", () => {
     );
     assert.equal(one.status, 200);
     const oneBody = await one.json();
-    assert.equal(oneBody.dataset.title, "N0RO Contractor Intelligence");
+    assert.equal(oneBody.dataset.title, "SelfRelay Contractor Intelligence");
 
     const buy = await handleCompanyDataDatasetPurchase(
       new NextRequest("http://localhost/api/v1/company-data/datasets/noro_contractor_intelligence/purchase", {
@@ -288,7 +288,7 @@ describe("N0RO Contractor Intelligence catalog", () => {
     const body = await res.json();
     assert.equal(body.ok, true);
     assert.equal(body.dataset.id, NORO_CONTRACTOR_INTELLIGENCE_ID);
-    assert.equal(body.dataset.title, "N0RO Contractor Intelligence");
+    assert.equal(body.dataset.title, "SelfRelay Contractor Intelligence");
     assert.equal(body.dataset.phoneValuesIncluded, false);
     assert.ok(body.results.length >= 1);
     for (const row of body.results) {

@@ -32,7 +32,7 @@ function mockYoutube(counter: { urls: string[] }): DataProvider {
             {
               id: { videoId: "abc123xyz" },
               snippet: {
-                title: "NORO demo",
+                title: "SelfRelay demo",
                 description: "A public video",
                 channelId: "UCdemo",
                 channelTitle: "Demo channel",
@@ -49,7 +49,7 @@ function mockYoutube(counter: { urls: string[] }): DataProvider {
             {
               id: "abc123xyz",
               snippet: {
-                title: "NORO demo",
+                title: "SelfRelay demo",
                 description: "A public video",
                 channelId: "UCdemo",
                 channelTitle: "Demo channel",
@@ -316,14 +316,14 @@ describe("YouTube store-first", () => {
 });
 
 describe("Provider acquisition agent", () => {
-  it("classifies YouTube as HUMAN_CREDENTIAL_REQUIRED without a NORO key", () => {
+  it("classifies YouTube as HUMAN_CREDENTIAL_REQUIRED without a SelfRelay key", () => {
     const report = runAcquisition("youtube", {});
     assert.equal(report.classification, "HUMAN_CREDENTIAL_REQUIRED");
     assert.match(report.humanAction ?? "", /YOUTUBE_API_KEY/);
     assert.equal(report.authMethod, "api_key");
   });
 
-  it("classifies YouTube as READY_FREE when the NORO key is present", () => {
+  it("classifies YouTube as READY_FREE when the SelfRelay key is present", () => {
     const report = runAcquisition("youtube", {
       YOUTUBE_API_KEY: "AIzaSyDummyKeyForClassificationOnly12",
     });
@@ -339,7 +339,7 @@ describe("Provider acquisition agent", () => {
 
 describe("live YouTube Data API v3", () => {
   const key = process.env.YOUTUBE_API_KEY?.trim() || process.env.YOUTUBE_DATA_API_KEY?.trim();
-  it("proves real YouTube search/video/channel when a NORO-owned key is set", {
+  it("proves real YouTube search/video/channel when a SelfRelay-owned key is set", {
     skip: !key || key.length < 20,
   }, async () => {
     const provider = createYoutubeProvider({ apiKey: key });

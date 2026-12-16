@@ -22,7 +22,7 @@ const suffix = accountId.slice('acct_'.length);
 const storeId = `store:noro-local-acceptance-fixture:${suffix}`;
 const sourceUrl = 'https://noro-local-fixture.noro.invalid/evidence/storefront-v1.json';
 const observedAt = new Date().toISOString();
-const body = JSON.stringify({ classification: tag, note: 'Synthetic test input. Not a real company, prospect, storefront, or live-source result.', name: 'N0RO Labeled Fixture Storefront', domain: 'noro-fixture-store.noro.invalid', observedAt });
+const body = JSON.stringify({ classification: tag, note: 'Synthetic test input. Not a real company, prospect, storefront, or live-source result.', name: 'SelfRelay Labeled Fixture Storefront', domain: 'noro-fixture-store.noro.invalid', observedAt });
 const hash = sha(body);
 const evidenceId = `evidence:${tag.toLowerCase()}:${suffix}`;
 const snapshotId = `snapshot:${tag.toLowerCase()}:${suffix}`;
@@ -36,7 +36,7 @@ try {
   const fixtureCompanyId = 'company:own:noro-local-fixture-software-company-v1';
   const priorCompany = await prisma.noroOwnedCompany.findUnique({ where: { id: fixtureCompanyId } });
   const companyPayload = {
-    id: fixtureCompanyId, name: 'N0RO Local Fixture Software Company', legalName: 'N0RO Local Fixture Software Company',
+    id: fixtureCompanyId, name: 'SelfRelay Local Fixture Software Company', legalName: 'SelfRelay Local Fixture Software Company',
     domain: 'noro-fixture-company.noro.invalid', website: null, country: 'US', region: null, industry: 'Software',
     description: 'Synthetic acceptance fixture; not a real organization, prospect, or research result.',
     companyClass: 'organization', identifiers: {}, publicProfiles: [], products: [], locations: [],
@@ -62,7 +62,7 @@ try {
     await prisma.$transaction(async tx => {
       await tx.noroDataCommerceStore.create({ data: {
         id: storeId, accountId, domain: 'noro-fixture-store.noro.invalid', canonicalDomain: 'noro-fixture-store.noro.invalid',
-        name: 'N0RO Labeled Fixture Storefront (Not a prospect)', sourceUrl, platform: 'shopify', provider: 'N0RO_LOCAL_TEST_FIXTURE_ONLY',
+        name: 'SelfRelay Labeled Fixture Storefront (Not a prospect)', sourceUrl, platform: 'shopify', provider: 'N0RO_LOCAL_TEST_FIXTURE_ONLY',
         discoverySource: 'N0RO_LOCAL_TEST_FIXTURE_ONLY', monitoringStatus: 'PAUSED', crawlStatus: 'IDLE',
         current: { fixtureTag: tag, claim: 'synthetic input only', verification: { status: 'UNKNOWN', source: null }, catalogReference: { provider: 'fixture-only' } },
         discoveredAt: new Date(observedAt), firstObservedAt: new Date(observedAt), lastObservedAt: new Date(observedAt), updatedAt: new Date(observedAt),
@@ -81,7 +81,7 @@ try {
       } });
       await tx.noroDataCommerceAssessment.create({ data: {
         id: `assessment:${tag.toLowerCase()}:${suffix}`, accountId, storeId, kind: 'COMPANY_RESOLUTION', observedAt: new Date(observedAt),
-        payload: { status: 'RESOLVED', registryVerified: false, companyId: null, legalName: 'N0RO Labeled Fixture Storefront (Not a prospect)', operatingName: 'N0RO Labeled Fixture Storefront (Not a prospect)', facts: [], sources: [{ url: sourceUrl, retrievedAt: observedAt, contentHash: hash, classification: tag }] },
+        payload: { status: 'RESOLVED', registryVerified: false, companyId: null, legalName: 'SelfRelay Labeled Fixture Storefront (Not a prospect)', operatingName: 'SelfRelay Labeled Fixture Storefront (Not a prospect)', facts: [], sources: [{ url: sourceUrl, retrievedAt: observedAt, contentHash: hash, classification: tag }] },
         evidenceIds: [evidenceId],
       } });
     });

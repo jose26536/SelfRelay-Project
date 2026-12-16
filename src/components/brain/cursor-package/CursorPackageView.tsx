@@ -95,7 +95,7 @@ export const CursorPackageView = memo(function CursorPackageView({
 
   if (!data) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-400">
+      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-600">
         {error ?? "Cursor Package unavailable."}
       </div>
     );
@@ -113,15 +113,15 @@ export const CursorPackageView = memo(function CursorPackageView({
       />
 
       {error ? (
-        <p className="mt-4 text-[13px] text-rose-400">{error}</p>
+        <p className="mt-4 text-[13px] text-rose-600">{error}</p>
       ) : null}
 
       {blocked ? (
         <StudioCard className="mt-4">
-          <p className="text-[13px] text-amber-200">
+          <p className="text-[13px] text-amber-800">
             Generation blocked until Project Specification is ready:
           </p>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-400">
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-600">
             {data.blockingIssues.map((issue) => (
               <li key={issue}>{issue}</li>
             ))}
@@ -131,7 +131,7 @@ export const CursorPackageView = memo(function CursorPackageView({
 
       {!blocked && data.softWarnings.length > 0 ? (
         <StudioCard className="mt-4">
-          <p className="text-[12px] text-stone-400">
+          <p className="text-[12px] text-stone-600">
             Soft inputs missing (workspace still generates):
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-[11px] text-stone-500">
@@ -147,7 +147,7 @@ export const CursorPackageView = memo(function CursorPackageView({
           type="button"
           disabled={busy || blocked}
           onClick={() => run(() => runCursorPackageGenerator(projectId))}
-          className="rounded-full bg-stone-100 px-4 py-2 text-[12px] font-medium text-stone-950 disabled:opacity-50"
+          className="rounded-full bg-stone-900 px-4 py-2 text-[12px] font-medium text-stone-50 disabled:opacity-50"
         >
           Generate Cursor Package
         </button>
@@ -179,7 +179,7 @@ export const CursorPackageView = memo(function CursorPackageView({
         <MetricTile label="Status" value={session?.status ?? "none"} />
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-white/[0.04] p-1 ring-1 ring-white/10">
+      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-[#0b152a]/[0.04] p-1 ring-1 ring-[#0b152a]/10">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -187,8 +187,8 @@ export const CursorPackageView = memo(function CursorPackageView({
             onClick={() => setTab(t.id)}
             className={`rounded-full px-3 py-1.5 text-[11px] transition ${
               tab === t.id
-                ? "bg-stone-100 text-stone-950"
-                : "text-stone-400 hover:text-stone-200"
+                ? "bg-stone-900 text-stone-50"
+                : "text-stone-600 hover:text-stone-800"
             }`}
           >
             {t.label}
@@ -246,7 +246,7 @@ function TabBody({
   if (!session) {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-400">
+        <p className="text-[13px] text-stone-600">
           No Cursor workspace yet. Generate after Project Specification is
           approved.
         </p>
@@ -257,7 +257,7 @@ function TabBody({
   if (tab === "overview") {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-300">
+        <p className="text-[13px] text-stone-700">
           Spec v{session.projectSpecificationVersion} → {session.sprints.length}{" "}
           sprints / {session.epics.length} epics
         </p>
@@ -267,7 +267,7 @@ function TabBody({
         <p className="mt-1 text-[12px] text-stone-500">
           {session.readiness.explanation}
         </p>
-        <ul className="mt-4 space-y-1 text-[12px] text-stone-400">
+        <ul className="mt-4 space-y-1 text-[12px] text-stone-600">
           {session.validation.slice(0, 12).map((v) => (
             <li key={v.id}>
               [{v.severity}/{v.type}] {v.message}
@@ -282,7 +282,7 @@ function TabBody({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Add comment"
-            className="flex-1 rounded-lg bg-white/[0.04] px-3 py-2 text-[12px] text-stone-200 ring-1 ring-white/10"
+            className="flex-1 rounded-lg bg-[#0b152a]/[0.04] px-3 py-2 text-[12px] text-stone-800 ring-1 ring-[#0b152a]/10"
           />
           <button
             type="button"
@@ -293,7 +293,7 @@ function TabBody({
                 setComment("");
               })
             }
-            className="rounded-full bg-stone-100 px-3 py-1.5 text-[11px] text-stone-950 disabled:opacity-50"
+            className="rounded-full bg-stone-900 px-3 py-1.5 text-[11px] text-stone-50 disabled:opacity-50"
           >
             Comment
           </button>
@@ -312,7 +312,7 @@ function TabBody({
   if (tab === "workspace") {
     return (
       <StudioCard>
-        <pre className="max-h-[28rem] overflow-auto whitespace-pre-wrap text-[11px] text-stone-400">
+        <pre className="max-h-[28rem] overflow-auto whitespace-pre-wrap text-[11px] text-stone-600">
           {JSON.stringify(session.manifests.workspace, null, 2)}
         </pre>
         <p className="mt-3 text-[11px] text-stone-500">
@@ -326,7 +326,7 @@ function TabBody({
   if (tab === "master") {
     return (
       <StudioCard>
-        <pre className="max-h-[28rem] overflow-auto whitespace-pre-wrap text-[11px] text-stone-400">
+        <pre className="max-h-[28rem] overflow-auto whitespace-pre-wrap text-[11px] text-stone-600">
           {artifact(session, "cursor-package/MASTER_PROMPT.md") ??
             "MASTER_PROMPT.md not found"}
         </pre>
@@ -337,10 +337,10 @@ function TabBody({
   if (tab === "sprints") {
     return (
       <StudioCard>
-        <ul className="space-y-3 text-[12px] text-stone-300">
+        <ul className="space-y-3 text-[12px] text-stone-700">
           {session.sprints.map((s) => (
             <li key={s.id}>
-              <span className="text-stone-100">
+              <span className="text-stone-900">
                 {s.id}: {s.name}
               </span>
               <span className="text-stone-500">
@@ -362,7 +362,7 @@ function TabBody({
   if (tab === "context") {
     return (
       <StudioCard>
-        <pre className="max-h-[28rem] overflow-auto whitespace-pre-wrap text-[11px] text-stone-400">
+        <pre className="max-h-[28rem] overflow-auto whitespace-pre-wrap text-[11px] text-stone-600">
           {artifact(session, "cursor-package/CURSOR_CONTEXT.md") ??
             "CURSOR_CONTEXT.md not found"}
         </pre>
@@ -373,8 +373,8 @@ function TabBody({
   if (tab === "memory") {
     return (
       <StudioCard>
-        <p className="text-[12px] font-medium text-stone-200">AI Memory</p>
-        <ul className="mt-2 space-y-1 text-[11px] text-stone-400">
+        <p className="text-[12px] font-medium text-stone-800">AI Memory</p>
+        <ul className="mt-2 space-y-1 text-[11px] text-stone-600">
           {session.aiMemory.previousMistakes.slice(0, 6).map((x) => (
             <li key={x}>mistake: {x}</li>
           ))}
@@ -382,7 +382,7 @@ function TabBody({
             <li key={x}>kg: {x}</li>
           ))}
         </ul>
-        <p className="mt-4 text-[12px] font-medium text-stone-200">
+        <p className="mt-4 text-[12px] font-medium text-stone-800">
           Cursor rule files
         </p>
         <ul className="mt-2 space-y-1 text-[11px] text-stone-500">
@@ -397,7 +397,7 @@ function TabBody({
   if (tab === "rules") {
     return (
       <StudioCard>
-        <ul className="space-y-1 text-[12px] text-stone-400">
+        <ul className="space-y-1 text-[12px] text-stone-600">
           {session.cursorRules.rules.map((r) => (
             <li key={r}>{r}</li>
           ))}
@@ -418,7 +418,7 @@ function TabBody({
         <pre className="mb-4 max-h-48 overflow-auto whitespace-pre-wrap text-[11px] text-stone-500">
           {session.taskGraphMermaid}
         </pre>
-        <ul className="max-h-64 space-y-1 overflow-y-auto text-[11px] text-stone-400">
+        <ul className="max-h-64 space-y-1 overflow-y-auto text-[11px] text-stone-600">
           {session.dependencies.map((e) => (
             <li key={e.id}>
               {e.from} → {e.to}: {e.reason}
@@ -433,7 +433,7 @@ function TabBody({
     const index = session.manifests.taskIndex;
     return (
       <StudioCard>
-        <pre className="max-h-[28rem] overflow-auto whitespace-pre-wrap text-[11px] text-stone-400">
+        <pre className="max-h-[28rem] overflow-auto whitespace-pre-wrap text-[11px] text-stone-600">
           {JSON.stringify(index, null, 2)}
         </pre>
       </StudioCard>
@@ -443,15 +443,15 @@ function TabBody({
   if (tab === "validation") {
     return (
       <StudioCard>
-        <p className="text-[12px] font-medium text-stone-200">
+        <p className="text-[12px] font-medium text-stone-800">
           Definition of Done
         </p>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-400">
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-600">
           {session.verification.definitionOfDone.map((x) => (
             <li key={x}>{x}</li>
           ))}
         </ul>
-        <p className="mt-4 text-[12px] font-medium text-stone-200">
+        <p className="mt-4 text-[12px] font-medium text-stone-800">
           Per-sprint verification
         </p>
         <ul className="mt-2 space-y-1 text-[11px] text-stone-500">
@@ -469,7 +469,7 @@ function TabBody({
   if (tab === "checkpoints") {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-200">
+        <p className="text-[13px] text-stone-800">
           Resume: {session.recovery.currentSprintId ?? "—"}
         </p>
         <p className="mt-1 text-[11px] text-stone-500">
@@ -498,13 +498,13 @@ function TabBody({
             onClick={() =>
               run(() => exportCursorPackageSession(session.id, format))
             }
-            className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10 disabled:opacity-50"
+            className="rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
           >
             Export {format}
           </button>
         ))}
       </div>
-      <ul className="mt-4 space-y-1 text-[12px] text-stone-400">
+      <ul className="mt-4 space-y-1 text-[12px] text-stone-600">
         {session.exports.map((e) => (
           <li key={`${e.format}-${e.filename}-${e.createdAt}`}>
             {e.format} — {e.filename}

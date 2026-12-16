@@ -133,7 +133,7 @@ export function createApolloProvider(opts?: {
       try {
         if (action === "health") {
           const res = await fetchImpl(`${BASE}/auth/health`, {
-            headers: { "x-api-key": key, accept: "application/json", "user-agent": "NORO-Data/1.0" },
+            headers: { "x-api-key": key, accept: "application/json", "user-agent": "SelfRelay-Data/1.0" },
             signal: AbortSignal.timeout(8_000),
           });
           const json = (await res.json().catch(() => ({}))) as { healthy?: boolean; is_logged_in?: boolean };
@@ -201,7 +201,7 @@ export function createApolloProvider(opts?: {
             accept: "application/json",
             "content-type": "application/json",
             "cache-control": "no-cache",
-            "user-agent": "NORO-Data/1.0 (https://n0ro.com/data)",
+            "user-agent": "SelfRelay-Data/1.0 (https://selfrelay.com/data)",
           },
           body: method === "GET" ? undefined : JSON.stringify(body),
           signal: AbortSignal.timeout(15_000),

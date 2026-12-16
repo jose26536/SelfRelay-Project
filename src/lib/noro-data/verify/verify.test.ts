@@ -4,7 +4,7 @@ import { consumeQuota, mintQuotaCookie, parseQuotaCookie, quotaStateFromCookie }
 import { runVerify } from "./run";
 import { VERIFY_FREE_LIMIT } from "./types";
 
-describe("NORO Verify quota", () => {
+describe("SelfRelay Verify quota", () => {
   it("mints and verifies a signed cookie", () => {
     const cookie = mintQuotaCookie({ visitorId: "abc123", used: 1 }, { SESSION_SECRET: "test-secret" });
     const parsed = parseQuotaCookie(cookie, { SESSION_SECRET: "test-secret" });
@@ -31,7 +31,7 @@ describe("NORO Verify quota", () => {
   });
 });
 
-describe("NORO Verify run (fixture transport)", () => {
+describe("SelfRelay Verify run (fixture transport)", () => {
   it("returns an official profile for a LEI fixture", async () => {
     const lei = "5493001KJTIIGC8Y1R12";
     const fixture = {
@@ -173,7 +173,7 @@ describe("NORO Verify run (fixture transport)", () => {
   });
 });
 
-describe("NORO Verify cache", () => {
+describe("SelfRelay Verify cache", () => {
   it("serves a second identical live query from cache", async () => {
     const { clearVerifyCache } = await import("./cache");
     clearVerifyCache();

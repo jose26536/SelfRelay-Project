@@ -31,11 +31,11 @@ const TABS = [
 type TabId = (typeof TABS)[number]["id"];
 
 const STATUS_COLOR: Record<string, string> = {
-  completed: "text-emerald-400",
-  skipped: "text-sky-400",
-  running: "text-amber-300",
+  completed: "text-emerald-600",
+  skipped: "text-sky-600",
+  running: "text-amber-700",
   waiting: "text-stone-500",
-  failed: "text-rose-400",
+  failed: "text-rose-600",
   pending: "text-stone-500",
 };
 
@@ -96,7 +96,7 @@ export const PackageOrchestratorView = memo(function PackageOrchestratorView({
   }
   if (!data) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center text-stone-400">
+      <div className="flex min-h-[50vh] items-center justify-center text-stone-600">
         {error ?? "Orchestrator unavailable"}
       </div>
     );
@@ -112,10 +112,10 @@ export const PackageOrchestratorView = memo(function PackageOrchestratorView({
         title="Package Orchestrator"
         description="Execution brain coordinating every AI package from the Project Specification — DAG scheduling, artifact bus, change detection."
       />
-      {error ? <p className="mt-4 text-[13px] text-rose-400">{error}</p> : null}
+      {error ? <p className="mt-4 text-[13px] text-rose-600">{error}</p> : null}
       {blocked ? (
         <StudioCard className="mt-4">
-          <ul className="list-disc pl-5 text-[12px] text-amber-200">
+          <ul className="list-disc pl-5 text-[12px] text-amber-800">
             {data.blockingIssues.map((i) => (
               <li key={i}>{i}</li>
             ))}
@@ -128,7 +128,7 @@ export const PackageOrchestratorView = memo(function PackageOrchestratorView({
           type="button"
           disabled={busy || blocked}
           onClick={() => run(() => runPackageOrchestrator(projectId))}
-          className="rounded-full bg-stone-100 px-4 py-2 text-[12px] font-medium text-stone-950 disabled:opacity-50"
+          className="rounded-full bg-stone-900 px-4 py-2 text-[12px] font-medium text-stone-50 disabled:opacity-50"
         >
           Run Orchestrator
         </button>
@@ -150,7 +150,7 @@ export const PackageOrchestratorView = memo(function PackageOrchestratorView({
         <MetricTile label="Status" value={session?.status ?? "none"} />
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-white/[0.04] p-1 ring-1 ring-white/10">
+      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-[#0b152a]/[0.04] p-1 ring-1 ring-[#0b152a]/10">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -158,8 +158,8 @@ export const PackageOrchestratorView = memo(function PackageOrchestratorView({
             onClick={() => setTab(t.id)}
             className={`rounded-full px-3 py-1.5 text-[11px] transition ${
               tab === t.id
-                ? "bg-stone-100 text-stone-950"
-                : "text-stone-400 hover:text-stone-200"
+                ? "bg-stone-900 text-stone-50"
+                : "text-stone-600 hover:text-stone-800"
             }`}
           >
             {t.label}
@@ -198,7 +198,7 @@ function TabBody({
   if (!session && tab !== "registry") {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-400">
+        <p className="text-[13px] text-stone-600">
           No orchestration run yet. Run after Project Specification is ready.
         </p>
       </StudioCard>
@@ -208,10 +208,10 @@ function TabBody({
   if (tab === "registry") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-300">
+        <ul className="space-y-2 text-[12px] text-stone-700">
           {registry.map((p) => (
             <li key={p.id}>
-              <span className="text-stone-100">{p.name}</span> ({p.id}) — depends:{" "}
+              <span className="text-stone-900">{p.name}</span> ({p.id}) — depends:{" "}
               {p.dependsOn.join(", ") || "none"} · parallel={String(
                 p.canRunInParallel,
               )}
@@ -230,7 +230,7 @@ function TabBody({
         <div className="space-y-4">
           <div className="text-[12px] text-stone-500">Specification ✓</div>
           {session.graph.waves.map((w) => (
-            <div key={w.id} className="border-l border-white/10 pl-4">
+            <div key={w.id} className="border-l border-[#0b152a]/10 pl-4">
               <p className="text-[11px] uppercase tracking-wide text-stone-500">
                 {w.id}
               </p>
@@ -243,8 +243,8 @@ function TabBody({
                       key={id}
                       className="flex items-center justify-between text-[13px]"
                     >
-                      <span className="text-stone-200">{id}</span>
-                      <span className={STATUS_COLOR[status] ?? "text-stone-400"}>
+                      <span className="text-stone-800">{id}</span>
+                      <span className={STATUS_COLOR[status] ?? "text-stone-600"}>
                         {status}
                         {cp?.durationMs != null ? ` · ${cp.durationMs}ms` : ""}
                       </span>
@@ -262,7 +262,7 @@ function TabBody({
   if (tab === "graph") {
     return (
       <StudioCard>
-        <ul className="space-y-1 text-[12px] text-stone-400">
+        <ul className="space-y-1 text-[12px] text-stone-600">
           {session.graph.edges.map((e, i) => (
             <li key={`${e.from}-${e.to}-${i}`}>
               {e.to} → {e.from}
@@ -276,7 +276,7 @@ function TabBody({
   if (tab === "artifacts") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-300">
+        <ul className="space-y-2 text-[12px] text-stone-700">
           {session.artifactBus.map((a) => (
             <li key={a.id}>
               {a.packageId} v{a.version} · {a.kind} · verified=
@@ -291,11 +291,11 @@ function TabBody({
   if (tab === "recovery") {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-200">
+        <p className="text-[13px] text-stone-800">
           Last success:{" "}
           {session.recoveryPoint.lastSuccessfulPackageId ?? "—"}
         </p>
-        <p className="mt-2 text-[13px] text-stone-400">
+        <p className="mt-2 text-[13px] text-stone-600">
           Resume from: {session.recoveryPoint.resumeFrom ?? "—"}
         </p>
         <p className="mt-2 text-[12px] text-stone-500">
@@ -308,7 +308,7 @@ function TabBody({
   if (tab === "history") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-400">
+        <ul className="space-y-2 text-[12px] text-stone-600">
           {session.history.map((h) => (
             <li key={h.id}>
               {h.action}: {h.note}
@@ -330,7 +330,7 @@ function TabBody({
             onClick={() =>
               run(() => exportOrchestratorSession(session.id, format))
             }
-            className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10 disabled:opacity-50"
+            className="rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
           >
             Export {format}
           </button>

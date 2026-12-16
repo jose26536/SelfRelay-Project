@@ -15,7 +15,7 @@ const DOT: Record<NonNullable<TimelineItem["tone"]>, string> = {
   ok: "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]",
   warn: "bg-amber-300 shadow-[0_0_8px_rgba(251,191,36,0.5)]",
   bad: "bg-rose-400 shadow-[0_0_8px_rgba(244,63,94,0.5)]",
-  live: "bg-[#a855f7] shadow-[0_0_10px_rgba(168,85,247,0.7)]",
+  live: "bg-[#3330b9] shadow-[0_0_10px_rgba(51,48,185,0.7)]",
 };
 
 export function ActivityTimeline({
@@ -28,14 +28,14 @@ export function ActivityTimeline({
   emptyLabel?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-[#0e1118]/90 p-4">
+    <div className="rounded-2xl border border-[#0b152a]/[0.08] bg-[#ffffff]/90 p-4">
       <p className="mb-4 text-[11px] uppercase tracking-[0.16em] text-[#6b7280]">
         {title}
       </p>
       {items.length === 0 ? (
-        <p className="text-[13px] text-[#9b98a8]">{emptyLabel}</p>
+        <p className="text-[13px] text-[#5a6479]">{emptyLabel}</p>
       ) : (
-        <ol className="relative space-y-4 border-l border-white/[0.08] pl-4">
+        <ol className="relative space-y-4 border-l border-[#0b152a]/[0.08] pl-4">
           {items.map((item, i) => (
             <motion.li
               key={item.id}
@@ -47,9 +47,9 @@ export function ActivityTimeline({
               <span
                 className={`absolute -left-[1.35rem] top-1.5 h-2.5 w-2.5 rounded-full ${DOT[item.tone ?? "neutral"]}`}
               />
-              <p className="text-[13px] font-medium text-white">{item.title}</p>
+              <p className="text-[13px] font-medium text-[var(--fg-1)]">{item.title}</p>
               {item.detail ? (
-                <p className="mt-0.5 text-[12px] leading-relaxed text-[#9b98a8]">
+                <p className="mt-0.5 text-[12px] leading-relaxed text-[#5a6479]">
                   {item.detail}
                 </p>
               ) : null}

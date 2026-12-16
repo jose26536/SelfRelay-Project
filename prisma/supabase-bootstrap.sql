@@ -1235,7 +1235,7 @@ ALTER TABLE "Invoice" ADD CONSTRAINT "Invoice_projectId_fkey" FOREIGN KEY ("proj
 -- AddForeignKey
 ALTER TABLE "Invoice" ADD CONSTRAINT "Invoice_proposalId_fkey" FOREIGN KEY ("proposalId") REFERENCES "Proposal"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
--- NORO Data (sandbox persistence contract; runtime currently uses in-memory store)
+-- SelfRelay Data (sandbox persistence contract; runtime currently uses in-memory store)
 
 CREATE TABLE "NoroDataAccount" (
     "id" TEXT NOT NULL,

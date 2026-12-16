@@ -94,7 +94,7 @@ export const ProductionFactoryView = memo(function ProductionFactoryView({
 
   if (!data) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-400">
+      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-600">
         {error ?? "Production Factory unavailable."}
       </div>
     );
@@ -113,15 +113,15 @@ export const ProductionFactoryView = memo(function ProductionFactoryView({
       />
 
       {error ? (
-        <p className="mt-4 text-[13px] text-rose-400">{error}</p>
+        <p className="mt-4 text-[13px] text-rose-600">{error}</p>
       ) : null}
 
       {blocked ? (
         <StudioCard className="mt-4">
-          <p className="text-[13px] text-amber-200">
+          <p className="text-[13px] text-amber-800">
             Generation blocked until production prerequisites are ready:
           </p>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-400">
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-600">
             {data.blockingIssues.map((issue) => (
               <li key={issue}>{issue}</li>
             ))}
@@ -131,7 +131,7 @@ export const ProductionFactoryView = memo(function ProductionFactoryView({
 
       {!blocked && data.softWarnings.length > 0 ? (
         <StudioCard className="mt-4">
-          <p className="text-[12px] text-stone-400">Soft inputs missing:</p>
+          <p className="text-[12px] text-stone-600">Soft inputs missing:</p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-[11px] text-stone-500">
             {data.softWarnings.map((w) => (
               <li key={w}>{w}</li>
@@ -145,7 +145,7 @@ export const ProductionFactoryView = memo(function ProductionFactoryView({
           type="button"
           disabled={busy || blocked}
           onClick={() => run(() => runProductionFactory(projectId))}
-          className="rounded-full bg-stone-100 px-4 py-2 text-[12px] font-medium text-stone-950 disabled:opacity-50"
+          className="rounded-full bg-stone-900 px-4 py-2 text-[12px] font-medium text-stone-50 disabled:opacity-50"
         >
           Generate Production Package
         </button>
@@ -171,7 +171,7 @@ export const ProductionFactoryView = memo(function ProductionFactoryView({
         />
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-white/[0.04] p-1 ring-1 ring-white/10">
+      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-[#0b152a]/[0.04] p-1 ring-1 ring-[#0b152a]/10">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -179,8 +179,8 @@ export const ProductionFactoryView = memo(function ProductionFactoryView({
             onClick={() => setTab(t.id)}
             className={`rounded-full px-3 py-1.5 text-[11px] transition ${
               tab === t.id
-                ? "bg-stone-100 text-stone-950"
-                : "text-stone-400 hover:text-stone-200"
+                ? "bg-stone-900 text-stone-50"
+                : "text-stone-600 hover:text-stone-800"
             }`}
           >
             {t.label}
@@ -229,7 +229,7 @@ function TabBody({
   if (!session) {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-400">
+        <p className="text-[13px] text-stone-600">
           No production package yet. Generate after Implementation Factory is
           ready.
         </p>
@@ -242,10 +242,10 @@ function TabBody({
   if (tab === "infrastructure") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-400">
+        <ul className="space-y-2 text-[12px] text-stone-600">
           {s.infrastructure.map((c) => (
             <li key={c.id}>
-              <span className="text-stone-200">{c.name}</span> — {c.purpose}
+              <span className="text-stone-800">{c.name}</span> — {c.purpose}
             </li>
           ))}
         </ul>
@@ -256,10 +256,10 @@ function TabBody({
   if (tab === "deployment") {
     return (
       <StudioCard>
-        <ul className="space-y-3 text-[12px] text-stone-400">
+        <ul className="space-y-3 text-[12px] text-stone-600">
           {s.plans.map((p) => (
             <li key={p.id}>
-              <span className="text-stone-100">{p.provider}</span>
+              <span className="text-stone-900">{p.provider}</span>
               <ul className="mt-1 list-disc pl-5 text-[11px] text-stone-500">
                 {p.steps.map((step) => (
                   <li key={step}>{step}</li>
@@ -275,7 +275,7 @@ function TabBody({
   if (tab === "docker") {
     return (
       <StudioCard>
-        <ul className="space-y-1 font-mono text-[11px] text-stone-400">
+        <ul className="space-y-1 font-mono text-[11px] text-stone-600">
           {s.artifacts
             .filter((a) => a.category === "docker")
             .map((a) => (
@@ -289,7 +289,7 @@ function TabBody({
   if (tab === "kubernetes") {
     return (
       <StudioCard>
-        <ul className="space-y-1 font-mono text-[11px] text-stone-400">
+        <ul className="space-y-1 font-mono text-[11px] text-stone-600">
           {s.artifacts
             .filter((a) => a.category === "kubernetes" || a.category === "helm")
             .map((a) => (
@@ -303,10 +303,10 @@ function TabBody({
   if (tab === "cicd") {
     return (
       <StudioCard>
-        <p className="text-[12px] text-stone-300">
+        <p className="text-[12px] text-stone-700">
           {s.cicdProviders.join(" · ")}
         </p>
-        <ul className="mt-3 space-y-1 font-mono text-[11px] text-stone-400">
+        <ul className="mt-3 space-y-1 font-mono text-[11px] text-stone-600">
           {s.artifacts
             .filter((a) => a.category === "cicd")
             .map((a) => (
@@ -320,7 +320,7 @@ function TabBody({
   if (tab === "monitoring") {
     return (
       <StudioCard>
-        <ul className="space-y-1 text-[12px] text-stone-400">
+        <ul className="space-y-1 text-[12px] text-stone-600">
           {s.monitoring.map((m) => (
             <li key={m}>{m}</li>
           ))}
@@ -332,7 +332,7 @@ function TabBody({
   if (tab === "security") {
     return (
       <StudioCard>
-        <ul className="space-y-1 text-[12px] text-stone-400">
+        <ul className="space-y-1 text-[12px] text-stone-600">
           {s.securityControls.map((c) => (
             <li key={c}>{c}</li>
           ))}
@@ -344,8 +344,8 @@ function TabBody({
   if (tab === "releases") {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-200">v{s.release.version}</p>
-        <ul className="mt-2 space-y-1 text-[12px] text-stone-400">
+        <p className="text-[13px] text-stone-800">v{s.release.version}</p>
+        <ul className="mt-2 space-y-1 text-[12px] text-stone-600">
           {s.release.releaseNotes.map((n) => (
             <li key={n}>{n}</li>
           ))}
@@ -357,7 +357,7 @@ function TabBody({
   if (tab === "validation") {
     return (
       <StudioCard>
-        <ul className="space-y-1 text-[12px] text-stone-400">
+        <ul className="space-y-1 text-[12px] text-stone-600">
           <li>build: {s.validation.build}</li>
           <li>tests: {s.validation.tests}</li>
           <li>security: {s.validation.security}</li>
@@ -380,19 +380,19 @@ function TabBody({
   if (tab === "readiness") {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-200">{s.gate.reason}</p>
+        <p className="text-[13px] text-stone-800">{s.gate.reason}</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {s.readiness.dimensions.map((d) => {
             const pct = Math.max(0, Math.min(100, d.score));
             return (
               <div key={d.id}>
                 <div className="mb-1 flex items-center justify-between gap-2 text-[12px]">
-                  <span className="text-stone-100">{d.label}</span>
-                  <span className="text-stone-400">{pct}</span>
+                  <span className="text-stone-900">{d.label}</span>
+                  <span className="text-stone-600">{pct}</span>
                 </div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+                <div className="h-1.5 overflow-hidden rounded-full bg-[#0b152a]/[0.06]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#a855f7] to-[#6ea8ff]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#3330b9] to-[#2563eb]"
                     style={{ width: `${pct}%` }}
                   />
                 </div>
@@ -401,7 +401,7 @@ function TabBody({
             );
           })}
         </div>
-        <p className="mt-4 text-[12px] text-stone-400">
+        <p className="mt-4 text-[12px] text-stone-600">
           Overall score: {s.readiness.score}
           {s.readiness.pass ? " · Ready" : " · Not ready"}
         </p>
@@ -410,7 +410,7 @@ function TabBody({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Add comment"
-            className="flex-1 rounded-lg bg-white/[0.04] px-3 py-2 text-[12px] text-stone-200 ring-1 ring-white/10"
+            className="flex-1 rounded-lg bg-[#0b152a]/[0.04] px-3 py-2 text-[12px] text-stone-800 ring-1 ring-[#0b152a]/10"
           />
           <button
             type="button"
@@ -421,7 +421,7 @@ function TabBody({
                 setComment("");
               })
             }
-            className="rounded-full bg-stone-100 px-3 py-1.5 text-[11px] text-stone-950 disabled:opacity-50"
+            className="rounded-full bg-stone-900 px-3 py-1.5 text-[11px] text-stone-50 disabled:opacity-50"
           >
             Comment
           </button>
@@ -441,13 +441,13 @@ function TabBody({
             onClick={() =>
               run(() => exportProductionFactorySession(session.id, format))
             }
-            className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10 disabled:opacity-50"
+            className="rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
           >
             Export {format}
           </button>
         ))}
       </div>
-      <ul className="mt-4 space-y-1 text-[12px] text-stone-400">
+      <ul className="mt-4 space-y-1 text-[12px] text-stone-600">
         {session.exports.map((e) => (
           <li key={`${e.format}-${e.filename}-${e.createdAt}`}>
             {e.format} — {e.filename}

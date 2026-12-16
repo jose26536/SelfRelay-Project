@@ -1,5 +1,5 @@
 /**
- * N0RO product operating briefs — first-party activation and situational guidance.
+ * SelfRelay product operating briefs — first-party activation and situational guidance.
  * Modes: activation (product readiness), orchestration (Mission Control), evidence (Verify/Commerce AI).
  */
 import type { NoroProductId } from "../types";
@@ -24,7 +24,7 @@ export type ProductOperatingBrief = {
   mode: BriefMode;
   /** Short product-facing title — never third-party names. */
   title: string;
-  /** One-line promise grounded in what N0RO actually does. */
+  /** One-line promise grounded in what SelfRelay actually does. */
   promise: string;
   /** What matters right now. */
   situation: string;

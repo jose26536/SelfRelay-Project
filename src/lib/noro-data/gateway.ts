@@ -202,7 +202,7 @@ export function createGateway(deps: GatewayDeps) {
             quote: previewQuote,
             freshness: "fresh",
             attribution: null,
-            source: "NORO Data Store",
+            source: "SelfRelay Data Store",
           },
         };
       }
@@ -295,7 +295,7 @@ export function createGateway(deps: GatewayDeps) {
           requestId: id,
           code: "insufficient_credits",
           message:
-            "PAYMENT_REQUIRED. Prepaid NORO balance cannot cover this acquisition. The paid provider was not called. NORO does not finance upstream usage.",
+            "PAYMENT_REQUIRED. Prepaid SelfRelay balance cannot cover this acquisition. The paid provider was not called. SelfRelay does not finance upstream usage.",
           fabricated: false,
           payment_required: true,
         };

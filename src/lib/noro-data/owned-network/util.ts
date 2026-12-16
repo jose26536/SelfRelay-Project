@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { canonicalDomain } from "../intelligence";
 
-export const OWNED_UA = "NORO-Data/0.1 (+https://n0ro.com/data; data@n0ro.com)";
+export const OWNED_UA = "SelfRelay-Data/0.1 (+https://selfrelay.com/data; data@selfrelay.com)";
 
 export function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));

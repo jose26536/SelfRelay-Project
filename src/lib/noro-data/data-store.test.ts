@@ -39,7 +39,7 @@ function fxProvider(counter: { n: number }): DataProvider {
   };
 }
 
-describe("NORO Data Store reuse", () => {
+describe("SelfRelay Data Store reuse", () => {
   it("classifies social sources as unverified/blocked", () => {
     assert.equal(SOURCE_LICENSES.reddit.legal, "LEGAL_TERMS_UNVERIFIED");
     assert.equal(SOURCE_LICENSES.youtube.classification, "YELLOW");

@@ -1,7 +1,7 @@
 import type { PricingEngineInput, PricingEngineResult, PricingLineItem } from "./types";
 
 /**
- * Configurable fixed-price rules for N0RO proposals.
+ * Configurable fixed-price rules for SelfRelay proposals.
  * All monetary values are EUR unless overridden by env.
  */
 export const PRICING_CONFIG = {

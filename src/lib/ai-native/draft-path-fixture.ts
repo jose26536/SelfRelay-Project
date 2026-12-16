@@ -31,7 +31,7 @@ function legalPages(domain: string, legalName: string, at: number): Evidence[] {
 export async function seedDraftPathFixture(db: PrismaClient, accountId: string, prefix: string, now = Date.now()) {
   const commerce = new CommerceRepository(db), out = [];
   for (const [kind, withSignal] of [['signal', true], ['no-signal', false]] as const) {
-    const domain = `${prefix}-${kind}.noro.invalid`, legalName = `N0RO Draft Fixture ${withSignal ? 'Signal' : 'Quiet'} Limited`, name = `N0RO Draft Fixture Storefront (${kind})`;
+    const domain = `${prefix}-${kind}.noro.invalid`, legalName = `SelfRelay Draft Fixture ${withSignal ? 'Signal' : 'Quiet'} Limited`, name = `SelfRelay Draft Fixture Storefront (${kind})`;
     let storeId = '';
     if (withSignal) storeId = (await commerce.ingest(accountId, catalog(domain, name, 2, now - 2 * day))).storeId;
     storeId = (await commerce.ingest(accountId, catalog(domain, name, withSignal ? 4 : 2, now - day))).storeId;

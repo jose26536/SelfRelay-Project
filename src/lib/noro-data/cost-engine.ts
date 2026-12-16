@@ -1,12 +1,12 @@
 /**
  * ProviderCostRouter — customer-funded acquisition.
  *
- * NORO never subsidizes paid upstream from its own funds.
- * The requesting customer's prepaid NORO balance must cover
+ * SelfRelay never subsidizes paid upstream from its own funds.
+ * The requesting customer's prepaid SelfRelay balance must cover
  * customer_price >= upstream_cost + infra + margin
  * before any paid provider call.
  *
- * Provider credits and NORO customer credits are separate ledgers.
+ * Provider credits and SelfRelay customer credits are separate ledgers.
  */
 import { CircuitBreaker } from "./circuit";
 import { PRICING_POLICY, quoteAcquisition, type CostQuote } from "./pricing";
@@ -73,7 +73,7 @@ export type RouterTelemetry = {
 
 export type CostEngineConfig = {
   killSwitch: boolean;
-  /** Per customer request: max paid collects (not a NORO bulk buy). */
+  /** Per customer request: max paid collects (not a SelfRelay bulk buy). */
   maxPaidUnitsPerRequest: number;
 };
 
@@ -151,7 +151,7 @@ export function assertCustomerCanFund(
     ok: false,
     code: "insufficient_credits",
     message:
-      "PAYMENT_REQUIRED. Prepaid NORO balance cannot cover this acquisition. The paid provider was not called. NORO does not finance upstream usage.",
+      "PAYMENT_REQUIRED. Prepaid SelfRelay balance cannot cover this acquisition. The paid provider was not called. SelfRelay does not finance upstream usage.",
   };
 }
 
@@ -223,7 +223,7 @@ export function createCostEngine(opts?: { config?: Partial<CostEngineConfig>; en
         killSwitch: config.killSwitch,
         maxPaidUnitsPerRequest: config.maxPaidUnitsPerRequest,
         noroSubsidyBudgetUsd: 0,
-        note: "NORO does not subsidize paid upstream. Customers fund acquisition from prepaid credits.",
+        note: "SelfRelay does not subsidize paid upstream. Customers fund acquisition from prepaid credits.",
       };
     },
   };

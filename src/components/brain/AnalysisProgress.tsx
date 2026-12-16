@@ -95,17 +95,17 @@ export function AnalysisProgress({
           >
             🧠
           </motion.div>
-          <h1 className="font-display text-[clamp(1.75rem,5vw,2.5rem)] tracking-[-0.03em] text-stone-50">
-            N0RO is analysing your startup...
+          <h1 className="font-display text-[clamp(1.75rem,5vw,2.5rem)] tracking-[-0.03em] text-stone-950">
+            SelfRelay is analysing your startup...
           </h1>
           <p className="mt-3 text-[14px] text-stone-500">
             Building your Blueprint — one specialist at a time.
           </p>
         </div>
 
-        <div className="mb-8 h-[2px] overflow-hidden rounded-full bg-stone-800">
+        <div className="mb-8 h-[2px] overflow-hidden rounded-full bg-stone-200">
           <motion.div
-            className="h-full bg-stone-200"
+            className="h-full bg-stone-800"
             initial={false}
             animate={{ width: `${Math.max(progress, 0.06) * 100}%` }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -119,11 +119,11 @@ export function AnalysisProgress({
             return (
               <motion.li
                 key={item.id}
-                className="flex items-center gap-4 rounded-2xl px-4 py-3 ring-1 ring-white/[0.04]"
+                className="flex items-center gap-4 rounded-2xl px-4 py-3 ring-1 ring-[#0b152a]/[0.04]"
                 animate={{
                   backgroundColor: active
                     ? "rgba(28,25,23,0.85)"
-                    : "rgba(0,0,0,0)",
+                    : "rgba(11,21,42,0.0)",
                   opacity: done || active ? 1 : 0.4,
                 }}
                 transition={{ duration: 0.35 }}
@@ -132,7 +132,7 @@ export function AnalysisProgress({
                 <div className="min-w-0 flex-1">
                   <p
                     className={`text-[14px] tracking-[-0.01em] ${
-                      active ? "text-stone-100" : "text-stone-400"
+                      active ? "text-stone-900" : "text-stone-600"
                     }`}
                   >
                     {item.label}
@@ -158,7 +158,7 @@ export function AnalysisProgress({
         </ul>
 
         {error ? (
-          <p className="mt-6 text-center text-[13px] text-red-400/90">{error}</p>
+          <p className="mt-6 text-center text-[13px] text-red-600/90">{error}</p>
         ) : null}
       </motion.div>
     </div>
@@ -170,10 +170,10 @@ function StatusDot({ done, active }: { done: boolean; active: boolean }) {
     <span
       className={`flex h-2.5 w-2.5 shrink-0 rounded-full ${
         done
-          ? "bg-stone-200"
+          ? "bg-stone-800"
           : active
-            ? "bg-stone-100 animate-pulse-soft"
-            : "bg-stone-700"
+            ? "bg-stone-900 animate-pulse-soft"
+            : "bg-stone-300"
       }`}
     />
   );
@@ -185,7 +185,7 @@ function Pulse() {
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}
-          className="h-1 w-1 rounded-full bg-stone-400"
+          className="h-1 w-1 rounded-full bg-stone-600"
           animate={{ opacity: [0.25, 1, 0.25] }}
           transition={{ duration: 1.1, repeat: Infinity, delay: i * 0.15 }}
         />

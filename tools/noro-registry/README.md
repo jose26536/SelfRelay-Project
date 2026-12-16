@@ -1,4 +1,4 @@
-# N0RO registry import toolkit (local / scratch only)
+# SelfRelay registry import toolkit (local / scratch only)
 
 Committed, testable import pipeline for US national registry jobs.
 
@@ -33,7 +33,7 @@ REGISTRY_DATABASE_URL=… node tools/noro-registry/import-us-state.mjs \
   --source=fl --dir=/path/to/cordata-extract --active-only --resume
 
 # SEC
-SEC_USER_AGENT='NORO Registry (you@example.com)' \
+SEC_USER_AGENT='SelfRelay Registry (you@example.com)' \
 REGISTRY_DATABASE_URL=… node tools/noro-registry/import-us-sec-tickers.mjs
 ```
 

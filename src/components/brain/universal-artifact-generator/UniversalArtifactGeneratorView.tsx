@@ -95,7 +95,7 @@ export const UniversalArtifactGeneratorView = memo(
 
     if (!data) {
       return (
-        <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-400">
+        <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-600">
           {error ?? "Universal Artifact Generator unavailable."}
         </div>
       );
@@ -112,7 +112,7 @@ export const UniversalArtifactGeneratorView = memo(
         />
 
         {error ? (
-          <p className="mt-4 text-[13px] text-rose-400">{error}</p>
+          <p className="mt-4 text-[13px] text-rose-600">{error}</p>
         ) : null}
 
         <div className="mt-6 flex flex-wrap gap-2">
@@ -120,7 +120,7 @@ export const UniversalArtifactGeneratorView = memo(
             type="button"
             disabled={busy}
             onClick={() => run(() => openUagSession(projectId))}
-            className="rounded-full bg-stone-100 px-4 py-2 text-[12px] font-medium text-stone-950 disabled:opacity-50"
+            className="rounded-full bg-stone-900 px-4 py-2 text-[12px] font-medium text-stone-50 disabled:opacity-50"
           >
             Open Session
           </button>
@@ -131,7 +131,7 @@ export const UniversalArtifactGeneratorView = memo(
               session &&
               run(() => runUagInfrastructureSample(session.id))
             }
-            className="rounded-full bg-white/[0.06] px-4 py-2 text-[12px] text-stone-200 ring-1 ring-white/10 disabled:opacity-50"
+            className="rounded-full bg-[#0b152a]/[0.06] px-4 py-2 text-[12px] text-stone-800 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
           >
             Run Infrastructure Sample
           </button>
@@ -157,7 +157,7 @@ export const UniversalArtifactGeneratorView = memo(
           />
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-white/[0.04] p-1 ring-1 ring-white/10">
+        <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-[#0b152a]/[0.04] p-1 ring-1 ring-[#0b152a]/10">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -165,8 +165,8 @@ export const UniversalArtifactGeneratorView = memo(
               onClick={() => setTab(t.id)}
               className={`rounded-full px-3 py-1.5 text-[11px] transition ${
                 tab === t.id
-                  ? "bg-stone-100 text-stone-950"
-                  : "text-stone-400 hover:text-stone-200"
+                  ? "bg-stone-900 text-stone-50"
+                  : "text-stone-600 hover:text-stone-800"
               }`}
             >
               {t.label}
@@ -219,7 +219,7 @@ function TabBody({
   if (!session) {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-400">
+        <p className="text-[13px] text-stone-600">
           Open a UAG session to materialize infrastructure artifacts. Product
           Generator linkage:{" "}
           {data.productGenerationSessionId
@@ -235,32 +235,32 @@ function TabBody({
     return (
       <div className="grid gap-4 lg:grid-cols-2">
         <StudioCard>
-          <h3 className="text-[13px] font-medium text-stone-200">Session</h3>
-          <dl className="mt-3 space-y-2 text-[12px] text-stone-400">
+          <h3 className="text-[13px] font-medium text-stone-800">Session</h3>
+          <dl className="mt-3 space-y-2 text-[12px] text-stone-600">
             <div className="flex justify-between gap-4">
               <dt>Version</dt>
-              <dd className="text-stone-200">{session.version}</dd>
+              <dd className="text-stone-800">{session.version}</dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt>Phase samples</dt>
-              <dd className="text-stone-200">
+              <dd className="text-stone-800">
                 {session.artifacts[0]?.phase ?? "—"}
               </dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt>PG session</dt>
-              <dd className="truncate text-stone-200">
+              <dd className="truncate text-stone-800">
                 {session.productGenerationSessionId ?? "—"}
               </dd>
             </div>
           </dl>
         </StudioCard>
         <StudioCard>
-          <h3 className="text-[13px] font-medium text-stone-200">Comment</h3>
+          <h3 className="text-[13px] font-medium text-stone-800">Comment</h3>
           <textarea
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            className="mt-3 w-full rounded-xl bg-black/40 p-3 text-[12px] text-stone-200 ring-1 ring-white/10"
+            className="mt-3 w-full rounded-xl bg-[#0b152a]/[0.04] p-3 text-[12px] text-stone-800 ring-1 ring-[#0b152a]/10"
             rows={3}
             placeholder="Note for history…"
           />
@@ -273,7 +273,7 @@ function TabBody({
                 setComment("");
               })
             }
-            className="mt-3 rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10 disabled:opacity-50"
+            className="mt-3 rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
           >
             Add comment
           </button>
@@ -289,9 +289,9 @@ function TabBody({
           {session.artifacts.map((a) => (
             <li
               key={a.id}
-              className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/[0.04] py-2 text-[12px]"
+              className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#0b152a]/[0.04] py-2 text-[12px]"
             >
-              <span className="text-stone-200">
+              <span className="text-stone-800">
                 [{a.type}] {a.metadata.path}
               </span>
               <span className="text-stone-500">
@@ -312,7 +312,7 @@ function TabBody({
       <StudioCard>
         <ul className="space-y-2 text-[12px]">
           {session.folders.map((f) => (
-            <li key={f.path} className="flex justify-between gap-2 text-stone-300">
+            <li key={f.path} className="flex justify-between gap-2 text-stone-700">
               <span>{f.path}/</span>
               <span className="text-stone-500">
                 {f.mode} · {f.children.length} children
@@ -340,8 +340,8 @@ function TabBody({
         <ul className="space-y-3">
           {templates.map((a) => (
             <li key={a.id}>
-              <p className="text-[12px] text-stone-200">{a.metadata.path}</p>
-              <pre className="mt-1 max-h-40 overflow-auto rounded-lg bg-black/50 p-2 text-[11px] text-stone-400">
+              <p className="text-[12px] text-stone-800">{a.metadata.path}</p>
+              <pre className="mt-1 max-h-40 overflow-auto rounded-lg bg-[#0b152a]/[0.04] p-2 text-[11px] text-stone-600">
                 {(a.content ?? "").slice(0, 600)}
               </pre>
             </li>
@@ -357,7 +357,7 @@ function TabBody({
   if (tab === "manifest") {
     return (
       <StudioCard>
-        <pre className="max-h-[480px] overflow-auto text-[11px] text-stone-400">
+        <pre className="max-h-[480px] overflow-auto text-[11px] text-stone-600">
           {session.manifest
             ? JSON.stringify(session.manifest, null, 2)
             : "No manifest yet."}
@@ -371,8 +371,8 @@ function TabBody({
       <StudioCard>
         <ul className="space-y-3 text-[12px]">
           {session.artifacts.slice(0, 40).map((a) => (
-            <li key={a.id} className="border-b border-white/[0.04] pb-2">
-              <p className="text-stone-200">{a.name}</p>
+            <li key={a.id} className="border-b border-[#0b152a]/[0.04] pb-2">
+              <p className="text-stone-800">{a.name}</p>
               <p className="text-stone-500">
                 generator={a.metadata.generatorId} · path={a.metadata.path} ·
                 ext={a.metadata.extension ?? "—"} · {a.metadata.executionTimeMs}
@@ -388,7 +388,7 @@ function TabBody({
   if (tab === "dependencies") {
     return (
       <StudioCard>
-        <p className="text-[12px] text-stone-400">
+        <p className="text-[12px] text-stone-600">
           {session.dependencyMap.edges.length} edges ·{" "}
           {session.dependencyMap.nodes.length} nodes
         </p>
@@ -411,7 +411,7 @@ function TabBody({
             <li
               key={v.id}
               className={
-                v.severity === "error" ? "text-rose-400" : "text-amber-300"
+                v.severity === "error" ? "text-rose-600" : "text-amber-700"
               }
             >
               [{v.type}] {v.message}
@@ -428,18 +428,18 @@ function TabBody({
   if (tab === "history") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-400">
+        <ul className="space-y-2 text-[12px] text-stone-600">
           {session.history
             .slice()
             .reverse()
             .map((h) => (
               <li key={h.id}>
-                <span className="text-stone-200">{h.action}</span> — {h.note}
+                <span className="text-stone-800">{h.action}</span> — {h.note}
               </li>
             ))}
           {session.comments.map((c) => (
             <li key={c.id}>
-              <span className="text-stone-200">comment</span> — {c.body}
+              <span className="text-stone-800">comment</span> — {c.body}
             </li>
           ))}
         </ul>
@@ -451,7 +451,7 @@ function TabBody({
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <StudioCard>
-        <h3 className="text-[13px] font-medium text-stone-200">Export</h3>
+        <h3 className="text-[13px] font-medium text-stone-800">Export</h3>
         <div className="mt-3 flex flex-wrap gap-2">
           {formats.map((format) => (
             <button
@@ -461,7 +461,7 @@ function TabBody({
               onClick={() =>
                 run(() => exportUagSession(session.id, format))
               }
-              className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10 disabled:opacity-50"
+              className="rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
             >
               {format}
             </button>
@@ -469,7 +469,7 @@ function TabBody({
         </div>
       </StudioCard>
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-400">
+        <ul className="space-y-2 text-[12px] text-stone-600">
           {session.exports
             .slice()
             .reverse()

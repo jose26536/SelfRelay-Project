@@ -65,7 +65,7 @@ Reply storage keeps classification/metadata/hash only, with lead/company/campaig
 
 Credit reserve/settle/refund uses existing account/hold/ledger models with PostgreSQL locks and transactional writes. Crash/replay and concurrency tests use synthetic local accounts. No live Stripe product, price, charge or billing configuration was changed. Credentialed contact/verification providers, external MCP deployment and production sending remain blocked boundaries.
 ''')
-summary=f'''# N0RO Leads Phase 3
+summary=f'''# SelfRelay Leads Phase 3
 
 Verdict: {results['verdict']}. Local only. Branch: codex/noro-data-launch.
 

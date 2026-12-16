@@ -47,7 +47,7 @@ export async function handleMcp(request: Request, callTool: CallTool, requestId:
       const probe = await callTool('list', {}, authorization, requestId);
       if (probe.status === 401) return json(401, rpc(message.id, { error: { code: -32001, message: 'unauthorized' } }), { 'WWW-Authenticate': 'Bearer' });
       const requested = String(params.protocolVersion ?? ''), protocolVersion = MCP_PROTOCOL_VERSIONS.includes(requested) ? requested : MCP_PROTOCOL_VERSIONS[0];
-      return json(200, rpc(message.id, { result: { protocolVersion, capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'noro-leads', version: '1.0.0' }, instructions: 'N0RO Leads tools. Tenant comes from the API key only. Drafts are never sent by these tools; sending requires separate in-app approval.' } }));
+      return json(200, rpc(message.id, { result: { protocolVersion, capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'noro-leads', version: '1.0.0' }, instructions: 'SelfRelay Leads tools. Tenant comes from the API key only. Drafts are never sent by these tools; sending requires separate in-app approval.' } }));
     }
     case 'ping': return json(200, rpc(message.id, { result: {} }));
     case 'tools/list': return json(200, rpc(message.id, { result: { tools: mcpToolList() } }));

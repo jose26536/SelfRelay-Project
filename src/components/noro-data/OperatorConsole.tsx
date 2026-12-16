@@ -155,14 +155,14 @@ export function OperatorConsole({ initial }: { initial: Payload }) {
   const m = data.metrics;
 
   return (
-    <div className="min-h-dvh bg-[#05060a] text-stone-100">
+    <div className="min-h-dvh bg-[#f6f7fb] text-stone-900">
       <div className="mx-auto max-w-7xl px-4 py-8">
         <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[12px] uppercase tracking-[0.18em] text-violet-300">
+            <p className="text-[12px] uppercase tracking-[0.18em] text-violet-700">
               Internal only — never exposed externally
             </p>
-            <h1 className="font-display text-[32px]">N0RO Data operator</h1>
+            <h1 className="font-display text-[32px]">SelfRelay Data operator</h1>
             <p className="text-[13px] text-[var(--fg-4)]">
               Provider health, routing, spend, portfolio. Milestone {m.payingCustomers}/
               {m.milestoneTarget} paying customers.
@@ -190,8 +190,8 @@ export function OperatorConsole({ initial }: { initial: Payload }) {
           />
         </div>
 
-        <section className="mb-8 rounded-xl border border-violet-400/25 bg-violet-500/[0.06] p-5">
-          <h2 className="text-sm font-semibold text-violet-200">Public launch dashboard</h2>
+        <section className="mb-8 rounded-xl border border-violet-600/25 bg-violet-500/[0.06] p-5">
+          <h2 className="text-sm font-semibold text-violet-800">Public launch dashboard</h2>
           <p className="mt-1 text-[12px] text-[var(--fg-4)]">
             Real visitors / activation / feedback. Internal/test traffic excluded when marked. MRR only
             from real Stripe payments — never invented.
@@ -199,7 +199,7 @@ export function OperatorConsole({ initial }: { initial: Payload }) {
           {launch ? (
             <div className="mt-4 grid gap-4 lg:grid-cols-3">
               {([launch.last24h, launch.last7d, launch.allTime] as LaunchWindow[]).map((w) => (
-                <div key={w.window} className="rounded-xl border border-white/[0.08] bg-black/20 p-4">
+                <div key={w.window} className="rounded-xl border border-[#0b152a]/[0.08] bg-[#0b152a]/[0.04] p-4">
                   <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-3)]">
                     {w.window === "24h" ? "Last 24h" : w.window === "7d" ? "Last 7 days" : "All time"}
                   </p>
@@ -231,10 +231,10 @@ export function OperatorConsole({ initial }: { initial: Payload }) {
           )}
         </section>
 
-        <section className="mb-8 rounded-xl border border-white/[0.08] p-5">
+        <section className="mb-8 rounded-xl border border-[#0b152a]/[0.08] p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-semibold">N0RO Data asset</h2>
+              <h2 className="text-sm font-semibold">SelfRelay Data asset</h2>
               <p className="mt-1 text-[12px] text-[var(--fg-4)]">
                 Is the dataset becoming more valuable and cheaper to serve? Counts are
                 real graph sizes, not a fabricated moat.
@@ -242,21 +242,21 @@ export function OperatorConsole({ initial }: { initial: Payload }) {
             </div>
             <button
               type="button"
-              className="rounded-full border border-white/[0.1] px-3 py-1.5 text-[12px] text-[var(--fg-2)]"
+              className="rounded-full border border-[#0b152a]/[0.1] px-3 py-1.5 text-[12px] text-[var(--fg-2)]"
               onClick={() => void post({ action: "bootstrap_intelligence" })}
             >
               Bootstrap ECB 90d
             </button>
             <button
               type="button"
-              className="rounded-full border border-white/[0.1] px-3 py-1.5 text-[12px] text-[var(--fg-2)]"
+              className="rounded-full border border-[#0b152a]/[0.1] px-3 py-1.5 text-[12px] text-[var(--fg-2)]"
               onClick={() => void post({ action: "bootstrap_owned_network", secLimit: 120 })}
             >
               Acquire owned companies
             </button>
             <button
               type="button"
-              className="rounded-full border border-emerald-400/30 px-3 py-1.5 text-[12px] text-emerald-200"
+              className="rounded-full border border-emerald-600/30 px-3 py-1.5 text-[12px] text-emerald-800"
               onClick={() => void post({ action: "bootstrap_owned_network", production: true })}
             >
               Production ingest (no reset)
@@ -297,14 +297,14 @@ export function OperatorConsole({ initial }: { initial: Payload }) {
             <ul className="mt-3 space-y-1 text-[12px] text-[var(--fg-3)]">
               {data.alerts!.map((alert, i) => (
                 <li key={`${alert.kind}-${i}`}>
-                  <span className="uppercase text-amber-200">{alert.level}</span> · {alert.kind}: {alert.message}
+                  <span className="uppercase text-amber-800">{alert.level}</span> · {alert.kind}: {alert.message}
                 </li>
               ))}
             </ul>
           </section>
         ) : null}
 
-        <section className="mb-8 rounded-xl border border-white/[0.08] p-5">
+        <section className="mb-8 rounded-xl border border-[#0b152a]/[0.08] p-5">
           <h2 className="text-sm font-semibold">Kill switches</h2>
           <p className="mt-1 text-[12px] text-[var(--fg-4)]">Active: {data.kill.join(", ") || "none"}</p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -316,7 +316,7 @@ export function OperatorConsole({ initial }: { initial: Payload }) {
                   type="button"
                   onClick={() => setKillTarget({ target, on: !on })}
                   className={`rounded-full px-3 py-1.5 text-[12px] ${
-                    on ? "bg-rose-500/20 text-rose-200" : "border border-white/[0.1] text-[var(--fg-3)]"
+                    on ? "bg-rose-500/20 text-rose-800" : "border border-[#0b152a]/[0.1] text-[var(--fg-3)]"
                   }`}
                 >
                   {on ? "Resume" : "Pause"} {target}
@@ -326,7 +326,7 @@ export function OperatorConsole({ initial }: { initial: Payload }) {
           </div>
         </section>
 
-        <section className="mb-8 rounded-xl border border-white/[0.08] p-5">
+        <section className="mb-8 rounded-xl border border-[#0b152a]/[0.08] p-5">
           <h2 className="text-sm font-semibold">Payments / webhooks</h2>
           <p className="mt-1 text-[12px] text-[var(--fg-4)]">
             Provider cost ${((m.providerCostUsd ?? 0).toFixed(5))} · webhook outcomes are
@@ -349,9 +349,9 @@ export function OperatorConsole({ initial }: { initial: Payload }) {
           </ul>
         </section>
 
-        <section className="mb-8 overflow-hidden rounded-xl border border-white/[0.08]">
+        <section className="mb-8 overflow-hidden rounded-xl border border-[#0b152a]/[0.08]">
           <table className="w-full text-left text-[13px]">
-            <thead className="bg-white/[0.03] text-[12px] uppercase tracking-[0.12em] text-[var(--fg-4)]">
+            <thead className="bg-[#0b152a]/[0.03] text-[12px] uppercase tracking-[0.12em] text-[var(--fg-4)]">
               <tr>
                 <th className="px-4 py-3">Capability</th>
                 <th>State</th>
@@ -363,7 +363,7 @@ export function OperatorConsole({ initial }: { initial: Payload }) {
             </thead>
             <tbody>
               {m.byEndpoint.map((row) => (
-                <tr key={row.id} className="border-t border-white/[0.06]">
+                <tr key={row.id} className="border-t border-[#0b152a]/[0.06]">
                   <td className="px-4 py-2 font-mono text-[12px]">{row.id}</td>
                   <td>{row.state}</td>
                   <td>{row.requests}</td>
@@ -376,7 +376,7 @@ export function OperatorConsole({ initial }: { initial: Payload }) {
           </table>
         </section>
 
-        <section className="mb-8 rounded-xl border border-white/[0.08] p-5">
+        <section className="mb-8 rounded-xl border border-[#0b152a]/[0.08] p-5">
           <h2 className="text-sm font-semibold">Priority board (Stage 3)</h2>
           <ul className="mt-3 space-y-2 text-[13px]">
             {[...data.candidates]
@@ -387,14 +387,14 @@ export function OperatorConsole({ initial }: { initial: Payload }) {
                     {c.title}{" "}
                     <span className="text-[var(--fg-4)]">({c.state})</span>
                   </span>
-                  <span className="font-mono text-violet-200">{c.priority}</span>
+                  <span className="font-mono text-violet-800">{c.priority}</span>
                 </li>
               ))}
           </ul>
           <p className="mt-3 text-[12px] text-[var(--fg-3)]">{data.policy.source}</p>
         </section>
 
-        <section className="mb-8 rounded-xl border border-white/[0.08] p-5">
+        <section className="mb-8 rounded-xl border border-[#0b152a]/[0.08] p-5">
           <h2 className="text-sm font-semibold">Accounts / expansion pipeline</h2>
           <ul className="mt-3 space-y-2 text-[13px]">
             {m.accounts.map((a) => (
@@ -404,7 +404,7 @@ export function OperatorConsole({ initial }: { initial: Payload }) {
                 </span>
                 <button
                   type="button"
-                  className="rounded-full border border-white/[0.1] px-2 py-1 text-[12px]"
+                  className="rounded-full border border-[#0b152a]/[0.1] px-2 py-1 text-[12px]"
                   onClick={() =>
                     void post({
                       action: "flag_expansion",
@@ -423,15 +423,15 @@ export function OperatorConsole({ initial }: { initial: Payload }) {
           </ul>
         </section>
 
-        <section className="rounded-xl border border-white/[0.08] p-5">
+        <section className="rounded-xl border border-[#0b152a]/[0.08] p-5">
           <h2 className="text-sm font-semibold">Support queue</h2>
           <div className="mt-3 space-y-4">
             {data.tickets.map((t) => (
-              <div key={t.id} className="rounded-xl bg-stone-950/70 p-4 ring-1 ring-white/[0.06]">
+              <div key={t.id} className="rounded-xl bg-stone-50/70 p-4 ring-1 ring-[#0b152a]/[0.06]">
                 <p className="text-[13px] font-medium">{t.subject}</p>
                 <p className="mt-1 text-[12px] text-[var(--fg-4)]">{t.body}</p>
                 {t.reply ? (
-                  <p className="mt-2 text-[12px] text-emerald-300">{t.reply}</p>
+                  <p className="mt-2 text-[12px] text-emerald-700">{t.reply}</p>
                 ) : (
                   <form
                     className="mt-3 flex gap-2"
@@ -445,14 +445,14 @@ export function OperatorConsole({ initial }: { initial: Payload }) {
                     }}
                   >
                     <input
-                      className="flex-1 rounded-lg border border-white/[0.1] bg-black px-3 py-2 text-[12px]"
+                      className="flex-1 rounded-lg border border-[#0b152a]/[0.1] bg-white px-3 py-2 text-[12px]"
                       placeholder="Personal reply — speed is a scored retention lever"
                       value={reply[t.id] ?? ""}
                       onChange={(e) =>
                         setReply((r) => ({ ...r, [t.id]: e.target.value }))
                       }
                     />
-                    <button type="submit" className="rounded-full bg-white px-3 py-1 text-[12px] text-black">
+                    <button type="submit" className="rounded-full bg-[#0b152a] px-3 py-1 text-[12px] text-white">
                       Reply
                     </button>
                   </form>
@@ -485,9 +485,9 @@ export function OperatorConsole({ initial }: { initial: Payload }) {
 
 function Tile({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-stone-950/70 p-4 ring-1 ring-white/[0.06]">
+    <div className="rounded-xl bg-stone-50/70 p-4 ring-1 ring-[#0b152a]/[0.06]">
       <p className="text-[12px] uppercase tracking-[0.14em] text-[var(--fg-4)]">{label}</p>
-      <p className="mt-2 font-display text-[32px] text-stone-50">{value}</p>
+      <p className="mt-2 font-display text-[32px] text-stone-950">{value}</p>
     </div>
   );
 }

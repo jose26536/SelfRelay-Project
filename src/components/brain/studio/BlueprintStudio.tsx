@@ -70,13 +70,13 @@ export const BlueprintStudio = memo(function BlueprintStudio({
   }, []);
 
   return (
-    <div className="relative min-h-dvh bg-transparent text-white">
+    <div className="relative min-h-dvh bg-transparent text-[var(--fg-1)]">
       <div className="relative z-10 mx-auto flex min-h-dvh max-w-[1400px]">
-        <aside className="hidden w-56 shrink-0 border-r border-white/[0.08] px-3 py-6 lg:block">
-          <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#a855f7]">
+        <aside className="hidden w-56 shrink-0 border-r border-[#0b152a]/[0.08] px-3 py-6 lg:block">
+          <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#3330b9]">
             Blueprint Studio
           </p>
-          <p className="mt-2 px-3 text-[13px] text-[#9b98a8]">
+          <p className="mt-2 px-3 text-[13px] text-[#5a6479]">
             {blueprint.startupName}
           </p>
           <nav className="mt-6 space-y-0.5">
@@ -87,8 +87,8 @@ export const BlueprintStudio = memo(function BlueprintStudio({
                 onClick={() => setActive(item.id)}
                 className={`w-full rounded-xl px-3 py-2.5 text-left text-[13px] transition ${
                   active === item.id
-                    ? "bg-gradient-to-r from-[rgba(168,85,247,0.25)] to-[rgba(110,168,255,0.12)] font-medium text-white shadow-[inset_0_0_0_1px_rgba(168,85,247,0.35)]"
-                    : "text-[#9b98a8] hover:bg-white/[0.04] hover:text-white"
+                    ? "bg-gradient-to-r from-[rgba(51,48,185,0.25)] to-[rgba(37,99,235,0.12)] font-medium text-white shadow-[inset_0_0_0_1px_rgba(51,48,185,0.35)]"
+                    : "text-[#5a6479] hover:bg-[#0b152a]/[0.04] hover:text-[var(--fg-1)]"
                 }`}
               >
                 {item.label}
@@ -112,7 +112,7 @@ export const BlueprintStudio = memo(function BlueprintStudio({
                 key={label}
                 type="button"
                 onClick={exportWorkspace}
-                className="block w-full rounded-lg px-2 py-1.5 text-left text-[12px] text-[#9b98a8] hover:bg-white/[0.04] hover:text-white"
+                className="block w-full rounded-lg px-2 py-1.5 text-left text-[12px] text-[#5a6479] hover:bg-[#0b152a]/[0.04] hover:text-[var(--fg-1)]"
               >
                 {label}
               </button>
@@ -129,7 +129,7 @@ export const BlueprintStudio = memo(function BlueprintStudio({
             <button
               type="button"
               onClick={() => setMobileNavOpen((v) => !v)}
-              className="rounded-full px-3 py-1.5 text-[12px] text-stone-300 ring-1 ring-white/10"
+              className="rounded-full px-3 py-1.5 text-[12px] text-stone-700 ring-1 ring-[#0b152a]/10"
             >
               {mobileNavOpen ? "Close" : "Workspaces"}
             </button>
@@ -147,8 +147,8 @@ export const BlueprintStudio = memo(function BlueprintStudio({
                   }}
                   className={`rounded-xl px-3 py-2 text-left text-[12px] ${
                     active === item.id
-                      ? "bg-white/[0.08] text-stone-50"
-                      : "bg-white/[0.03] text-stone-400"
+                      ? "bg-[#0b152a]/[0.08] text-stone-950"
+                      : "bg-[#0b152a]/[0.03] text-stone-600"
                   }`}
                 >
                   {item.label}

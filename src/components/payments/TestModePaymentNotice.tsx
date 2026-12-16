@@ -3,7 +3,7 @@
 import { TEST_MODE_PAYMENT_NOTICE } from "@/lib/payments/provenance";
 
 export function TestModePaymentNotice({
-  className = "text-[12px] font-medium tracking-wide text-amber-200/95",
+  className = "text-[12px] font-medium tracking-wide text-amber-800/95",
 }: {
   className?: string;
 }) {

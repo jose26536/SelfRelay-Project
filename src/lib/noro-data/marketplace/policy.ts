@@ -74,7 +74,7 @@ export function sellerMayOperate(
       ok: false,
       code: "seller_uploads_closed",
       message:
-        "Seller uploads are closed in this environment. Contact N0RO for an invite, or wait until uploads are explicitly opened.",
+        "Seller uploads are closed in this environment. Contact SelfRelay for an invite, or wait until uploads are explicitly opened.",
     };
   }
 

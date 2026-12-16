@@ -73,7 +73,7 @@ export function CtoReviewPanel({
               (current.status !== "draft" && current.status !== "review")
             }
             onClick={onRun}
-            className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+            className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
           >
             {cto ? "Regenerate" : "Run review"}
           </button>
@@ -81,7 +81,7 @@ export function CtoReviewPanel({
             type="button"
             disabled={busy || !cto || cto.status !== "draft"}
             onClick={() => onTransition("review")}
-            className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+            className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
           >
             Send to review
           </button>
@@ -95,7 +95,7 @@ export function CtoReviewPanel({
               cto.governance === "reject"
             }
             onClick={() => onTransition("approved")}
-            className="rounded-full bg-stone-100 px-4 py-2 text-[13px] font-medium text-stone-950 disabled:opacity-40"
+            className="rounded-full bg-stone-900 px-4 py-2 text-[13px] font-medium text-stone-50 disabled:opacity-40"
           >
             Approve decision set
           </button>
@@ -103,7 +103,7 @@ export function CtoReviewPanel({
       </div>
 
       {!ready ? (
-        <div className="rounded-2xl bg-amber-500/10 px-4 py-3 text-[13px] text-amber-100 ring-1 ring-amber-500/20">
+        <div className="rounded-2xl bg-amber-500/10 px-4 py-3 text-[13px] text-amber-900 ring-1 ring-amber-500/20">
           Approve Software, Backend, Database, API, Security, and Performance
           &amp; Scalability decisions first.
         </div>
@@ -117,8 +117,8 @@ export function CtoReviewPanel({
             onClick={() => setSection(item.id)}
             className={`rounded-full px-3 py-1.5 text-[12px] transition ${
               section === item.id
-                ? "bg-white/[0.08] text-stone-50"
-                : "text-stone-400 hover:text-stone-200"
+                ? "bg-[#0b152a]/[0.08] text-stone-950"
+                : "text-stone-600 hover:text-stone-800"
             }`}
           >
             {item.label}
@@ -166,8 +166,8 @@ function Overview({ cto }: { cto: CtoReviewDecision }) {
         <MetricTile label="Status" value={cto.status} />
       </div>
       <StudioCard>
-        <p className="text-[18px] text-stone-50">{cto.decision}</p>
-        <p className="mt-3 text-[13px] text-stone-400">{cto.rationale}</p>
+        <p className="text-[18px] text-stone-950">{cto.decision}</p>
+        <p className="mt-3 text-[13px] text-stone-600">{cto.rationale}</p>
       </StudioCard>
       <StudioCard>
         <List title="Blocking issues" items={cto.blockingIssues} />
@@ -187,7 +187,7 @@ function CrossValidation({ cto }: { cto: CtoReviewDecision }) {
             <Pill>{row.status}</Pill>
             <Pill>{`${row.from} → ${row.to}`}</Pill>
           </div>
-          <p className="mt-3 text-[14px] text-stone-100">{row.summary}</p>
+          <p className="mt-3 text-[14px] text-stone-900">{row.summary}</p>
         </StudioCard>
       ))}
     </div>
@@ -235,7 +235,7 @@ function ConflictMatrix({ cto }: { cto: CtoReviewDecision }) {
             <Pill>{c.type.replace(/_/g, " ")}</Pill>
             <Pill>{c.architects.join(" · ")}</Pill>
           </div>
-          <p className="mt-3 text-[14px] text-stone-100">{c.summary}</p>
+          <p className="mt-3 text-[14px] text-stone-900">{c.summary}</p>
         </StudioCard>
       ))}
     </div>
@@ -333,8 +333,8 @@ function History({ cto }: { cto: CtoReviewDecision }) {
     <StudioCard>
       <ul className="space-y-2">
         {[...cto.history].reverse().map((h) => (
-          <li key={h.id} className="text-[13px] text-stone-400">
-            <span className="text-stone-200">{h.action}</span> — {h.note}
+          <li key={h.id} className="text-[13px] text-stone-600">
+            <span className="text-stone-800">{h.action}</span> — {h.note}
           </li>
         ))}
       </ul>
@@ -358,7 +358,7 @@ function Export({ cto }: { cto: CtoReviewDecision }) {
     <button
       type="button"
       onClick={download}
-      className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+      className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
     >
       Export decision set JSON
     </button>
@@ -369,7 +369,7 @@ function List({ title, items }: { title: string; items: string[] }) {
   if (items.length === 0) {
     return (
       <div className="mt-4 first:mt-0">
-        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
           {title}
         </p>
         <p className="mt-2 text-[13px] text-stone-500">None</p>
@@ -378,12 +378,12 @@ function List({ title, items }: { title: string; items: string[] }) {
   }
   return (
     <div className="mt-4 first:mt-0">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
         {title}
       </p>
       <ul className="mt-2 space-y-1">
         {items.map((item) => (
-          <li key={item} className="text-[13px] text-stone-400">
+          <li key={item} className="text-[13px] text-stone-600">
             — {item}
           </li>
         ))}
@@ -395,17 +395,17 @@ function List({ title, items }: { title: string; items: string[] }) {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="mt-3 first:mt-0">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
         {label}
       </p>
-      <p className="mt-1 text-[13px] text-stone-300">{value}</p>
+      <p className="mt-1 text-[13px] text-stone-700">{value}</p>
     </div>
   );
 }
 
 function Pill({ children }: { children: string }) {
   return (
-    <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-300 ring-1 ring-white/10">
+    <span className="rounded-full bg-[#0b152a]/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-700 ring-1 ring-[#0b152a]/10">
       {children}
     </span>
   );

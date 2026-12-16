@@ -34,7 +34,7 @@ const USE_CASES = [
 
 const PLANS = [
   { key: "leads" as const, price: LAUNCH_OFFERS.leads.monthlyUsd, allowance: `${LAUNCH_OFFERS.leads.limit} qualified companies / month`, trial: `${LAUNCH_OFFERS.leads.free} qualified companies during trial`, href: "/data/billing?product=leads#leads" },
-  { key: "commerce" as const, price: null, allowance: "Store monitoring, product database & signals", trial: "Available with a N0RO account", href: "/commerce" },
+  { key: "commerce" as const, price: null, allowance: "Store monitoring, product database & signals", trial: "Available with a SelfRelay account", href: "/commerce" },
   { key: "verify" as const, price: LAUNCH_OFFERS.verify.monthlyUsd, allowance: `${LAUNCH_OFFERS.verify.limit} registry checks / month`, trial: `${LAUNCH_OFFERS.verify.free} checks during trial`, href: "/data/billing?product=verify#verify" },
   { key: "intelligence" as const, price: LAUNCH_OFFERS.intelligence.monthlyUsd, allowance: `${LAUNCH_OFFERS.intelligence.limit} research asks / month`, trial: `${LAUNCH_OFFERS.intelligence.free} asks during trial`, href: "/data/billing?product=intelligence#intelligence" },
 ];
@@ -50,8 +50,8 @@ export default function MarketingPage() {
           <div className="n-grid-bg pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_75%_65%_at_65%_40%,#000_10%,transparent_75%)]" aria-hidden />
           <div className="n-container relative grid items-center gap-10 pb-20 pt-14 lg:min-h-[min(860px,calc(100dvh-4rem))] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:pb-24 lg:pt-8">
             <div className="n-rise relative z-10">
-              <Link href="/verify" className="group inline-flex items-center gap-2 rounded-full border border-[var(--line-2)] bg-white/[0.03] py-1 pl-1 pr-3 text-[13px] text-[var(--fg-2)] hover:border-[var(--line-3)]">
-                <span className="rounded-full bg-[#2BD982]/15 px-2 py-0.5 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-[#2BD982]">Verify</span>
+              <Link href="/verify" className="group inline-flex items-center gap-2 rounded-full border border-[var(--line-2)] bg-[#0b152a]/[0.03] py-1 pl-1 pr-3 text-[13px] text-[var(--fg-2)] hover:border-[var(--line-3)]">
+                <span className="rounded-full bg-[#15803d]/15 px-2 py-0.5 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-[#15803d]">Verify</span>
                 Check any legal entity against GLEIF
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </Link>
@@ -61,7 +61,7 @@ export default function MarketingPage() {
                 you can <span className="n-serif pr-2 text-[1.08em]">prove.</span>
               </h1>
               <p className="n-lede mt-6 max-w-[34rem]">
-                N0RO turns official registries and public sources into four focused workspaces — for prospecting, e-commerce, verification and research — with the source, date and status attached to every fact.
+                SelfRelay turns official registries and public sources into four focused workspaces — for prospecting, e-commerce, verification and research — with the source, date and status attached to every fact.
               </p>
               <div className="mt-8">
                 <HeroCommand />
@@ -130,7 +130,7 @@ export default function MarketingPage() {
                 Every fact ships with its <span className="n-serif text-[1.06em]">receipt.</span>
               </h2>
               <p className="n-lede mt-5">
-                A value on its own is a claim. In N0RO, every field carries a status, the source it came from, a link back to the record and the moment it was retrieved.
+                A value on its own is a claim. In SelfRelay, every field carries a status, the source it came from, a link back to the record and the moment it was retrieved.
               </p>
             </div>
 
@@ -201,7 +201,7 @@ export default function MarketingPage() {
               {[
                 { title: "Empty stays empty", body: "When the graph has no match, you see “no match” — never invented rows, contacts or metrics." },
                 { title: "AI is labelled and grounded", body: "AI analysis is optional, marked as such, and must cite stored evidence IDs or it is discarded." },
-                { title: "You decide on merges", body: "When legal names collide, N0RO shows the candidates and lets you pick. Nothing is silently merged." },
+                { title: "You decide on merges", body: "When legal names collide, SelfRelay shows the candidates and lets you pick. Nothing is silently merged." },
               ].map((p, i) => (
                 <li key={p.title} className="border-t border-[var(--line-2)] pt-5">
                   <p className="n-mono text-[12px] tabular-nums text-[var(--fg-3)]">0{i + 1}</p>
@@ -225,7 +225,7 @@ export default function MarketingPage() {
                 const p = PRODUCT_NAV.find((x) => x.key === u.product)!;
                 return (
                   <li key={u.who} className="border-b border-[var(--line-1)]">
-                    <Link href={p.href} className="group grid gap-2 py-6 transition-colors hover:bg-white/[0.02] md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_160px] md:items-baseline md:gap-8 md:px-2">
+                    <Link href={p.href} className="group grid gap-2 py-6 transition-colors hover:bg-[#0b152a]/[0.02] md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_160px] md:items-baseline md:gap-8 md:px-2">
                       <p className="text-[16px] font-semibold">{u.who}</p>
                       <p className="max-w-[60ch] text-[14px] leading-relaxed text-[var(--fg-2)]">{u.job}</p>
                       <p className="inline-flex items-center gap-2 text-[14px] font-medium md:justify-self-end">
@@ -252,7 +252,7 @@ export default function MarketingPage() {
               <ul className="mt-7 space-y-2.5">
                 {["Company search, profiles and signals", "Secret keys shown once at creation", "Usage logged per request, nothing padded"].map((t) => (
                   <li key={t} className="flex gap-2.5 text-[14px] text-[var(--fg-2)]">
-                    <Check className="mt-0.5 h-4 w-4 text-[#2E7FFF]" /> {t}
+                    <Check className="mt-0.5 h-4 w-4 text-[#2563eb]" /> {t}
                   </li>
                 ))}
               </ul>
@@ -270,8 +270,8 @@ export default function MarketingPage() {
               <div className="flex items-center gap-2 border-b border-[var(--line-1)] px-4 py-3">
                 <span className="n-mono text-[12px] text-[var(--fg-3)]">POST /api/v1/noro-data/companies/search</span>
               </div>
-              <pre className="n-code !rounded-none !border-0 !bg-transparent">
-                <span className="k">curl</span> -sS https://n0ro.com/api/v1/noro-data/companies/search \{"\n"}
+              <pre className="n-code !rounded-none !border-0">
+                <span className="k">curl</span> -sS https://selfrelay.com/api/v1/noro-data/companies/search \{"\n"}
                 {"  "}-H <span className="s">&quot;Authorization: Bearer noro_…&quot;</span> \{"\n"}
                 {"  "}-H <span className="s">&quot;Content-Type: application/json&quot;</span> \{"\n"}
                 {"  "}-d <span className="s">&apos;{`{"q":"Microsoft","storeOnly":true,"limit":5}`}&apos;</span>
@@ -342,7 +342,7 @@ export default function MarketingPage() {
               })}
             </ul>
             <p className="mt-6 text-[13px] text-[var(--fg-3)]">
-              Each product is billed separately after its own trial. Commerce is included with any N0RO account.{" "}
+              Each product is billed separately after its own trial. Commerce is included with any SelfRelay account.{" "}
               <Link href="/data/billing" className="n-link">Manage billing</Link>
             </p>
           </div>
@@ -354,7 +354,7 @@ export default function MarketingPage() {
             <div className="flex items-start gap-6">
               <div className="hidden h-16 w-16 flex-none place-items-center overflow-hidden sm:grid">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/nor3.png" alt="" width={64} height={64} className="h-16 w-16 scale-[1.6] object-contain" />
+                <img src="/selfrelay-mark.png" alt="" width={64} height={64} className="h-16 w-16 object-contain" />
               </div>
               <div>
                 <h2 className="n-h2 max-w-xl">Stop guessing about companies.</h2>

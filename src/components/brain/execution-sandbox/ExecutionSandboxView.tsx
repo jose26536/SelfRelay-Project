@@ -94,7 +94,7 @@ export const ExecutionSandboxView = memo(function ExecutionSandboxView({
   }
   if (!data) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center text-stone-400">
+      <div className="flex min-h-[50vh] items-center justify-center text-stone-600">
         {error ?? "Execution Sandbox unavailable"}
       </div>
     );
@@ -112,11 +112,11 @@ export const ExecutionSandboxView = memo(function ExecutionSandboxView({
         description="Every sprint runs in an isolated sandbox. Architecture, coverage, security, performance, and AI diff must PASS before GitHub unlocks."
       />
 
-      {error ? <p className="mt-4 text-[13px] text-rose-400">{error}</p> : null}
+      {error ? <p className="mt-4 text-[13px] text-rose-600">{error}</p> : null}
 
       {blocked ? (
         <StudioCard className="mt-4">
-          <ul className="list-disc pl-5 text-[12px] text-amber-200">
+          <ul className="list-disc pl-5 text-[12px] text-amber-800">
             {data.blockingIssues.map((i) => (
               <li key={i}>{i}</li>
             ))}
@@ -129,7 +129,7 @@ export const ExecutionSandboxView = memo(function ExecutionSandboxView({
           type="button"
           disabled={busy || blocked}
           onClick={() => run(() => refreshSandbox(projectId))}
-          className="rounded-full bg-stone-100 px-4 py-2 text-[12px] font-medium text-stone-950 disabled:opacity-50"
+          className="rounded-full bg-stone-900 px-4 py-2 text-[12px] font-medium text-stone-50 disabled:opacity-50"
         >
           Run Sandbox Verification
         </button>
@@ -155,7 +155,7 @@ export const ExecutionSandboxView = memo(function ExecutionSandboxView({
         />
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-white/[0.04] p-1 ring-1 ring-white/10">
+      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-[#0b152a]/[0.04] p-1 ring-1 ring-[#0b152a]/10">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -163,8 +163,8 @@ export const ExecutionSandboxView = memo(function ExecutionSandboxView({
             onClick={() => setTab(t.id)}
             className={`rounded-full px-3 py-1.5 text-[11px] transition ${
               tab === t.id
-                ? "bg-stone-100 text-stone-950"
-                : "text-stone-400 hover:text-stone-200"
+                ? "bg-stone-900 text-stone-50"
+                : "text-stone-600 hover:text-stone-800"
             }`}
           >
             {t.label}
@@ -201,7 +201,7 @@ function TabBody({
   if (!session) {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-400">
+        <p className="text-[13px] text-stone-600">
           No sandbox run yet. Verify after Project Specification exists.
         </p>
       </StudioCard>
@@ -216,17 +216,17 @@ function TabBody({
           <p className="text-[12px] uppercase tracking-wide text-stone-500">
             Gate
           </p>
-          <p className="mt-2 text-[14px] text-stone-100">{s.gate.reason}</p>
-          <ul className="mt-3 space-y-1 text-[12px] text-stone-400">
+          <p className="mt-2 text-[14px] text-stone-900">{s.gate.reason}</p>
+          <ul className="mt-3 space-y-1 text-[12px] text-stone-600">
             {Object.values(s.suites).map((suite) => (
               <li key={suite.id}>
                 <span
                   className={
                     suite.result === "PASS"
-                      ? "text-emerald-300"
+                      ? "text-emerald-700"
                       : suite.result === "FAIL"
-                        ? "text-rose-300"
-                        : "text-amber-200"
+                        ? "text-rose-700"
+                        : "text-amber-800"
                   }
                 >
                   [{suite.result}]
@@ -243,10 +243,10 @@ function TabBody({
           <ul className="mt-3 space-y-2 text-[12px]">
             {s.timeline.map((t) => (
               <li key={t.id} className="flex gap-3">
-                <span className="w-12 font-mono text-amber-200/90">
+                <span className="w-12 font-mono text-amber-800/90">
                   {t.clockLabel}
                 </span>
-                <span className="text-stone-300">
+                <span className="text-stone-700">
                   {t.stage} [{t.result}]
                 </span>
               </li>
@@ -275,10 +275,10 @@ function TabBody({
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {s.workerScores.map((w) => (
           <StudioCard key={w.workerId}>
-            <p className="text-[14px] text-stone-100">{w.name}</p>
-            <p className="mt-1 text-[20px] text-amber-200">{w.trustScore}</p>
+            <p className="text-[14px] text-stone-900">{w.name}</p>
+            <p className="mt-1 text-[20px] text-amber-800">{w.trustScore}</p>
             <p className="text-[11px] text-stone-500">Overall Trust Score</p>
-            <ul className="mt-3 space-y-1 text-[11px] text-stone-400">
+            <ul className="mt-3 space-y-1 text-[11px] text-stone-600">
               <li>Success {w.successRate}%</li>
               <li>Recovery {w.recoveryRate}%</li>
               <li>Avg time {w.averageTimeMinutes}m</li>
@@ -293,10 +293,10 @@ function TabBody({
           <p className="text-[12px] uppercase tracking-wide text-stone-500">
             Supervisor routing
           </p>
-          <ul className="mt-3 space-y-2 text-[12px] text-stone-300">
+          <ul className="mt-3 space-y-2 text-[12px] text-stone-700">
             {s.supervisorRouting.map((r) => (
               <li key={r.id}>
-                {r.decision} → <span className="text-amber-200">{r.workerId}</span>{" "}
+                {r.decision} → <span className="text-amber-800">{r.workerId}</span>{" "}
                 (trust {r.basedOnTrust})
               </li>
             ))}
@@ -316,11 +316,11 @@ function TabBody({
         <ul className="mt-4 max-h-[28rem] space-y-2 overflow-y-auto text-[12px]">
           {s.replay.frames.map((f) => (
             <li key={f.id} className="flex gap-3">
-              <span className="w-16 shrink-0 font-mono text-amber-200/80">
+              <span className="w-16 shrink-0 font-mono text-amber-800/80">
                 {f.clockLabel}
               </span>
               <div>
-                <p className="text-stone-100">
+                <p className="text-stone-900">
                   {f.actor} · {f.action}
                 </p>
                 <p className="text-stone-500">{f.detail}</p>
@@ -335,11 +335,11 @@ function TabBody({
   if (tab === "validation") {
     return (
       <StudioCard>
-        <p className="text-[14px] text-stone-100">
+        <p className="text-[14px] text-stone-900">
           {s.gate.overall} — GitHub{" "}
           {s.gate.githubUnlocked ? "unlocked" : "locked"}
         </p>
-        <ul className="mt-3 list-disc pl-5 text-[12px] text-rose-300/90">
+        <ul className="mt-3 list-disc pl-5 text-[12px] text-rose-700/90">
           {s.gate.blockingFailures.map((b) => (
             <li key={b}>{b}</li>
           ))}
@@ -347,11 +347,11 @@ function TabBody({
         <p className="mt-4 text-[12px] uppercase tracking-wide text-stone-500">
           Feedback loop
         </p>
-        <ul className="mt-2 space-y-2 text-[12px] text-stone-300">
+        <ul className="mt-2 space-y-2 text-[12px] text-stone-700">
           {s.feedback.map((f) => (
             <li key={f.id}>
               → {f.to}: {f.issue}
-              <p className="text-emerald-300/80">Fix: {f.requiredFix}</p>
+              <p className="text-emerald-700/80">Fix: {f.requiredFix}</p>
             </li>
           ))}
         </ul>
@@ -362,10 +362,10 @@ function TabBody({
   if (tab === "reports") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-300">
+        <ul className="space-y-2 text-[12px] text-stone-700">
           {s.evolution.map((e) => (
             <li key={e.id}>
-              <span className="text-stone-100">{e.title}</span>
+              <span className="text-stone-900">{e.title}</span>
               <p className="text-stone-500">{e.detail}</p>
             </li>
           ))}
@@ -398,7 +398,7 @@ function TabBody({
             type="button"
             disabled={busy}
             onClick={() => run(() => exportSandboxSession(session.id, format))}
-            className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10"
+            className="rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10"
           >
             Export {format}
           </button>
@@ -411,28 +411,28 @@ function TabBody({
 function SuitePanel({ suite }: { suite: SuiteResult }) {
   return (
     <StudioCard>
-      <p className="text-[14px] text-stone-100">
+      <p className="text-[14px] text-stone-900">
         {suite.name}{" "}
         <span className="text-stone-500">[{suite.result}]</span>
       </p>
-      <p className="mt-1 text-[12px] text-stone-400">{suite.summary}</p>
+      <p className="mt-1 text-[12px] text-stone-600">{suite.summary}</p>
       <ul className="mt-4 space-y-3 text-[12px]">
         {suite.checks.map((c) => (
           <li key={c.id}>
             <span
               className={
                 c.result === "PASS"
-                  ? "text-emerald-300"
+                  ? "text-emerald-700"
                   : c.result === "FAIL"
-                    ? "text-rose-300"
-                    : "text-amber-200"
+                    ? "text-rose-700"
+                    : "text-amber-800"
               }
             >
               [{c.result}]
             </span>{" "}
-            <span className="text-stone-200">{c.name}</span>
+            <span className="text-stone-800">{c.name}</span>
             <p className="text-stone-500">{c.detail}</p>
-            <p className="text-[10px] text-stone-600">{c.auditableRef}</p>
+            <p className="text-[10px] text-stone-400">{c.auditableRef}</p>
           </li>
         ))}
       </ul>

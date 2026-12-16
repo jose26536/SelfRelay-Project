@@ -3,7 +3,7 @@ import {flattenGleifRecord,normalizeName,type GleifFlat} from '../../v4/acquire/
 import type {LegalFact} from './legal-identity';
 import type {Evidence} from '../types';
 import {isValidLei} from '../../v4/acquire/gleif/lei';
-// Reuses N0RO's existing GLEIF parser. A name search alone never establishes identity.
+// Reuses SelfRelay's existing GLEIF parser. A name search alone never establishes identity.
 export function registryCandidates(facts:LegalFact[],e:Evidence):GleifFlat[]{
  if(new URL(e.url).hostname!=='api.gleif.org'||e.status!==200||e.responseCompleteness==='PARTIAL')return [];
  const parsed=GleifListSchema.safeParse(JSON.parse(e.body));if(!parsed.success)return [];

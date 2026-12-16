@@ -1,6 +1,6 @@
 import type { OutreachMessage, OutreachState } from "./types";
 
-// Contact data held under a time-limited cache policy (`ttl_cache_noro_owned`, e.g. Hunter at N0RO's 90-day ceiling)
+// Contact data held under a time-limited cache policy (`ttl_cache_noro_owned`, e.g. Hunter at SelfRelay's 90-day ceiling)
 // is removed at expiry from every copy in the account outreach state. Non-contact draft history stays. Opt-out
 // suppressions are a separate record and are never touched here. A ttl contact without an expiry is treated as expired.
 export const CONTACT_REMOVED = "[contact removed: retention period ended]";

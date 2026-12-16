@@ -1,5 +1,5 @@
 /**
- * Public NORO subscription catalog — Stripe LIVE list prices.
+ * Public SelfRelay subscription catalog — Stripe LIVE list prices.
  * UI must display these amounts. Checkout continues to use configured Stripe price IDs
  * / existing billing helpers; this module does not invent packs or usage claims.
  */
@@ -80,7 +80,7 @@ export const NORO_SUBSCRIPTIONS: readonly NoroSubscriptionProduct[] = [
     href: "/data/leads",
     monthlyUsd: 39,
     livePriceId: "price_1UKmrdRqPdHqbYeANubS9aIa",
-    accent: "#00D9FF",
+    accent: "#008F7A",
     features: [
       "Qualified company matches",
       "Evidence-backed reasoning",

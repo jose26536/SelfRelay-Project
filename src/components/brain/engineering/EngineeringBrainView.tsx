@@ -462,7 +462,7 @@ export const EngineeringBrainView = memo(function EngineeringBrainView({
 
   if (!data) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-400">
+      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-600">
         {error ?? "Engineering Brain unavailable."}
       </div>
     );
@@ -471,7 +471,7 @@ export const EngineeringBrainView = memo(function EngineeringBrainView({
   const dmReady = data.domainModelStatus === "approved";
 
   return (
-    <div className="relative min-h-dvh bg-[#070707] text-stone-50">
+    <div className="relative min-h-dvh bg-[#f6f7fb] text-stone-950">
       <div className="pointer-events-none absolute inset-0 bg-atmosphere-subtle" />
       <div className="pointer-events-none absolute inset-0 bg-grain opacity-[0.025]" />
 
@@ -494,7 +494,7 @@ export const EngineeringBrainView = memo(function EngineeringBrainView({
               type="button"
               disabled={busy || !dmReady}
               onClick={() => void openSession()}
-              className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+              className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
             >
               {data.current ? "Rebuild session" : "Open session"}
             </button>
@@ -504,7 +504,7 @@ export const EngineeringBrainView = memo(function EngineeringBrainView({
                 busy || !data.current || data.current.status !== "draft"
               }
               onClick={() => void transition("review")}
-              className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+              className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
             >
               Send to review
             </button>
@@ -518,7 +518,7 @@ export const EngineeringBrainView = memo(function EngineeringBrainView({
                 data.current.conflicts.some((c) => c.severity === "error")
               }
               onClick={() => void transition("approved")}
-              className="rounded-full bg-stone-100 px-4 py-2 text-[13px] font-medium text-stone-950 disabled:opacity-40"
+              className="rounded-full bg-stone-900 px-4 py-2 text-[13px] font-medium text-stone-50 disabled:opacity-40"
             >
               Approve session
             </button>
@@ -526,13 +526,13 @@ export const EngineeringBrainView = memo(function EngineeringBrainView({
         </div>
 
         {!dmReady ? (
-          <div className="mb-6 rounded-2xl bg-amber-500/10 px-4 py-3 text-[13px] text-amber-100 ring-1 ring-amber-500/20">
+          <div className="mb-6 rounded-2xl bg-amber-500/10 px-4 py-3 text-[13px] text-amber-900 ring-1 ring-amber-500/20">
             Approve a Domain Model Package before opening an Engineering Session.
           </div>
         ) : null}
 
         {error ? (
-          <div className="mb-6 rounded-2xl bg-red-500/10 px-4 py-3 text-[13px] text-red-200 ring-1 ring-red-500/20">
+          <div className="mb-6 rounded-2xl bg-red-500/10 px-4 py-3 text-[13px] text-red-800 ring-1 ring-red-500/20">
             {error}
           </div>
         ) : null}
@@ -550,8 +550,8 @@ export const EngineeringBrainView = memo(function EngineeringBrainView({
               onClick={() => setTab(item.id)}
               className={`rounded-full px-3.5 py-1.5 text-[12px] transition ${
                 tab === item.id
-                  ? "bg-white/[0.08] text-stone-50"
-                  : "text-stone-400 hover:text-stone-200"
+                  ? "bg-[#0b152a]/[0.08] text-stone-950"
+                  : "text-stone-600 hover:text-stone-800"
               }`}
             >
               {item.label}
@@ -680,7 +680,7 @@ function StatusStrip({
 }) {
   if (!current) {
     return (
-      <div className="mb-6 rounded-2xl bg-white/[0.03] px-4 py-3 text-[13px] text-stone-500 ring-1 ring-white/[0.05]">
+      <div className="mb-6 rounded-2xl bg-[#0b152a]/[0.03] px-4 py-3 text-[13px] text-stone-500 ring-1 ring-[#0b152a]/[0.05]">
         No Engineering Session yet
         {domainModelVersion != null
           ? ` — Domain Model v${domainModelVersion} is ready.`
@@ -703,11 +703,11 @@ function StatusStrip({
 
 function Chip({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-[#0c0c0c]/90 px-4 py-3 ring-1 ring-white/[0.06]">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+    <div className="rounded-2xl bg-[#ffffff]/90 px-4 py-3 ring-1 ring-[#0b152a]/[0.06]">
+      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
         {label}
       </p>
-      <p className="mt-1 truncate text-[13px] text-stone-100">{value}</p>
+      <p className="mt-1 truncate text-[13px] text-stone-900">{value}</p>
     </div>
   );
 }

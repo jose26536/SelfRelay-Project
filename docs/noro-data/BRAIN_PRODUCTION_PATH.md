@@ -1,4 +1,4 @@
-# NORO Brain — Minimal Production Path
+# SelfRelay Brain — Minimal Production Path
 
 Recorded 2026-09-26 after PR #49 production deploy (Fly v37 / `1679ddc`).
 
@@ -7,7 +7,7 @@ Recorded 2026-09-26 after PR #49 production deploy (Fly v37 / `1679ddc`).
 Full v4 Objective planner/executor (`/api/v1/brain/objectives`, MCP, tool DAG) is **not** on `main`.
 It remains on stacked Loop E branches and must **not** be merged via PR #48.
 
-### Live bounded workflow (PRODUCTION_PROVEN on n0ro.com)
+### Live bounded workflow (PRODUCTION_PROVEN on selfrelay.com)
 
 `POST /api/v1/noro-data/ask`
 

@@ -53,7 +53,7 @@ export function CommerceOverview() {
           {stores.length ? (
             <ul className="divide-y divide-[var(--line-1)]">
               {stores.slice(0, 6).map(s => (
-                <li key={s.id}><Link href={`/commerce/stores/${s.id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-white/[0.02]">
+                <li key={s.id}><Link href={`/commerce/stores/${s.id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-[#0b152a]/[0.02]">
                   <span className="min-w-0 flex-1"><span className="block truncate text-[13px] font-medium">{s.name ?? s.domain}</span><span className="n-mono block truncate text-[12px] text-[var(--fg-3)]">{s.domain}</span></span>
                   <span className="n-mono text-[12px] text-[var(--fg-4)]">{when(s.lastObservedAt ?? s.current?.observedAt)}</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[var(--fg-4)]" />
@@ -67,7 +67,7 @@ export function CommerceOverview() {
           {signals.items.length ? (
             <ul className="divide-y divide-[var(--line-1)]">
               {signals.items.slice(0, 6).map(s => (
-                <li key={s.signalId}><Link href={`/commerce/signals/${s.signalId}`} className="flex items-center gap-3 px-5 py-3 hover:bg-white/[0.02]">
+                <li key={s.signalId}><Link href={`/commerce/signals/${s.signalId}`} className="flex items-center gap-3 px-5 py-3 hover:bg-[#0b152a]/[0.02]">
                   <span className="min-w-0 flex-1"><span className="block truncate text-[13px] font-medium capitalize">{s.signalType.replaceAll('_', ' ').toLowerCase()}</span><span className="n-mono block truncate text-[12px] text-[var(--fg-3)]">{s.storeLabel ?? s.storeDomain ?? 'Store identity unavailable'}</span></span>
                   <StatusBadge status={s.confidence} />
                 </Link></li>

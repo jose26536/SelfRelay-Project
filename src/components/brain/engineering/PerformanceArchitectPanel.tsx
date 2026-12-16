@@ -75,7 +75,7 @@ export function PerformanceArchitectPanel({
               (current.status !== "draft" && current.status !== "review")
             }
             onClick={onRun}
-            className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+            className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
           >
             {perf ? "Regenerate" : "Run architect"}
           </button>
@@ -83,7 +83,7 @@ export function PerformanceArchitectPanel({
             type="button"
             disabled={busy || !perf || !scale || perf.status !== "draft"}
             onClick={() => onTransition("review")}
-            className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+            className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
           >
             Send to review
           </button>
@@ -97,7 +97,7 @@ export function PerformanceArchitectPanel({
               perf.architectureValidation.some((v) => v.severity === "error")
             }
             onClick={() => onTransition("approved")}
-            className="rounded-full bg-stone-100 px-4 py-2 text-[13px] font-medium text-stone-950 disabled:opacity-40"
+            className="rounded-full bg-stone-900 px-4 py-2 text-[13px] font-medium text-stone-50 disabled:opacity-40"
           >
             Approve decision
           </button>
@@ -105,7 +105,7 @@ export function PerformanceArchitectPanel({
       </div>
 
       {!ready ? (
-        <div className="rounded-2xl bg-amber-500/10 px-4 py-3 text-[13px] text-amber-100 ring-1 ring-amber-500/20">
+        <div className="rounded-2xl bg-amber-500/10 px-4 py-3 text-[13px] text-amber-900 ring-1 ring-amber-500/20">
           Approve Software, Backend, Database, API, and Security Architect
           decisions first.
         </div>
@@ -119,8 +119,8 @@ export function PerformanceArchitectPanel({
             onClick={() => setSection(item.id)}
             className={`rounded-full px-3 py-1.5 text-[12px] transition ${
               section === item.id
-                ? "bg-white/[0.08] text-stone-50"
-                : "text-stone-400 hover:text-stone-200"
+                ? "bg-[#0b152a]/[0.08] text-stone-950"
+                : "text-stone-600 hover:text-stone-800"
             }`}
           >
             {item.label}
@@ -174,9 +174,9 @@ function Overview({
         <MetricTile label="Status" value={perf.status} />
       </div>
       <StudioCard>
-        <p className="text-[18px] text-stone-50">{perf.decision}</p>
-        <p className="mt-2 text-[14px] text-stone-300">{scale.decision}</p>
-        <p className="mt-3 text-[13px] text-stone-400">{perf.rationale}</p>
+        <p className="text-[18px] text-stone-950">{perf.decision}</p>
+        <p className="mt-2 text-[14px] text-stone-700">{scale.decision}</p>
+        <p className="mt-3 text-[13px] text-stone-600">{perf.rationale}</p>
       </StudioCard>
       <StudioCard>
         <List
@@ -242,7 +242,7 @@ function Bottlenecks({ perf }: { perf: PerformanceArchitectureDecision }) {
             <Pill>{b.severity}</Pill>
             <Pill>{b.area}</Pill>
           </div>
-          <p className="mt-3 text-[14px] text-stone-100">{b.summary}</p>
+          <p className="mt-3 text-[14px] text-stone-900">{b.summary}</p>
         </StudioCard>
       ))}
     </div>
@@ -325,7 +325,7 @@ function Validation({ perf }: { perf: PerformanceArchitectureDecision }) {
             <Pill>{v.severity}</Pill>
             <Pill>{v.type.replace(/_/g, " ")}</Pill>
           </div>
-          <p className="mt-3 text-[14px] text-stone-100">{v.summary}</p>
+          <p className="mt-3 text-[14px] text-stone-900">{v.summary}</p>
         </StudioCard>
       ))}
       <StudioCard>
@@ -347,25 +347,25 @@ function History({
   return (
     <div className="space-y-4">
       <StudioCard>
-        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
           Performance
         </p>
         <ul className="mt-2 space-y-2">
           {[...perf.history].reverse().map((h) => (
-            <li key={h.id} className="text-[13px] text-stone-400">
-              <span className="text-stone-200">{h.action}</span> — {h.note}
+            <li key={h.id} className="text-[13px] text-stone-600">
+              <span className="text-stone-800">{h.action}</span> — {h.note}
             </li>
           ))}
         </ul>
       </StudioCard>
       <StudioCard>
-        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
           Scalability
         </p>
         <ul className="mt-2 space-y-2">
           {[...scale.history].reverse().map((h) => (
-            <li key={h.id} className="text-[13px] text-stone-400">
-              <span className="text-stone-200">{h.action}</span> — {h.note}
+            <li key={h.id} className="text-[13px] text-stone-600">
+              <span className="text-stone-800">{h.action}</span> — {h.note}
             </li>
           ))}
         </ul>
@@ -397,7 +397,7 @@ function Export({
     <button
       type="button"
       onClick={download}
-      className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+      className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
     >
       Export decision JSON
     </button>
@@ -407,12 +407,12 @@ function Export({
 function List({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="mt-4 first:mt-0">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
         {title}
       </p>
       <ul className="mt-2 space-y-1">
         {items.map((item) => (
-          <li key={item} className="text-[13px] text-stone-400">
+          <li key={item} className="text-[13px] text-stone-600">
             — {item}
           </li>
         ))}
@@ -424,17 +424,17 @@ function List({ title, items }: { title: string; items: string[] }) {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="mt-3 first:mt-0">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
         {label}
       </p>
-      <p className="mt-1 text-[13px] text-stone-300">{value}</p>
+      <p className="mt-1 text-[13px] text-stone-700">{value}</p>
     </div>
   );
 }
 
 function Pill({ children }: { children: string }) {
   return (
-    <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-300 ring-1 ring-white/10">
+    <span className="rounded-full bg-[#0b152a]/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-700 ring-1 ring-[#0b152a]/10">
       {children}
     </span>
   );

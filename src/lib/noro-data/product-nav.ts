@@ -1,6 +1,6 @@
 /**
  * Shared product navigation identity for marketing + workspace shells.
- * N0RO ships exactly four products: Leads, Commerce, Verify and Intelligence.
+ * SelfRelay ships exactly four products: Leads, Commerce, Verify and Intelligence.
  * API, Docs, Usage, Billing and Account are shared platform areas, not products.
  */
 
@@ -24,7 +24,7 @@ export const PRODUCT_NAV: readonly ProductNavEntry[] = [
     key: "leads",
     label: "Leads",
     href: "/data/leads",
-    accent: "#00D9FF",
+    accent: "#008F7A",
     subtitle: "B2B prospecting",
     description: "Build an ICP, discover matching companies and see exactly why each one qualifies.",
     sub: [
@@ -40,7 +40,7 @@ export const PRODUCT_NAV: readonly ProductNavEntry[] = [
     key: "commerce",
     label: "Commerce",
     href: "/commerce",
-    accent: "#C77DFF",
+    accent: "#9333EA",
     subtitle: "Store & product intelligence",
     description: "Monitor public Shopify catalogs, track prices over time and act on evidence-backed signals.",
     sub: [
@@ -54,7 +54,7 @@ export const PRODUCT_NAV: readonly ProductNavEntry[] = [
     key: "verify",
     label: "Verify",
     href: "/verify",
-    accent: "#2BD982",
+    accent: "#15803D",
     subtitle: "Company verification",
     description: "Check a legal entity against official registries with the source and status on every field.",
     sub: [
@@ -68,7 +68,7 @@ export const PRODUCT_NAV: readonly ProductNavEntry[] = [
     key: "intelligence",
     label: "Intelligence",
     href: "/data/intelligence",
-    accent: "#9A82FF",
+    accent: "#3330B9",
     subtitle: "Signals & research",
     description: "Ask the evidence graph, follow company signals and changes, and keep every claim traceable.",
     sub: [

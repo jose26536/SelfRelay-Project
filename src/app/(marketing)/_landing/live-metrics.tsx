@@ -28,7 +28,7 @@ function Inner() {
         <div>
           <p className="n-eyebrow flex items-center gap-2">
             <span className="relative flex h-2 w-2">
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#2BD982]" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#15803d]" />
             </span>
             Live corpus
           </p>

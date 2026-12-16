@@ -41,19 +41,19 @@ export function marketplaceConnectReadiness(
       "Marketplace test secret: NORO_MARKETPLACE_STRIPE_SECRET_KEY=sk_test_… (never sk_live_ for marketplace).",
       "Dedicated marketplace webhook secret + Dashboard endpoint (test mode).",
       "Seller identity: legal name, business type, country, tax ID where required by Stripe.",
-      "Bank account / debit card for payouts collected via Stripe-hosted onboarding (not by N0RO).",
+      "Bank account / debit card for payouts collected via Stripe-hosted onboarding (not by SelfRelay).",
       "Platform Terms of Service + Connected Account agreement acceptance.",
       "Explicit A7 (live payments) + A8 (payouts) approvals before any live Connect or transfers.",
       "Finance reconciliation: COMPLETED − REFUNDED − disputes = transferable balance.",
     ],
     expectedFeesNote:
-      "Platform commission example: 15% (noroBps=1500). Stripe processing fees (typically ~2.9% + $0.30 USD card; Connect/payout fees per Stripe pricing) are additional and reduce N0RO margin unless passed through. Exact live fees depend on country, card brand, and Connect pricing — confirm in Stripe Dashboard before activation.",
+      "Platform commission example: 15% (noroBps=1500). Stripe processing fees (typically ~2.9% + $0.30 USD card; Connect/payout fees per Stripe pricing) are additional and reduce SelfRelay margin unless passed through. Exact live fees depend on country, card brand, and Connect pricing — confirm in Stripe Dashboard before activation.",
     legalAndBusinessPrerequisites: [
       "Marketplace terms + seller agreement covering redistribution rights and chargebacks.",
       "Privacy policy covering buyer/seller personal data.",
       "Tax reporting path (e.g. 1099-K / local equivalent) via Stripe or counsel.",
       "Refund/dispute clawback policy (see DISPUTE_CHARGEBACK_RUNBOOK.md).",
-      "Business entity + beneficial ownership information for the N0RO platform Stripe account.",
+      "Business entity + beneficial ownership information for the SelfRelay platform Stripe account.",
     ],
   };
 }
@@ -219,7 +219,7 @@ export async function startSellerConnectOnboarding(
 }
 
 /**
- * Refresh Connect account flags from Stripe (test). Does not enable N0RO payouts.
+ * Refresh Connect account flags from Stripe (test). Does not enable SelfRelay payouts.
  */
 export async function refreshSellerConnectStatus(
   accountId: string,
@@ -261,6 +261,6 @@ export async function refreshSellerConnectStatus(
     detailsSubmitted: payload.detailsSubmitted,
     payoutStatus: "not_integrated" as const,
     payoutsEnabled: false as const,
-    note: "Stripe account flags refreshed. N0RO seller payouts remain disabled until A7/A8.",
+    note: "Stripe account flags refreshed. SelfRelay seller payouts remain disabled until A7/A8.",
   };
 }

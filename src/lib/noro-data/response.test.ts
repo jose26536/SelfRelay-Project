@@ -30,7 +30,7 @@ function gatewayFixture(capability: GatewaySuccess["capability"], data: Record<s
   };
 }
 
-describe("additive NORO canonical response", () => {
+describe("additive SelfRelay canonical response", () => {
   const fixtures = [
     ["companies", { companies: [{ name: "Example", confidence: 0.7, evidence: [{ sourceId: "sec-edgar" }] }] }],
     ["people", { people: [{ name: "Ada", email: null, phone: null, provenance: { sourceId: "apollo", externalId: "a1" } }], ids: ["cs-1"], availability: [] }],

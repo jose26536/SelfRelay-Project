@@ -1,4 +1,4 @@
-# N0RO Marketplace — seller & review operations
+# SelfRelay Marketplace — seller & review operations
 
 Operational guide for invite-only seller launches. **Production uploads and live payments stay disabled until explicit release authorization.**
 

@@ -7,7 +7,7 @@ import type { NoroProductId } from "@/lib/noro-data/types";
 import { PRODUCT_ROUTE_MAP } from "@/lib/noro-data/architecture";
 import { Check, Eye, EyeOff } from "lucide-react";
 import { productKeyFromPath, productNavByKey } from "@/lib/noro-data/product-nav";
-import { N0roMark, ProductIcon } from "@/components/n0ro/brand";
+import { SelfRelayMark, ProductIcon } from "@/components/n0ro/brand";
 import { NdButton } from "./ui";
 import { useNoroSession } from "./session";
 
@@ -89,14 +89,14 @@ export function AuthGate({
 
   const key = productKeyFromPath(pathname ?? "") ?? (product === "leads" || product === "intelligence" ? product : null);
   const nav = key ? productNavByKey(key) : null;
-  const accent = nav?.accent ?? spec?.accent ?? "#7C5CFF";
+  const accent = nav?.accent ?? spec?.accent ?? "#3330b9";
 
   return (
     <div className="my-4 grid overflow-hidden rounded-xl border border-[var(--line-1)] bg-[var(--ink-2)] lg:grid-cols-[1fr_440px]">
       <div className="relative hidden overflow-hidden border-r border-[var(--line-1)] p-10 lg:block">
         <div className="n-grid-bg pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_80%_70%_at_30%_30%,#000,transparent)]" aria-hidden />
         <div className="relative">
-          {key ? <ProductIcon product={key} size="lg" /> : <span className="grid h-10 w-10 place-items-center overflow-hidden"><N0roMark size={36} /></span>}
+          {key ? <ProductIcon product={key} size="lg" /> : <span className="grid h-10 w-10 place-items-center overflow-hidden"><SelfRelayMark size={36} /></span>}
           <p className="n-eyebrow mt-8" style={{ color: accent }}>{nav ? `${nav.label} · ${nav.subtitle}` : "One account"}</p>
           <h2 className="mt-3 max-w-md text-[32px] font-semibold leading-[1.12] tracking-[-0.03em]">
             {nav?.description ?? spec?.value ?? "One account for Leads, Commerce, Verify and Intelligence."}
@@ -124,7 +124,7 @@ export function AuthGate({
             Sign in
           </button>
         </div>
-        <h1 className="mt-6 text-[24px] font-semibold tracking-[-0.025em]">{mode === "signup" ? "Create your N0RO account" : "Welcome back"}</h1>
+        <h1 className="mt-6 text-[24px] font-semibold tracking-[-0.025em]">{mode === "signup" ? "Create your SelfRelay account" : "Welcome back"}</h1>
         <p className="mt-1.5 text-[13px] text-[var(--fg-3)]">
           {mode === "signup" ? "Then choose a card-required 2-day trial: $0 today, followed by automatic monthly billing unless you cancel before trial end." : "Sign in to load your lists, keys, usage and billing."}
         </p>

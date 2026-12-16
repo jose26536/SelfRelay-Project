@@ -10,7 +10,7 @@ export async function GET(
   try {
     const { token } = await context.params;
     const { proposal, buffer } = await renderProposalPdfByToken(token);
-    const filename = `${proposal.startupName.replace(/\s+/g, "-")}-N0RO-Proposal-V${proposal.currentVersion}.pdf`;
+    const filename = `${proposal.startupName.replace(/\s+/g, "-")}-SelfRelay-Proposal-V${proposal.currentVersion}.pdf`;
 
     return new NextResponse(new Uint8Array(buffer), {
       status: 200,

@@ -65,13 +65,13 @@ export function PlaygroundClient() {
         <p className="n-eyebrow">Platform · Playground</p>
         <h1 className="n-page-title mt-2">Playground</h1>
         <p className="mt-3 text-[14px] text-[var(--fg-3)]">
-          Sign in to run FX and web requests with your N0RO Data key.
+          Sign in to run FX and web requests with your SelfRelay Data key.
         </p>
         <Link
           href="/data/api"
           className="n-btn n-btn--primary mt-6"
         >
-          Open N0RO API
+          Open SelfRelay API
         </Link>
       </main>
     );

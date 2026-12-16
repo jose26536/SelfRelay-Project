@@ -1,8 +1,8 @@
 /**
  * AI-native agent professions — product-facing roles mapped from outbound
- * research workflows (e.g. Getlead-style funnels) onto what NORO actually runs.
+ * research workflows (e.g. Getlead-style funnels) onto what SelfRelay actually runs.
  *
- * Honest mapping: NORO qualifies companies from stored evidence. People/email
+ * Honest mapping: SelfRelay qualifies companies from stored evidence. People/email
  * purchase, SMTP verify, and live cold send are not silently invented here.
  */
 
@@ -21,7 +21,7 @@ export type AgentProfession = {
   verb: string;
   /** One line for landing / console */
   promise: string;
-  /** What NORO does today */
+  /** What SelfRelay does today */
   noroDoes: string;
   /** Explicit boundary — never overclaim */
   boundary: string;
@@ -30,7 +30,7 @@ export type AgentProfession = {
   status: "live" | "draft_only" | "gated";
 };
 
-/** Seven professions aligned to Getlead-style outbound, grounded in NORO capabilities. */
+/** Seven professions aligned to Getlead-style outbound, grounded in SelfRelay capabilities. */
 export const AGENT_PROFESSIONS: AgentProfession[] = [
   {
     id: "icp",
@@ -48,7 +48,7 @@ export const AGENT_PROFESSIONS: AgentProfession[] = [
     label: "Discover",
     verb: "Finding matching companies",
     promise: "Search the stored B2B graph for companies that fit",
-    noroDoes: "Retrieves companies from NORO’s owned/store graph with sources and confidence.",
+    noroDoes: "Retrieves companies from SelfRelay’s owned/store graph with sources and confidence.",
     boundary: "Company qualification only — contact lists are not invented or resold here.",
     phase: "search",
     product: "leads",
@@ -93,7 +93,7 @@ export const AGENT_PROFESSIONS: AgentProfession[] = [
     verb: "Running the sequence",
     promise: "Manage campaign lifecycle when a sender is configured",
     noroDoes: "DRAFT → READY → SCHEDULED → SENT lifecycle with sender verification.",
-    boundary: "SENDER_CONFIGURATION_REQUIRED until you connect mail. NORO does not invent sends.",
+    boundary: "SENDER_CONFIGURATION_REQUIRED until you connect mail. SelfRelay does not invent sends.",
     phase: "apply",
     product: "leads",
     status: "gated",
@@ -115,7 +115,7 @@ export function professionForPhase(phase: AgentProfession["phase"]): AgentProfes
   return AGENT_PROFESSIONS.filter((p) => p.phase === phase);
 }
 
-/** Route a free-text landing ask to the right NORO surface. */
+/** Route a free-text landing ask to the right SelfRelay surface. */
 export function routeNativeAsk(raw: string): { href: string; profession: AgentProfessionId; label: string } {
   const q = raw.trim();
   const lower = q.toLowerCase();

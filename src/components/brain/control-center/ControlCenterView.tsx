@@ -40,19 +40,19 @@ const TABS = [
 type TabId = (typeof TABS)[number]["id"];
 
 const STATUS: Record<string, string> = {
-  completed: "text-emerald-400",
-  finished: "text-emerald-400",
-  approved: "text-emerald-400",
-  running: "text-amber-300",
-  working: "text-amber-300",
-  waiting: "text-sky-400",
-  blocked: "text-rose-400",
-  failed: "text-rose-400",
+  completed: "text-emerald-600",
+  finished: "text-emerald-600",
+  approved: "text-emerald-600",
+  running: "text-amber-700",
+  working: "text-amber-700",
+  waiting: "text-sky-600",
+  blocked: "text-rose-600",
+  failed: "text-rose-600",
   pending: "text-stone-500",
   idle: "text-stone-500",
-  high: "text-rose-400",
-  medium: "text-amber-300",
-  low: "text-stone-400",
+  high: "text-rose-600",
+  medium: "text-amber-700",
+  low: "text-stone-600",
 };
 
 export const ControlCenterView = memo(function ControlCenterView({
@@ -132,7 +132,7 @@ export const ControlCenterView = memo(function ControlCenterView({
         description="Live project manager for AI workers — sprints, risks, recovery, and gates from real package state."
       />
 
-      {error ? <p className="mt-4 text-[13px] text-rose-400">{error}</p> : null}
+      {error ? <p className="mt-4 text-[13px] text-rose-600">{error}</p> : null}
 
       {blocked ? (
         <div className="mt-4">
@@ -163,7 +163,7 @@ export const ControlCenterView = memo(function ControlCenterView({
           type="button"
           disabled={busy || blocked}
           onClick={() => run(() => refreshControlCenter(projectId))}
-          className="mkt-grad-btn rounded-full px-4 py-2 text-[12px] font-semibold text-white shadow-[0_0_20px_rgba(168,85,247,0.3)] disabled:opacity-50"
+          className="mkt-grad-btn rounded-full px-4 py-2 text-[12px] font-semibold text-[var(--fg-1)] shadow-[0_0_20px_rgba(51,48,185,0.3)] disabled:opacity-50"
         >
           Refresh Control Center
         </button>
@@ -180,8 +180,8 @@ export const ControlCenterView = memo(function ControlCenterView({
               key={label}
               className={`rounded-full px-2.5 py-1 ring-1 ${
                 ok
-                  ? "bg-emerald-500/10 text-emerald-300 ring-emerald-500/20"
-                  : "bg-stone-500/10 text-stone-500 ring-white/10"
+                  ? "bg-emerald-500/10 text-emerald-700 ring-emerald-500/20"
+                  : "bg-stone-500/10 text-stone-500 ring-[#0b152a]/10"
               }`}
             >
               {label} {ok ? "●" : "○"}
@@ -272,7 +272,7 @@ export const ControlCenterView = memo(function ControlCenterView({
         </div>
       ) : null}
 
-      <div className="mt-8 flex flex-wrap gap-1 rounded-full border border-white/[0.08] bg-[#0e1118]/80 p-1">
+      <div className="mt-8 flex flex-wrap gap-1 rounded-full border border-[#0b152a]/[0.08] bg-[#ffffff]/80 p-1">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -280,8 +280,8 @@ export const ControlCenterView = memo(function ControlCenterView({
             onClick={() => setTab(t.id)}
             className={`rounded-full px-3 py-1.5 text-[11px] transition ${
               tab === t.id
-                ? "bg-gradient-to-r from-[#a855f7] to-[#6ea8ff] font-semibold text-white"
-                : "text-[#9b98a8] hover:text-white"
+                ? "bg-gradient-to-r from-[#3330b9] to-[#2563eb] font-semibold text-white"
+                : "text-[#5a6479] hover:text-[var(--fg-1)]"
             }`}
           >
             {t.label}
@@ -322,9 +322,9 @@ function GateChip({
           : "bg-rose-500/10 ring-rose-500/20"
       }`}
     >
-      <p className="text-[11px] text-stone-400">{label}</p>
+      <p className="text-[11px] text-stone-600">{label}</p>
       <p
-        className={`text-[13px] font-medium ${ok ? "text-emerald-300" : "text-rose-300"}`}
+        className={`text-[13px] font-medium ${ok ? "text-emerald-700" : "text-rose-700"}`}
       >
         {ok ? "Yes" : "No"}
       </p>
@@ -347,7 +347,7 @@ function TabBody({
   if (!session) {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-400">
+        <p className="text-[13px] text-stone-600">
           No snapshot yet. Refresh after Project Specification (and ideally
           Cursor / Claude / GitHub packages) exist.
         </p>
@@ -364,8 +364,8 @@ function TabBody({
           <p className="text-[12px] uppercase tracking-wide text-stone-500">
             What&apos;s left until MVP
           </p>
-          <p className="mt-2 text-[14px] text-stone-100">{s.mvp.answer}</p>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-[12px] text-stone-400">
+          <p className="mt-2 text-[14px] text-stone-900">{s.mvp.answer}</p>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-[12px] text-stone-600">
             {s.mvp.blockers.slice(0, 8).map((b) => (
               <li key={b}>{b}</li>
             ))}
@@ -382,11 +382,11 @@ function TabBody({
               s.sprintMonitor[0];
             if (!active)
               return (
-                <p className="mt-2 text-[13px] text-stone-400">No sprints</p>
+                <p className="mt-2 text-[13px] text-stone-600">No sprints</p>
               );
             return (
               <div className="mt-2">
-                <p className="text-[15px] text-stone-100">
+                <p className="text-[15px] text-stone-900">
                   {active.id} · {active.name}
                 </p>
                 <p className={`mt-1 text-[13px] ${STATUS[active.status]}`}>
@@ -407,12 +407,12 @@ function TabBody({
         {s.workers.map((w) => (
           <StudioCard key={w.id}>
             <div className="flex items-center justify-between">
-              <p className="text-[14px] text-stone-100">{w.name}</p>
+              <p className="text-[14px] text-stone-900">{w.name}</p>
               <span className={`text-[11px] ${STATUS[w.status]}`}>
                 {w.status}
               </span>
             </div>
-            <p className="mt-2 text-[12px] text-stone-400">
+            <p className="mt-2 text-[12px] text-stone-600">
               {w.currentTask ?? "—"}
             </p>
             <p className="mt-2 text-[11px] text-stone-500">
@@ -431,9 +431,9 @@ function TabBody({
       <StudioCard>
         <ul className="space-y-3">
           {s.sprintMonitor.map((sp) => (
-            <li key={sp.id} className="border-b border-white/[0.04] pb-3">
+            <li key={sp.id} className="border-b border-[#0b152a]/[0.04] pb-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[13px] text-stone-100">
+                <span className="text-[13px] text-stone-900">
                   {sp.id} — {sp.name}
                 </span>
                 <span className={`text-[11px] ${STATUS[sp.status]}`}>
@@ -461,9 +461,9 @@ function TabBody({
               <span className="w-40 shrink-0 font-mono text-stone-500">
                 {e.at.slice(11, 19) || e.at.slice(0, 19)}
               </span>
-              <span className="w-24 shrink-0 text-stone-400">{e.actor}</span>
-              <span className="text-stone-200">
-                <span className="text-stone-100">{e.action}</span> — {e.detail}
+              <span className="w-24 shrink-0 text-stone-600">{e.actor}</span>
+              <span className="text-stone-800">
+                <span className="text-stone-900">{e.action}</span> — {e.detail}
               </span>
             </li>
           ))}
@@ -476,13 +476,13 @@ function TabBody({
     return (
       <StudioCard>
         {s.dependencyBlocks.length === 0 ? (
-          <p className="text-[13px] text-stone-400">No blocked sprints</p>
+          <p className="text-[13px] text-stone-600">No blocked sprints</p>
         ) : (
           <ul className="space-y-4">
             {s.dependencyBlocks.map((d) => (
               <li key={d.id}>
-                <p className="text-[13px] text-stone-100">{d.sprintName}</p>
-                <ul className="mt-2 space-y-1 border-l border-white/10 pl-4 text-[12px] text-stone-400">
+                <p className="text-[13px] text-stone-900">{d.sprintName}</p>
+                <ul className="mt-2 space-y-1 border-l border-[#0b152a]/10 pl-4 text-[12px] text-stone-600">
                   {d.chain.map((c) => (
                     <li key={c}>{c}</li>
                   ))}
@@ -498,15 +498,15 @@ function TabBody({
   if (tab === "progress") {
     return (
       <StudioCard>
-        <p className="text-[14px] text-stone-100">
+        <p className="text-[14px] text-stone-900">
           Overall {s.readiness.overall}%
         </p>
         <div className="mt-4 space-y-3">
           {s.readiness.layers.map((l) => (
             <div key={l.id}>
               <div className="flex justify-between text-[12px]">
-                <span className="text-stone-300">{l.label}</span>
-                <span className="text-stone-400">{l.percent}%</span>
+                <span className="text-stone-700">{l.label}</span>
+                <span className="text-stone-600">{l.percent}%</span>
               </div>
               <ProgressBar value={l.percent} />
             </div>
@@ -522,10 +522,10 @@ function TabBody({
         <ul className="max-h-[28rem] space-y-2 overflow-y-auto text-[12px]">
           {s.fileActivity.map((f) => (
             <li key={f.id} className="flex gap-2">
-              <span className={`w-28 shrink-0 ${STATUS[f.kind] ?? "text-stone-400"}`}>
+              <span className={`w-28 shrink-0 ${STATUS[f.kind] ?? "text-stone-600"}`}>
                 {f.kind}
               </span>
-              <span className="font-mono text-stone-300">{f.path}</span>
+              <span className="font-mono text-stone-700">{f.path}</span>
             </li>
           ))}
         </ul>
@@ -540,9 +540,9 @@ function TabBody({
           {s.liveTree.map((n) => (
             <li
               key={n.id}
-              className="flex items-center justify-between gap-3 border-b border-white/[0.04] py-2"
+              className="flex items-center justify-between gap-3 border-b border-[#0b152a]/[0.04] py-2"
             >
-              <span className="text-stone-200">
+              <span className="text-stone-800">
                 {n.name}{" "}
                 <span className="text-stone-500">[{n.layer}]</span>
               </span>
@@ -565,7 +565,7 @@ function TabBody({
               <p className={`text-[12px] ${STATUS[r.severity]}`}>
                 [{r.severity}] {r.area}
               </p>
-              <p className="text-[13px] text-stone-100">{r.title}</p>
+              <p className="text-[13px] text-stone-900">{r.title}</p>
               <p className="text-[12px] text-stone-500">{r.detail}</p>
             </li>
           ))}
@@ -580,31 +580,31 @@ function TabBody({
         <dl className="grid gap-3 text-[13px] sm:grid-cols-2">
           <div>
             <dt className="text-stone-500">Last sprint</dt>
-            <dd className="text-stone-100">
+            <dd className="text-stone-900">
               {s.recovery.lastSprintId ?? "—"} {s.recovery.lastSprintName}
             </dd>
           </div>
           <div>
             <dt className="text-stone-500">Last file</dt>
-            <dd className="font-mono text-[12px] text-stone-300">
+            <dd className="font-mono text-[12px] text-stone-700">
               {s.recovery.lastFile ?? "—"}
             </dd>
           </div>
           <div>
             <dt className="text-stone-500">Last commit hint</dt>
-            <dd className="font-mono text-[12px] text-stone-300">
+            <dd className="font-mono text-[12px] text-stone-700">
               {s.recovery.lastCommitHint ?? "—"}
             </dd>
           </div>
           <div>
             <dt className="text-stone-500">Next action</dt>
-            <dd className="text-stone-100">{s.recovery.nextAction}</dd>
+            <dd className="text-stone-900">{s.recovery.nextAction}</dd>
           </div>
         </dl>
         <p className="mt-4 text-[12px] text-stone-500">
           Remaining tasks: {s.recovery.remainingTaskIds.length}
         </p>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-400">
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-600">
           {s.recovery.resumeInstructions.map((r) => (
             <li key={r}>{r}</li>
           ))}
@@ -619,11 +619,11 @@ function TabBody({
         <ul className="space-y-3 text-[12px]">
           {s.communicationBus.map((m) => (
             <li key={m.id}>
-              <span className="text-stone-100">
+              <span className="text-stone-900">
                 {m.from} → {m.to}
               </span>{" "}
               <span className="text-stone-500">[{m.kind}]</span>
-              <p className="text-stone-400">{m.payloadSummary}</p>
+              <p className="text-stone-600">{m.payloadSummary}</p>
             </li>
           ))}
         </ul>
@@ -633,7 +633,7 @@ function TabBody({
 
   return (
     <StudioCard>
-      <p className="text-[12px] text-stone-400">
+      <p className="text-[12px] text-stone-600">
         Artifacts generated via UAG under control-center/
       </p>
       <ul className="mt-3 max-h-60 space-y-1 overflow-y-auto font-mono text-[11px] text-stone-500">
@@ -650,7 +650,7 @@ function TabBody({
             onClick={() =>
               run(() => exportControlCenterSession(session.id, format))
             }
-            className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10 disabled:opacity-50"
+            className="rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
           >
             Export {format}
           </button>
@@ -662,9 +662,9 @@ function TabBody({
 
 function ProgressBar({ value }: { value: number }) {
   return (
-    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#0b152a]/[0.06]">
       <motion.div
-        className="h-full rounded-full bg-stone-200/80"
+        className="h-full rounded-full bg-stone-800/80"
         initial={{ width: 0 }}
         animate={{ width: `${Math.max(0, Math.min(100, value))}%` }}
         transition={{ duration: 0.35 }}

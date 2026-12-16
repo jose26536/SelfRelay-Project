@@ -52,13 +52,13 @@ export function CompanyProfile({
   });
 
   return (
-    <section className="rounded-xl border border-white/8 bg-[#0e1118] p-5">
+    <section className="rounded-xl border border-[#0b152a]/8 bg-[#ffffff] p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-[12px] uppercase tracking-[0.16em] text-[var(--noro-accent)]">
             Canonical company
           </p>
-          <h2 className="mt-1 text-[24px] font-semibold text-white">{company.name}</h2>
+          <h2 className="mt-1 text-[24px] font-semibold text-[var(--fg-1)]">{company.name}</h2>
           <p className="mt-1 font-mono text-[12px] text-[var(--fg-4)]">{company.id}</p>
           <p className="mt-3 text-[13px] text-[var(--fg-2)]">
             {[company.domain, company.country, company.industry, company.companyClass].filter(Boolean).join(" · ")}
@@ -112,8 +112,8 @@ export function CompanyProfile({
       {tab === "Signals" ? (
         <ul className="mt-5 space-y-2 text-[13px]">
           {(company.signals ?? []).map((signal) => (
-            <li key={signal.id} className="flex justify-between gap-3 border-b border-white/[0.04] py-2">
-              <span className="text-white">{signal.kind}</span>
+            <li key={signal.id} className="flex justify-between gap-3 border-b border-[#0b152a]/[0.04] py-2">
+              <span className="text-[var(--fg-1)]">{signal.kind}</span>
               <span className="font-mono text-[var(--fg-3)]">
                 {signal.value == null ? "—" : signal.value.toLocaleString("en-US")}
               </span>
@@ -126,7 +126,7 @@ export function CompanyProfile({
         <ul className="mt-5 space-y-2">
           {(company.sources ?? []).length ? (
             (company.sources ?? []).map((source) => (
-              <li key={source} className="text-[13px] text-white">
+              <li key={source} className="text-[13px] text-[var(--fg-1)]">
                 {source}
               </li>
             ))
@@ -141,9 +141,9 @@ export function CompanyProfile({
 
 function Field({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-white/8 px-3 py-3">
+    <div className="rounded-lg border border-[#0b152a]/8 px-3 py-3">
       <p className="text-[12px] uppercase tracking-[0.12em] text-[var(--fg-4)]">{label}</p>
-      <p className="mt-1 text-[13px] text-white">{value}</p>
+      <p className="mt-1 text-[13px] text-[var(--fg-1)]">{value}</p>
     </div>
   );
 }

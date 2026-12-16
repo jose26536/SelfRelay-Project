@@ -35,7 +35,7 @@ export async function runStructuredAgent<T>(params: {
           role: "system",
           content: `${params.system}
 
-You are the ${params.agentName} inside N0RO.
+You are the ${params.agentName} inside SelfRelay.
 Return ONLY valid JSON matching the required schema.
 Never return markdown.
 Never return free text outside JSON.`,

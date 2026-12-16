@@ -4,11 +4,11 @@ import { useState } from "react";
 import { NdCode, NdTabs } from "@/components/noro-data/ui";
 
 const SAMPLES = {
-  curl: `curl -sS https://n0ro.com/api/v1/noro-data/fx/latest \\
+  curl: `curl -sS https://selfrelay.com/api/v1/noro-data/fx/latest \\
   -H "Authorization: Bearer noro_YOUR_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{"base":"EUR"}'`,
-  JavaScript: `const res = await fetch("https://n0ro.com/api/v1/noro-data/fx/latest", {
+  JavaScript: `const res = await fetch("https://selfrelay.com/api/v1/noro-data/fx/latest", {
   method: "POST",
   headers: {
     Authorization: "Bearer noro_YOUR_KEY",
@@ -19,7 +19,7 @@ const SAMPLES = {
 const json = await res.json();`,
   Python: `import requests
 r = requests.post(
-  "https://n0ro.com/api/v1/noro-data/fx/latest",
+  "https://selfrelay.com/api/v1/noro-data/fx/latest",
   headers={"Authorization": "Bearer noro_YOUR_KEY"},
   json={"base": "EUR"},
 )

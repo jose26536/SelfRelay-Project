@@ -171,16 +171,16 @@ export function InterviewChat({
       <div className="pointer-events-none absolute inset-0 bg-grain opacity-[0.03]" />
 
       <header className="relative z-10 flex items-center justify-between px-5 py-4 sm:px-8">
-        <p className="font-display text-[17px] tracking-[-0.02em] text-stone-200">
-          N0RO
+        <p className="font-display text-[17px] tracking-[-0.02em] text-stone-800">
+          SelfRelay
         </p>
         <div className="flex items-center gap-3">
           <span className="text-[12px] tabular-nums text-stone-500">
             {Math.min(step + 1, TOTAL_QUESTIONS)} / {TOTAL_QUESTIONS}
           </span>
-          <div className="h-[2px] w-24 overflow-hidden rounded-full bg-stone-800 sm:w-32">
+          <div className="h-[2px] w-24 overflow-hidden rounded-full bg-stone-200 sm:w-32">
             <motion.div
-              className="h-full bg-stone-300"
+              className="h-full bg-stone-700"
               initial={false}
               animate={{ width: `${progress * 100}%` }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -216,9 +216,9 @@ export function InterviewChat({
           <div ref={bottomRef} />
         </div>
 
-        <div className="sticky bottom-0 border-t border-white/[0.04] bg-gradient-to-t from-[#070707] via-[#070707]/95 to-transparent pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="sticky bottom-0 border-t border-[#0b152a]/[0.04] bg-gradient-to-t from-[#f6f7fb] via-[#f6f7fb]/95 to-transparent pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           {error ? (
-            <p className="mb-3 text-[13px] text-red-400/90">{error}</p>
+            <p className="mb-3 text-[13px] text-red-600/90">{error}</p>
           ) : null}
 
           {activeQuestion?.type === "account" ? (

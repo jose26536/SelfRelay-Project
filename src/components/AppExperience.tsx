@@ -104,8 +104,8 @@ export function AppExperience() {
 
   if (isBooting) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-[#05060a]">
-        <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#a855f7] shadow-[0_0_12px_#a855f7]" />
+      <div className="flex min-h-dvh items-center justify-center bg-[#f6f7fb]">
+        <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#3330b9] shadow-[0_0_12px_#3330b9]" />
       </div>
     );
   }

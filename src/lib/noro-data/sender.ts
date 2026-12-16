@@ -1,5 +1,5 @@
 /**
- * Cold-email sender abstraction for NORO Leads.
+ * Cold-email sender abstraction for SelfRelay Leads.
  * Credentials never leave the server. Missing config is not treated as a send.
  */
 import { COLD_EMAIL_DISPATCH_FROZEN } from "./outreach/freeze";
@@ -166,7 +166,7 @@ export async function verifySender(
       provider: null,
       from: null,
       code: SENDER_CONFIGURATION_REQUIRED,
-      error: "No sender credential is configured. NORO will not invent a successful connection.",
+      error: "No sender credential is configured. SelfRelay will not invent a successful connection.",
     };
   }
   return {
@@ -225,7 +225,7 @@ export async function sendWithConfiguredProvider(
       subject: attempt.subject,
       text: attempt.body,
       replyTo: control.replyTo,
-      headers: { "List-Unsubscribe": `<${control.unsubscribeUrl}>`, "Message-ID": `<${control.messageId}@n0ro.com>` },
+      headers: { "List-Unsubscribe": `<${control.unsubscribeUrl}>`, "Message-ID": `<${control.messageId}@selfrelay.com>` },
       tags: [{ name: "outreach_id", value: control.messageId }],
     }, { idempotencyKey: control.idempotencyKey });
     if (sent.error || !sent.data?.id) {

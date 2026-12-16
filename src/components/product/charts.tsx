@@ -18,11 +18,11 @@ export function HistoryChart({
 
   if (points.length === 0) {
     return (
-      <div className="rounded-2xl border border-white/[0.08] bg-[#0e1118]/90 p-4">
+      <div className="rounded-2xl border border-[#0b152a]/[0.08] bg-[#ffffff]/90 p-4">
         <p className="text-[11px] uppercase tracking-[0.16em] text-[#6b7280]">
           {title}
         </p>
-        <p className="mt-6 text-[13px] text-[#9b98a8]">{emptyLabel}</p>
+        <p className="mt-6 text-[13px] text-[#5a6479]">{emptyLabel}</p>
       </div>
     );
   }
@@ -40,31 +40,31 @@ export function HistoryChart({
   const area = `${line} L${coords[coords.length - 1]!.x},${h - pad} L${coords[0]!.x},${h - pad} Z`;
 
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-[#0e1118]/90 p-4">
+    <div className="rounded-2xl border border-[#0b152a]/[0.08] bg-[#ffffff]/90 p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
         <p className="text-[11px] uppercase tracking-[0.16em] text-[#6b7280]">
           {title}
         </p>
-        <p className="text-[13px] font-semibold text-white">
+        <p className="text-[13px] font-semibold text-[var(--fg-1)]">
           {points[points.length - 1]}
         </p>
       </div>
       <svg viewBox={`0 0 ${w} ${h}`} className="h-28 w-full" role="img" aria-label={title}>
         <defs>
           <linearGradient id="hist-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#a855f7" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#a855f7" stopOpacity="0" />
+            <stop offset="0%" stopColor="#3330b9" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#3330b9" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="hist-stroke" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#ff2ec8" />
-            <stop offset="50%" stopColor="#a855f7" />
-            <stop offset="100%" stopColor="#6ea8ff" />
+            <stop offset="0%" stopColor="#c026d3" />
+            <stop offset="50%" stopColor="#3330b9" />
+            <stop offset="100%" stopColor="#2563eb" />
           </linearGradient>
         </defs>
         <path d={area} fill="url(#hist-fill)" />
         <path d={line} fill="none" stroke="url(#hist-stroke)" strokeWidth="2.5" />
         {coords.map((c, i) => (
-          <circle key={i} cx={c.x} cy={c.y} r="3" fill="#f5f4f8" />
+          <circle key={i} cx={c.x} cy={c.y} r="3" fill="#ffffff" stroke="#3330b9" strokeWidth="1.5" />
         ))}
       </svg>
       {labels && labels.length === points.length ? (
@@ -91,11 +91,11 @@ export function BarChart({
 }) {
   if (bars.length === 0) {
     return (
-      <div className="rounded-2xl border border-white/[0.08] bg-[#0e1118]/90 p-4">
+      <div className="rounded-2xl border border-[#0b152a]/[0.08] bg-[#ffffff]/90 p-4">
         <p className="text-[11px] uppercase tracking-[0.16em] text-[#6b7280]">
           {title}
         </p>
-        <p className="mt-6 text-[13px] text-[#9b98a8]">{emptyLabel}</p>
+        <p className="mt-6 text-[13px] text-[#5a6479]">{emptyLabel}</p>
       </div>
     );
   }
@@ -103,7 +103,7 @@ export function BarChart({
   const ceiling = Math.max(...bars.map((b) => b.max ?? b.value), 1);
 
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-[#0e1118]/90 p-4">
+    <div className="rounded-2xl border border-[#0b152a]/[0.08] bg-[#ffffff]/90 p-4">
       <p className="mb-4 text-[11px] uppercase tracking-[0.16em] text-[#6b7280]">
         {title}
       </p>
@@ -111,12 +111,12 @@ export function BarChart({
         {bars.map((b) => (
           <li key={b.label}>
             <div className="mb-1 flex items-center justify-between text-[12px]">
-              <span className="text-[#9b98a8]">{b.label}</span>
-              <span className="font-medium text-white">{b.value}%</span>
+              <span className="text-[#5a6479]">{b.label}</span>
+              <span className="font-medium text-[var(--fg-1)]">{b.value}%</span>
             </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+            <div className="h-1.5 overflow-hidden rounded-full bg-[#0b152a]/10">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#ff2ec8] via-[#a855f7] to-[#6ea8ff]"
+                className="h-full rounded-full bg-gradient-to-r from-[#c026d3] via-[#3330b9] to-[#2563eb]"
                 style={{
                   width: `${Math.max(0, Math.min(100, (b.value / ceiling) * 100))}%`,
                 }}

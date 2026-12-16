@@ -68,11 +68,11 @@ export function InternalProposalsApp({
   }
 
   return (
-    <div className="min-h-dvh bg-[#070707] text-stone-100">
+    <div className="min-h-dvh bg-[#f6f7fb] text-stone-900">
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 lg:grid-cols-[280px_1fr]">
-        <aside className="rounded-2xl bg-stone-950/70 p-4 ring-1 ring-white/[0.06]">
+        <aside className="rounded-2xl bg-stone-50/70 p-4 ring-1 ring-[#0b152a]/[0.06]">
           <div className="mb-4 flex items-center justify-between">
-            <p className="font-display text-[18px]">N0RO Review</p>
+            <p className="font-display text-[18px]">SelfRelay Review</p>
             <Link href="/" className="text-[12px] text-stone-500">
               Home
             </Link>
@@ -88,8 +88,8 @@ export function InternalProposalsApp({
                   onClick={() => selectProposal(item.id)}
                   className={`w-full rounded-xl px-3 py-3 text-left text-[13px] transition ${
                     selectedId === item.id
-                      ? "bg-stone-100 text-stone-950"
-                      : "bg-stone-900/70 text-stone-300 ring-1 ring-white/[0.04]"
+                      ? "bg-stone-900 text-stone-50"
+                      : "bg-stone-100/70 text-stone-700 ring-1 ring-[#0b152a]/[0.04]"
                   }`}
                 >
                   <span className="block font-medium">{item.startupName}</span>
@@ -108,7 +108,7 @@ export function InternalProposalsApp({
           </ul>
         </aside>
 
-        <main className="rounded-2xl bg-stone-950/50 p-5 ring-1 ring-white/[0.06] sm:p-8">
+        <main className="rounded-2xl bg-stone-50/50 p-5 ring-1 ring-[#0b152a]/[0.06] sm:p-8">
           {!proposal ? (
             <p className="text-stone-500">
               {pending ? "Loading…" : "Select a proposal to review."}
@@ -123,7 +123,7 @@ export function InternalProposalsApp({
           )}
 
           {error ? (
-            <p className="mt-6 text-[13px] text-stone-400">{error}</p>
+            <p className="mt-6 text-[13px] text-stone-600">{error}</p>
           ) : null}
         </main>
       </div>
@@ -175,7 +175,7 @@ function ProposalEditor({
             onClick={() =>
               onRun(() => approveProposal(proposal.id), "Approved.")
             }
-            className="rounded-full bg-stone-100 px-4 py-2 text-[13px] font-medium text-stone-950 disabled:opacity-50"
+            className="rounded-full bg-stone-900 px-4 py-2 text-[13px] font-medium text-stone-50 disabled:opacity-50"
           >
             Approve
           </button>
@@ -185,7 +185,7 @@ function ProposalEditor({
             onClick={() =>
               onRun(() => rejectProposal(proposal.id), "Rejected.")
             }
-            className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-50"
+            className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
           >
             Reject
           </button>
@@ -195,37 +195,37 @@ function ProposalEditor({
             onClick={() =>
               onRun(() => sendProposal(proposal.id), "Sent to customer.")
             }
-            className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-50"
+            className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
           >
             Send
           </button>
           <Link
             href={`/p/${proposal.publicToken}`}
-            className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+            className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
           >
             Customer link
           </Link>
         </div>
       </div>
 
-      <div className="mb-8 grid gap-3 rounded-2xl bg-[#0a0a0a] p-4 ring-1 ring-white/[0.05] sm:grid-cols-3">
+      <div className="mb-8 grid gap-3 rounded-2xl bg-[#ffffff] p-4 ring-1 ring-[#0b152a]/[0.05] sm:grid-cols-3">
         <label className="text-[13px]">
           <span className="mb-1 block text-stone-500">Subtotal</span>
           <input
             value={subtotal}
             onChange={(e) => setSubtotal(e.target.value)}
-            className="w-full rounded-xl border border-white/10 bg-transparent px-3 py-2 text-stone-100 outline-none"
+            className="w-full rounded-xl border border-[#0b152a]/10 bg-transparent px-3 py-2 text-stone-900 outline-none"
           />
         </label>
         <div className="text-[13px]">
           <span className="mb-1 block text-stone-500">Tax</span>
-          <p className="rounded-xl border border-white/10 px-3 py-2 text-stone-300">
+          <p className="rounded-xl border border-[#0b152a]/10 px-3 py-2 text-stone-700">
             {money(proposal.pricing.taxAmount, proposal.pricing.currency)}
           </p>
         </div>
         <div className="text-[13px]">
           <span className="mb-1 block text-stone-500">Total</span>
-          <p className="rounded-xl border border-white/10 px-3 py-2 text-stone-100">
+          <p className="rounded-xl border border-[#0b152a]/10 px-3 py-2 text-stone-900">
             {money(proposal.pricing.total, proposal.pricing.currency)}
           </p>
         </div>
@@ -246,7 +246,7 @@ function ProposalEditor({
                 }))
               }
               rows={8}
-              className="w-full rounded-2xl border border-white/10 bg-[#0a0a0a] px-4 py-3 font-mono text-[12px] leading-relaxed text-stone-300 outline-none"
+              className="w-full rounded-2xl border border-[#0b152a]/10 bg-[#ffffff] px-4 py-3 font-mono text-[12px] leading-relaxed text-stone-700 outline-none"
             />
           </div>
         ))}
@@ -274,7 +274,7 @@ function ProposalEditor({
               });
             }, "Saved as new version.")
           }
-          className="rounded-full bg-stone-100 px-5 py-2.5 text-[14px] font-medium text-stone-950 disabled:opacity-50"
+          className="rounded-full bg-stone-900 px-5 py-2.5 text-[14px] font-medium text-stone-50 disabled:opacity-50"
         >
           Save new version
         </button>

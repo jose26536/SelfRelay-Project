@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/n0ro/SiteHeader";
 import { SiteFooter } from "@/components/n0ro/SiteFooter";
 import { StatusBadge } from "@/components/n0ro/brand";
 
-export const metadata = { title: "Company evidence examples | N0RO", description: "Inspect a dated company identity record with official sources and uncertainty clearly marked.", alternates: { canonical: "https://n0ro.com/companies" } };
+export const metadata = { title: "Company evidence examples | SelfRelay", description: "Inspect a dated company identity record with official sources and uncertainty clearly marked.", alternates: { canonical: "https://selfrelay.com/companies" } };
 
 export default function Companies() {
   return (
@@ -16,7 +16,7 @@ export default function Companies() {
         <h1 className="n-h1 mt-3 max-w-2xl">See the evidence behind a company</h1>
         <p className="n-lede mt-4 max-w-2xl">Public examples from official company registries. These are dated snapshots, not live monitoring.</p>
         <Link href="/companies/nvidia" className="n-card n-card--interactive group mt-10 grid grid-cols-[48px_minmax(0,1fr)_16px] items-center gap-4 p-5 sm:grid-cols-[48px_minmax(0,1fr)_auto_16px] sm:gap-5 sm:p-6">
-          <span className="grid h-12 w-12 place-items-center rounded-xl border border-[#2BD982]/30 bg-[#2BD982]/10 text-[14px] font-semibold text-[#2BD982]">NV</span>
+          <span className="grid h-12 w-12 place-items-center rounded-xl border border-[#15803d]/30 bg-[#15803d]/10 text-[14px] font-semibold text-[#15803d]">NV</span>
           <span className="min-w-0">
             <span className="block text-[16px] font-semibold">NVIDIA Corporation</span>
             <span className="n-mono mt-1 flex flex-wrap gap-x-2 text-[12px] text-[var(--fg-3)]">

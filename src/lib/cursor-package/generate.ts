@@ -327,7 +327,7 @@ function buildArtifacts(input: {
     "## Forbidden Actions",
     "- Generate the entire app in one shot",
     "- Skip sprint verification pack",
-    "- Modify protected N0RO engines",
+    "- Modify protected SelfRelay engines",
     "",
     "## Acceptance Process",
     "1. Complete sprint tasks",

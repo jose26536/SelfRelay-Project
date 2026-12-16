@@ -55,7 +55,7 @@ export type PipelineCard = {
 };
 
 const NOTE =
-  "Cold email stays DRAFT/READY until a sender is connected. NORO does not invent sends, replies, or verified contacts.";
+  "Cold email stays DRAFT/READY until a sender is connected. SelfRelay does not invent sends, replies, or verified contacts.";
 
 function campaignsKey(accountId: string) {
   return `gtm:campaigns:${accountId}`;
@@ -97,7 +97,7 @@ export function aiAssistedSequenceDraft(companyHint?: string): SequenceStep[] {
       type: "email",
       waitHours: 0,
       subject: "Introduction · {{company}}",
-      body: `Hi {{first_name}},\n\nI used NORO’s stored company graph for${about}. This draft only uses merge variables — it does not invent facts about you or your team.\n\nWould a short conversation be useful?`,
+      body: `Hi {{first_name}},\n\nI used SelfRelay’s stored company graph for${about}. This draft only uses merge variables — it does not invent facts about you or your team.\n\nWould a short conversation be useful?`,
     },
     { id: id("step"), type: "wait", waitHours: 48, subject: "", body: "" },
     {

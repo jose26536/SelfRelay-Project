@@ -7,7 +7,7 @@ const endpoint = "/api/v1/noro-data/outreach/test-delivery";
 
 /** Plain-language copy for refusal codes the delivery API returns. Unknown codes are shown as-is. */
 const NOTE_COPY: Record<string, string> = {
-  test_delivery_operator_only: "Only N0RO operator accounts can send the delivery test. Nothing was sent.",
+  test_delivery_operator_only: "Only SelfRelay operator accounts can send the delivery test. Nothing was sent.",
   unavailable: "The delivery test is unavailable right now. Nothing was sent.",
 };
 
