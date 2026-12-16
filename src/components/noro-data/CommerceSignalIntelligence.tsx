@@ -112,7 +112,7 @@ function Content({ storeId, signalId, gated = false, embedded = false }: { store
   );
 
   const analysisView = toAnalysisView(explanation?.analysis);
-  const levelTone = (l: string) => (l === 'HIGH' ? '#2BD982' : l === 'MEDIUM' ? '#F5C96A' : '#7FB2FF');
+  const levelTone = (l: string) => (l === 'HIGH' ? '#15803d' : l === 'MEDIUM' ? '#92600e' : '#1d4ed8');
   const when = (v?: string | null) => (v ? v.slice(0, 16).replace('T', ' ') : '—');
 
   const body = (
@@ -126,7 +126,7 @@ function Content({ storeId, signalId, gated = false, embedded = false }: { store
           <div className="flex flex-col gap-3 rounded-xl border border-[var(--line-1)] bg-[var(--ink-2)] p-3">
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Signal type">
               {['', ...types].map((t) => (
-                <button key={t || 'all'} type="button" data-active={type === t ? 'true' : 'false'} onClick={() => { setType(t); setOffset(0); }} className="n-chip cursor-pointer capitalize transition-colors data-[active=true]:border-[#C77DFF]/50 data-[active=true]:bg-[#C77DFF]/15 data-[active=true]:text-[var(--fg-1)]">
+                <button key={t || 'all'} type="button" data-active={type === t ? 'true' : 'false'} onClick={() => { setType(t); setOffset(0); }} className="n-chip cursor-pointer capitalize transition-colors data-[active=true]:border-[#9333ea]/50 data-[active=true]:bg-[#9333ea]/15 data-[active=true]:text-[var(--fg-1)]">
                   {t ? title(t) : 'All types'}
                 </button>
               ))}
@@ -146,7 +146,7 @@ function Content({ storeId, signalId, gated = false, embedded = false }: { store
               <article key={s.signalId} className="n-card n-card--interactive flex flex-col p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <Link href={`/commerce/stores/${s.storeId}`} className="n-mono block truncate text-[12px] text-[#C77DFF] hover:underline">{s.storeLabel ?? s.storeDomain ?? 'Store identity unavailable'}</Link>
+                    <Link href={`/commerce/stores/${s.storeId}`} className="n-mono block truncate text-[12px] text-[#9333ea] hover:underline">{s.storeLabel ?? s.storeDomain ?? 'Store identity unavailable'}</Link>
                     <h3 className="mt-1 text-[16px] font-semibold capitalize">{title(s.signalType)}</h3>
                   </div>
                   <StatusBadge status={s.status} />
@@ -182,7 +182,7 @@ function Content({ storeId, signalId, gated = false, embedded = false }: { store
               </div>
               <h2 className="mt-4 text-[24px] font-semibold capitalize tracking-[-0.025em]">{title(detail.signal.signalType)}</h2>
               <p className="mt-2 text-[14px] text-[var(--fg-2)]">{detail.whyNow.headline}</p>
-              <p className="n-eyebrow mt-6">What changed · why N0RO flagged it</p>
+              <p className="n-eyebrow mt-6">What changed · why SelfRelay flagged it</p>
               <ul className="mt-3 space-y-2">
                 {detail.signal.explanationFacts.map((f) => <li key={f} className="rounded-lg border border-[var(--line-1)] bg-[var(--ink-1)] px-3.5 py-2.5 text-[13px]">{f}</li>)}
               </ul>
@@ -201,8 +201,8 @@ function Content({ storeId, signalId, gated = false, embedded = false }: { store
               </div>
               {explanation && (
                 <div className="mt-5 space-y-4">
-                  <div className="rounded-xl border border-[var(--line-1)] bg-[var(--ink-1)] p-4" style={{ boxShadow: 'inset 2px 0 0 #2BD982' }}>
-                    <p className="n-mono text-[12px] uppercase tracking-[0.12em] text-[#2BD982]">From stored facts · not AI-written</p>
+                  <div className="rounded-xl border border-[var(--line-1)] bg-[var(--ink-1)] p-4" style={{ boxShadow: 'inset 2px 0 0 #15803d' }}>
+                    <p className="n-mono text-[12px] uppercase tracking-[0.12em] text-[#15803d]">From stored facts · not AI-written</p>
                     <p className="mt-2 text-[14px] leading-relaxed">{explanation.summary}</p>
                     <p className="mt-2 text-[13px] text-[var(--fg-3)]">{explanation.confidenceExplanation}</p>
                   </div>
@@ -236,7 +236,7 @@ function Content({ storeId, signalId, gated = false, embedded = false }: { store
             </div>
             <div className="n-panel p-5">
               <p className="n-eyebrow">Signal history</p>
-              <ol className="n-timeline mt-4" style={{ ['--accent' as string]: '#C77DFF' }}>
+              <ol className="n-timeline mt-4" style={{ ['--accent' as string]: '#9333ea' }}>
                 {detail.history.map((s) => (
                   <li key={s.signalId} className="n-timeline__item">
                     <span className="n-timeline__dot" />

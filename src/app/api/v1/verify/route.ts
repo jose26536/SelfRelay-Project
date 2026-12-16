@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
   const accountId = await readAccountId();
   const usage = accountId ? await launchUsage(getStore(), accountId, "verify") : { used: 0, remaining: 0, limit: 0, period: "locked" };
   const quota = { ...usage, kind: usage.period === "month" ? "paid" : usage.period, paywall: usage.remaining === 0 };
-  return NextResponse.json({ ok: true, requestId: requestIdOf(request), entitlement: quota, quota, product: "NORO Verify", priceMonthlyUsd: 39, paidChecks: 50 });
+  return NextResponse.json({ ok: true, requestId: requestIdOf(request), entitlement: quota, quota, product: "SelfRelay Verify", priceMonthlyUsd: 39, paidChecks: 50 });
 }
 
 export async function POST(request: NextRequest) {

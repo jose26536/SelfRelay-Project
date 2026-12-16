@@ -1,4 +1,4 @@
-# N0RO Data Marketplace (vertical slice)
+# SelfRelay Data Marketplace (vertical slice)
 
 Authenticated seller / buyer / admin marketplace with **deny-by-default seller approval**, owner onboarding, private storage, **6-agent pipeline** (inspect → clean → entity resolve → enrich → quality/rights gate → product builder), owner quality accept/reprocess, commercial product listing, Trust Scanner rights review, publish gates, withdraw/delete lifecycle, and **purchases disabled by default**.
 
@@ -100,7 +100,7 @@ Authorization is enforced server-side. Admin self-signup is blocked. Sellers can
 **Rights:** seller claims vs automated hints vs unresolved questions; human approval required — AI alone cannot approve legal sellability.
 **Owner:** `POST .../owner-quality` `{ decision: "accept" | "reprocess" }`.
 **Product:** `PUT .../product` price, licence, delivery modes (csv/json/api), one-time vs subscription.
-**Revenue example (not final):** 15% N0RO / 85% owner (`EXAMPLE_REVENUE_SHARE`).
+**Revenue example (not final):** 15% SelfRelay / 85% owner (`EXAMPLE_REVENUE_SHARE`).
 
 ## API (summary)
 

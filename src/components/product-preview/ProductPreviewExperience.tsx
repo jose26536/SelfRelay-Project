@@ -152,9 +152,9 @@ export function ProductPreviewExperience({
 
   if (loading) {
     return (
-      <div className="min-h-dvh bg-[#05060a] p-6">
+      <div className="min-h-dvh bg-[#f6f7fb] p-6">
         <DashboardSkeleton />
-        <p className="mt-6 text-center text-[13px] text-[#9b98a8]">
+        <p className="mt-6 text-center text-[13px] text-[#5a6479]">
           Product synthesis — generating your working application…
         </p>
       </div>
@@ -163,7 +163,7 @@ export function ProductPreviewExperience({
 
   if (!preview) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-[#05060a] px-6">
+      <div className="flex min-h-dvh items-center justify-center bg-[#f6f7fb] px-6">
         <EmptyState
           title="Preview unavailable"
           description={error ?? "Could not generate a product preview yet."}
@@ -175,13 +175,13 @@ export function ProductPreviewExperience({
   const score = preview.designScore;
 
   return (
-    <div className="min-h-dvh bg-[#05060a] text-white">
+    <div className="min-h-dvh bg-[#f6f7fb] text-[var(--fg-1)]">
       <div
         className="pointer-events-none absolute inset-0"
         aria-hidden
         style={{
           background:
-            "radial-gradient(ellipse 50% 35% at 15% 0%, rgba(168,85,247,0.14), transparent 55%), radial-gradient(ellipse 40% 30% at 90% 10%, rgba(110,168,255,0.1), transparent 50%)",
+            "radial-gradient(ellipse 50% 35% at 15% 0%, rgba(51,48,185,0.14), transparent 55%), radial-gradient(ellipse 40% 30% at 90% 10%, rgba(37,99,235,0.1), transparent 50%)",
         }}
       />
 
@@ -212,7 +212,7 @@ export function ProductPreviewExperience({
         />
 
         {error ? (
-          <p className="mb-4 text-[13px] text-rose-300" role="alert">
+          <p className="mb-4 text-[13px] text-rose-700" role="alert">
             {error}
           </p>
         ) : null}
@@ -256,7 +256,7 @@ export function ProductPreviewExperience({
                 collab={collabBind}
               />
             ) : (
-              <p className="rounded-2xl border border-white/[0.08] p-8 text-[13px] text-[#9b98a8]">
+              <p className="rounded-2xl border border-[#0b152a]/[0.08] p-8 text-[13px] text-[#5a6479]">
                 Product synthesis pending — regenerate to create the live application.
               </p>
             )}
@@ -328,16 +328,16 @@ export function ProductPreviewExperience({
                 />
               </div>
             ) : (
-              <div className="rounded-2xl border border-white/[0.08] p-4 text-[13px] text-[#9b98a8]">
+              <div className="rounded-2xl border border-[#0b152a]/[0.08] p-4 text-[13px] text-[#5a6479]">
                 Collaboration workspace initializes with the product app.
               </div>
             )}
 
-            <div className="rounded-2xl border border-white/[0.08] bg-[#0e1118]/90 p-4">
+            <div className="rounded-2xl border border-[#0b152a]/[0.08] bg-[#ffffff]/90 p-4">
               <p className="text-[11px] uppercase tracking-[0.16em] text-[#6b7280]">
                 Global improve
               </p>
-              <p className="mt-2 text-[12px] text-[#9b98a8]">
+              <p className="mt-2 text-[12px] text-[#5a6479]">
                 Prefer clicking a component and asking AI — use this for broad style shifts.
               </p>
               <textarea
@@ -345,7 +345,7 @@ export function ProductPreviewExperience({
                 onChange={(e) => setInstruction(e.target.value)}
                 rows={3}
                 placeholder='e.g. "Make dashboard more premium"'
-                className="mt-3 w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-[13px] text-white outline-none placeholder:text-[#6b7280]"
+                className="mt-3 w-full rounded-xl border border-[#0b152a]/[0.08] bg-[#0b152a]/[0.03] px-3 py-2 text-[13px] text-[var(--fg-1)] outline-none placeholder:text-[#6b7280]"
               />
               <div className="mt-2 flex flex-wrap gap-2">
                 {IMPROVE_HINTS.slice(0, 4).map((h) => (
@@ -354,7 +354,7 @@ export function ProductPreviewExperience({
                     type="button"
                     disabled={busy}
                     onClick={() => void improve(h)}
-                    className="rounded-full border border-white/[0.08] px-2.5 py-1 text-[11px] text-[#c4c2d0] hover:bg-white/[0.04]"
+                    className="rounded-full border border-[#0b152a]/[0.08] px-2.5 py-1 text-[11px] text-[#3a4660] hover:bg-[#0b152a]/[0.04]"
                   >
                     {h}
                   </button>
@@ -369,14 +369,14 @@ export function ProductPreviewExperience({
               </PrimaryButton>
             </div>
 
-            <div className="rounded-2xl border border-[rgba(168,85,247,0.25)] bg-[rgba(168,85,247,0.08)] p-4">
+            <div className="rounded-2xl border border-[rgba(51,48,185,0.25)] bg-[rgba(51,48,185,0.08)] p-4">
               <p className="text-[13px] font-medium">Approval = contract</p>
-              <p className="mt-2 text-[12px] leading-relaxed text-[#c4c2d0]">
+              <p className="mt-2 text-[12px] leading-relaxed text-[#3a4660]">
                 Frozen components and the approved product become the immutable
                 implementation contract for Execution OS.
               </p>
               {!score.passes ? (
-                <p className="mt-3 text-[12px] text-amber-200">
+                <p className="mt-3 text-[12px] text-amber-800">
                   Score is below {score.threshold}. Improve until the gate turns green.
                 </p>
               ) : (

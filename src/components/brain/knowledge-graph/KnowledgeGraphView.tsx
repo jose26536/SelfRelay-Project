@@ -94,7 +94,7 @@ export const KnowledgeGraphView = memo(function KnowledgeGraphView({
   }
   if (!data) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center text-stone-400">
+      <div className="flex min-h-[50vh] items-center justify-center text-stone-600">
         {error ?? "Knowledge Graph unavailable"}
       </div>
     );
@@ -111,11 +111,11 @@ export const KnowledgeGraphView = memo(function KnowledgeGraphView({
         description="Cross-project memory — patterns, reusable modules, architecture library, and experience hints. AI improves instead of only generating."
       />
 
-      {error ? <p className="mt-4 text-[13px] text-rose-400">{error}</p> : null}
+      {error ? <p className="mt-4 text-[13px] text-rose-600">{error}</p> : null}
 
       {blocked ? (
         <StudioCard className="mt-4">
-          <ul className="list-disc pl-5 text-[12px] text-amber-200">
+          <ul className="list-disc pl-5 text-[12px] text-amber-800">
             {data.blockingIssues.map((i) => (
               <li key={i}>{i}</li>
             ))}
@@ -128,7 +128,7 @@ export const KnowledgeGraphView = memo(function KnowledgeGraphView({
           type="button"
           disabled={busy || blocked}
           onClick={() => run(() => refreshKnowledgeGraph(projectId))}
-          className="rounded-full bg-stone-100 px-4 py-2 text-[12px] font-medium text-stone-950 disabled:opacity-50"
+          className="rounded-full bg-stone-900 px-4 py-2 text-[12px] font-medium text-stone-50 disabled:opacity-50"
         >
           Refresh Knowledge Graph
         </button>
@@ -157,7 +157,7 @@ export const KnowledgeGraphView = memo(function KnowledgeGraphView({
         />
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-white/[0.04] p-1 ring-1 ring-white/10">
+      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-[#0b152a]/[0.04] p-1 ring-1 ring-[#0b152a]/10">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -165,8 +165,8 @@ export const KnowledgeGraphView = memo(function KnowledgeGraphView({
             onClick={() => setTab(t.id)}
             className={`rounded-full px-3 py-1.5 text-[11px] transition ${
               tab === t.id
-                ? "bg-stone-100 text-stone-950"
-                : "text-stone-400 hover:text-stone-200"
+                ? "bg-stone-900 text-stone-50"
+                : "text-stone-600 hover:text-stone-800"
             }`}
           >
             {t.label}
@@ -220,7 +220,7 @@ function TabBody({
   if (!session && tab !== "search") {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-400">
+        <p className="text-[13px] text-stone-600">
           No knowledge snapshot yet. Refresh after Project Specification exists.
         </p>
       </StudioCard>
@@ -235,7 +235,7 @@ function TabBody({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search architecture, modules, decisions…"
-            className="flex-1 rounded-lg bg-white/[0.04] px-3 py-2 text-[12px] text-stone-200 ring-1 ring-white/10"
+            className="flex-1 rounded-lg bg-[#0b152a]/[0.04] px-3 py-2 text-[12px] text-stone-800 ring-1 ring-[#0b152a]/10"
           />
           <button
             type="button"
@@ -245,18 +245,18 @@ function TabBody({
                 setHits(await searchKnowledgeGraph(query));
               })
             }
-            className="rounded-full bg-stone-100 px-4 py-2 text-[12px] text-stone-950 disabled:opacity-50"
+            className="rounded-full bg-stone-900 px-4 py-2 text-[12px] text-stone-50 disabled:opacity-50"
           >
             Search
           </button>
         </div>
-        <ul className="mt-4 space-y-2 text-[12px] text-stone-300">
+        <ul className="mt-4 space-y-2 text-[12px] text-stone-700">
           {(hits.length
             ? hits
             : session?.snapshot.searchIndex ?? []
           ).map((h) => (
             <li key={h.id}>
-              <span className="text-stone-100">{h.label}</span>{" "}
+              <span className="text-stone-900">{h.label}</span>{" "}
               <span className="text-stone-500">
                 [{h.kind}] {h.projectName ?? ""}
               </span>
@@ -282,9 +282,9 @@ function TabBody({
             {s.nodes.slice(0, 40).map((n) => (
               <li
                 key={n.id}
-                className="rounded-xl border border-white/[0.08] bg-white/[0.02] px-3 py-2"
+                className="rounded-xl border border-[#0b152a]/[0.08] bg-[#0b152a]/[0.02] px-3 py-2"
               >
-                <p className="text-[13px] text-stone-100">{n.label}</p>
+                <p className="text-[13px] text-stone-900">{n.label}</p>
                 <p className="mt-0.5 text-[11px] text-stone-500">
                   {n.kind}
                   {n.projectName ? ` · ${n.projectName}` : ""}
@@ -293,7 +293,7 @@ function TabBody({
                     : ""}
                 </p>
                 {n.tags.length ? (
-                  <p className="mt-1 text-[10px] text-stone-600">
+                  <p className="mt-1 text-[10px] text-stone-400">
                     {n.tags.slice(0, 5).join(" · ")}
                   </p>
                 ) : null}
@@ -311,8 +311,8 @@ function TabBody({
           <ul className="mt-3 space-y-3 text-[12px]">
             {s.experienceHints.slice(0, 8).map((h) => (
               <li key={h.id}>
-                <p className="text-rose-300/90">Last time: {h.pastFailure}</p>
-                <p className="text-emerald-300/80">Prevent: {h.prevention}</p>
+                <p className="text-rose-700/90">Last time: {h.pastFailure}</p>
+                <p className="text-emerald-700/80">Prevent: {h.prevention}</p>
               </li>
             ))}
             {s.experienceHints.length === 0 ? (
@@ -324,7 +324,7 @@ function TabBody({
           <p className="text-[12px] uppercase tracking-wide text-stone-500">
             Architecture map
           </p>
-          <pre className="mt-3 max-h-64 overflow-auto rounded-xl bg-black/30 p-3 text-[11px] text-stone-400">
+          <pre className="mt-3 max-h-64 overflow-auto rounded-xl bg-[#0b152a]/[0.04] p-3 text-[11px] text-stone-600">
             {s.engineeringGraph.mermaid}
           </pre>
         </StudioCard>
@@ -338,13 +338,13 @@ function TabBody({
         <ul className="space-y-3 text-[12px]">
           {s.patterns.map((p) => (
             <li key={p.id}>
-              <p className="text-stone-100">
+              <p className="text-stone-900">
                 {p.name}{" "}
                 <span className="text-stone-500">
                   ×{p.occurrences} · {p.successRate}%
                 </span>
               </p>
-              <p className="text-stone-400">{p.recommendation}</p>
+              <p className="text-stone-600">{p.recommendation}</p>
             </li>
           ))}
         </ul>
@@ -357,8 +357,8 @@ function TabBody({
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {s.reusableBlocks.map((b) => (
           <StudioCard key={b.id}>
-            <p className="text-[14px] text-stone-100">{b.name}</p>
-            <p className="mt-1 text-[12px] text-stone-400">{b.summary}</p>
+            <p className="text-[14px] text-stone-900">{b.name}</p>
+            <p className="mt-1 text-[12px] text-stone-600">{b.summary}</p>
             <p className="mt-2 text-[11px] text-stone-500">
               success {b.successRate}% · {b.projectIds.length} projects
             </p>
@@ -374,8 +374,8 @@ function TabBody({
         <ul className="space-y-3 text-[12px]">
           {s.experienceHints.map((h) => (
             <li key={h.id}>
-              <span className="text-amber-200">[{h.severity}]</span>{" "}
-              <span className="text-stone-200">{h.pastFailure}</span>
+              <span className="text-amber-800">[{h.severity}]</span>{" "}
+              <span className="text-stone-800">{h.pastFailure}</span>
               <p className="text-stone-500">{h.prevention}</p>
             </li>
           ))}
@@ -391,7 +391,7 @@ function TabBody({
           {s.nodes.map((n) => (
             <li key={n.id}>
               <span className="text-stone-500">[{n.kind}]</span>{" "}
-              <span className="text-stone-200">{n.label}</span>
+              <span className="text-stone-800">{n.label}</span>
               {n.projectName ? (
                 <span className="text-stone-500"> · {n.projectName}</span>
               ) : null}
@@ -408,13 +408,13 @@ function TabBody({
         <ul className="space-y-3 text-[12px]">
           {s.architectureLibrary.map((a) => (
             <li key={a.id}>
-              <p className="text-stone-100">
+              <p className="text-stone-900">
                 {a.pattern}{" "}
                 <span className="text-stone-500">
                   · {a.projectCount} projects · {a.successRate}%
                 </span>
               </p>
-              <p className="text-stone-400">{a.recommendation}</p>
+              <p className="text-stone-600">{a.recommendation}</p>
             </li>
           ))}
         </ul>
@@ -429,7 +429,7 @@ function TabBody({
           {s.decisionLibrary.map((d) => (
             <li key={d.id}>
               <span className="text-stone-500">[{d.kind}]</span>{" "}
-              <span className="text-stone-200">{d.label}</span>
+              <span className="text-stone-800">{d.label}</span>
             </li>
           ))}
         </ul>
@@ -443,13 +443,13 @@ function TabBody({
         <ul className="space-y-3 text-[12px]">
           {s.insights.map((i) => (
             <li key={i.id}>
-              <p className="text-stone-100">{i.title}</p>
-              <p className="text-stone-400">{i.detail}</p>
+              <p className="text-stone-900">{i.title}</p>
+              <p className="text-stone-600">{i.detail}</p>
             </li>
           ))}
           {s.duplicates.slice(0, 10).map((d) => (
             <li key={d.id}>
-              <p className="text-amber-200">{d.suggestion}</p>
+              <p className="text-amber-800">{d.suggestion}</p>
               <p className="text-stone-500">
                 {d.moduleLabel} ≈ {d.matchProjectName} ({d.similarity}%)
               </p>
@@ -476,7 +476,7 @@ function TabBody({
             onClick={() =>
               run(() => exportKnowledgeGraphSession(session.id, format))
             }
-            className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10"
+            className="rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10"
           >
             Export {format}
           </button>

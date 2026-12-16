@@ -10,7 +10,7 @@ const evidence = 'reports/noro-master-loop/evidence';
 const accounts = JSON.parse(await readFile(`${root}/acceptance-accounts.json`, 'utf8'));
 const primaryState = process.env.NORO_ACCEPTANCE_STATE ?? `${root}/browser-state.json`;
 const otherTenantState = process.env.NORO_ACCEPTANCE_OTHER_STATE ?? `${root}/browser-state-tenant-b.json`;
-const icpName = `N0RO Local Acceptance ICP ${Date.now()}`;
+const icpName = `SelfRelay Local Acceptance ICP ${Date.now()}`;
 const { chromium } = await import(process.env.NORO_PLAYWRIGHT_CORE_PATH ?? '');
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--no-sandbox'] });
 const out = { acceptance: {}, checks: [] };
@@ -97,7 +97,7 @@ try {
   const companies = discoveryBody.result.data.companies;
   assert.ok(companies.length > 0, 'the labeled tenant-owned fixture should be discoverable');
   assert.ok(companies.some(company => company.sources.some(source => /N0RO_LOCAL_TEST_FIXTURE_ONLY|fixture/i.test(source)) || company.name.includes('Fixture')));
-  await page.getByText(/N0RO Local Fixture Software Company/).waitFor();
+  await page.getByText(/SelfRelay Local Fixture Software Company/).waitFor();
   out.acceptance.discovery = { status: 'PASS', count: companies.length, fixturesOnly: true, firstName: companies[0].name, sources: companies[0].sources };
   out.checks.push('ICP was created/retrieved and UI discovery showed labeled stored fixture provenance.');
 
@@ -115,7 +115,7 @@ try {
   assert.equal(icpApproval.result.isError, undefined);
   const prospects = await bridge.call('tools/call', { name: 'list_prospects', arguments: {} });
   assert.equal(prospects.result.isError, undefined);
-  const created = await bridge.call('tools/call', { name: 'create_campaign', arguments: { name: 'N0RO Local MCP Draft' } });
+  const created = await bridge.call('tools/call', { name: 'create_campaign', arguments: { name: 'SelfRelay Local MCP Draft' } });
   assert.equal(created.result.isError, undefined);
   const campaignId = created.result.structuredContent.result?.campaign?.id ?? created.result.structuredContent.campaign?.id;
   assert.ok(campaignId);
@@ -131,7 +131,7 @@ try {
   assert.equal(disabledLaunch.result.structuredContent.status, 'BLOCKED');
   const paused = await bridge.call('tools/call', { name: 'pause_campaign', arguments: { campaign_id: campaignId } });
   assert.equal(paused.result.isError, undefined);
-  out.acceptance.mcp = { status: 'PASS', discoveredToolCount: toolNames.length, icpVisible: true, icpApproval: 'persisted', prospects: 'caller-scoped list read', campaignId, campaignStats: 'read', replies: 'read', credits: 'read', fixtureOutreachDraft: 'failed closed', unsupportedLaunch: 'blocked', pauseCampaign: 'disabled through N0RO service' };
+  out.acceptance.mcp = { status: 'PASS', discoveredToolCount: toolNames.length, icpVisible: true, icpApproval: 'persisted', prospects: 'caller-scoped list read', campaignId, campaignStats: 'read', replies: 'read', credits: 'read', fixtureOutreachDraft: 'failed closed', unsupportedLaunch: 'blocked', pauseCampaign: 'disabled through SelfRelay service' };
   await bridge.close();
   out.checks.push('Actual MCP stdio client initialized, discovered only operational tools, read the website-created ICP, and created a persisted website service record.');
 
@@ -214,7 +214,7 @@ try {
   await page.getByRole('navigation', { name: 'Mission Control screens' }).getByRole('button', { name: 'Mission canvas', exact: true }).click();
   await page.getByLabel('Current case').selectOption({ label: objective });
   await page.getByText(`Linked ICP: ${icpName}`).waitFor();
-  await page.getByText(/N0RO Labeled Fixture Storefront/).first().waitFor();
+  await page.getByText(/SelfRelay Labeled Fixture Storefront/).first().waitFor();
   out.acceptance.mission = { status: 'PASS', id: missionId, state: current.state, linkedIcp: icp.id, steps: current.steps.map(step => ({ id: step.id, state: step.state, evidenceCount: step.result?.evidence?.length ?? 0, candidateCount: step.result?.candidates?.length ?? 0 })), fixtureOnly: true };
   out.checks.push('Approved local mission consumed hash-verified fixture evidence, produced an inspectable qualification/packet, required plan and deliverable approvals, and completed without external calls.');
 
@@ -269,7 +269,7 @@ try {
   });
   await page.screenshot({ path: `${evidence}/v5-entitled-mission.png`, fullPage: true });
   await page.goto(`${base}/data/leads?tab=campaigns`);
-  await page.getByRole('button', { name: /N0RO Local MCP Draft DRAFT/ }).first().waitFor();
+  await page.getByRole('button', { name: /SelfRelay Local MCP Draft DRAFT/ }).first().waitFor();
   out.acceptance.mcpCampaignVisibleInWebsite = { status: 'PASS', campaignId: campaignId ?? 'persisted_and_rendered' };
   await page.evaluate(() => {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

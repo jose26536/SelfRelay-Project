@@ -1,7 +1,7 @@
 import { ProductSelector } from "@/components/noro-data/ProductWorkspace";
 
 export const metadata = {
-  title: "N0RO",
+  title: "SelfRelay",
   description: "AI-native company intelligence. One data graph. Three ways to use it.",
 };
 

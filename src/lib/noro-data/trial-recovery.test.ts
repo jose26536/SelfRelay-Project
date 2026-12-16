@@ -31,7 +31,7 @@ async function fixture() {
       assert.deepEqual(p.payment_method_types, ['card']); sessions.set(key, s); return s;
     }, retrieve: async (id: string) => [...sessions.values()].find(s => s.id === id)!,
   } } } as unknown as Stripe;
-  const run = (product: LaunchProduct = 'api', accountId = a.id, returnTo = '/data/api?tab=keys') => createLaunchCheckout({ accountId, product, origin: 'https://www.n0ro.com', returnTo }, client);
+  const run = (product: LaunchProduct = 'api', accountId = a.id, returnTo = '/data/api?tab=keys') => createLaunchCheckout({ accountId, product, origin: 'https://www.selfrelay.com', returnTo }, client);
   return { a, client, sessions, keys, run, failNext: () => { fail = true; } };
 }
 
@@ -39,7 +39,7 @@ test('OAuth handoff preserves product and safe return URL without treating authe
   for (const product of ['api', 'leads', 'intelligence', 'verify'] as const) {
     const next = `${LAUNCH_OFFERS[product].href}?tab=usage`;
     const path = await postAuthenticationPath('acct_fixture', next, async (account, selected) => { assert.equal(account, 'acct_fixture'); assert.equal(selected, product); return null; });
-    const u = new URL(path, 'https://www.n0ro.com');
+    const u = new URL(path, 'https://www.selfrelay.com');
     assert.equal(u.pathname, '/data/billing'); assert.equal(u.searchParams.get('product'), product);
     assert.equal(u.searchParams.get('activate'), '1'); assert.equal(u.searchParams.get('returnTo'), next);
     assert.equal(await postAuthenticationPath('acct_fixture', next, async () => true), next);
@@ -61,7 +61,7 @@ test('unsafe and cross-product returns cannot escape selected product', () => {
 });
 test('explicit product selection on generic account entry survives OAuth handoff', async () => {
   const path = await postAuthenticationPath('acct_fixture', '/data?product=intelligence', async () => null);
-  const url = new URL(path, 'https://www.n0ro.com'); assert.equal(url.searchParams.get('product'), 'intelligence');
+  const url = new URL(path, 'https://www.selfrelay.com'); assert.equal(url.searchParams.get('product'), 'intelligence');
 });
 test('canceled card collection resumes same bound session immediately; account remains', async () => {
   const f = await fixture(); const first = await f.run(); const again = await f.run();
@@ -119,7 +119,7 @@ test('verified existing subscriber bypasses Checkout entirely', async () => {
   const { bindCheckout } = await import('./billing-repository'); await bindCheckout(c.id, 'cs_existing', 'price_existing', 'prod_existing');
   const now = Math.floor(Date.now()/1000);
   await applyBillingObservation({ contractId: c.id, accountId: f.a.id, mode: 'test', eventId: 'fixture_verified', eventType: 'checkout.session.completed', created: now, sessionId: 'cs_existing', customerId: 'cus_existing', subscriptionId: 'sub_existing', status: 'trialing', trialVerified: true, trialStart: now, trialEnd: now + 172800 });
-  const result = await f.run(); assert.ok(result.ok); assert.equal(result.url, 'https://www.n0ro.com/data/api?tab=keys'); assert.equal(f.keys.length, 0);
+  const result = await f.run(); assert.ok(result.ok); assert.equal(result.url, 'https://www.selfrelay.com/data/api?tab=keys'); assert.equal(f.keys.length, 0);
   // A verified paid invoice replaces the trial; it must also bypass another card request.
   await applyBillingObservation({ contractId: c.id, accountId: f.a.id, mode: 'test', eventId: 'fixture_paid', eventType: 'invoice.paid', created: now + 1, sessionId: 'cs_existing', customerId: 'cus_existing', subscriptionId: 'sub_existing', status: 'active', paymentId: 'in_fixture', periodStart: now, periodEnd: now + 2592000, amountCents: 5900 });
   assert.ok((await f.run()).ok); assert.equal(f.keys.length, 0);

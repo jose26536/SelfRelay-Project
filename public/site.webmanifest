@@ -1,11 +1,11 @@
 {
-  "name": "NORO",
-  "short_name": "NORO",
+  "name": "SelfRelay",
+  "short_name": "SelfRelay",
   "description": "Verified Intelligence Operating Core",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0A0E1F",
-  "theme_color": "#0A0E1F",
+  "background_color": "#F6F7FB",
+  "theme_color": "#3330B9",
   "icons": [
     {
       "src": "/icon-192.png",

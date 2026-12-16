@@ -394,7 +394,7 @@ async function searchNoroStore(
   const unavailable = blocked.map((source) => ({
     source,
     status: "not_served",
-    reason: "LEGAL_TERMS_UNVERIFIED — NORO does not proxy this platform.",
+    reason: "LEGAL_TERMS_UNVERIFIED — SelfRelay does not proxy this platform.",
   }));
 
   let youtubeOrigin: StoreOrigin | null = null;
@@ -448,7 +448,7 @@ async function searchNoroStore(
         unavailable,
         youtubeOrigin,
         note:
-          "Normalized NORO Data Store search. YouTube is acquired only when requested and a NORO-owned credential is configured. Reddit is not acquired.",
+          "Normalized SelfRelay Data Store search. YouTube is acquired only when requested and a SelfRelay-owned credential is configured. Reddit is not acquired.",
       },
       0,
     ),
@@ -456,7 +456,7 @@ async function searchNoroStore(
     cached: results.length > 0 && youtubeOrigin !== "REFRESH",
     origin: "SEARCH",
     attribution: youtubeOrigin ? "Data from YouTube. https://www.youtube.com" : null,
-    source: "NORO Data Store",
+    source: "SelfRelay Data Store",
     quotaUnits: 0,
   };
 }

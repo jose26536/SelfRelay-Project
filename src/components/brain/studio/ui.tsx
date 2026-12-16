@@ -13,10 +13,10 @@ export function StatusBadge({ status }: { status: WorkspaceStatus }) {
         : "Draft";
   const tone =
     status === "approved"
-      ? "bg-emerald-500/15 text-emerald-300 ring-emerald-500/20"
+      ? "bg-emerald-500/15 text-emerald-700 ring-emerald-500/20"
       : status === "in_review"
-        ? "bg-amber-500/15 text-amber-200 ring-amber-500/20"
-        : "bg-white/[0.06] text-stone-300 ring-white/10";
+        ? "bg-amber-500/15 text-amber-800 ring-amber-500/20"
+        : "bg-[#0b152a]/[0.06] text-stone-700 ring-[#0b152a]/10";
 
   return (
     <span
@@ -37,7 +37,7 @@ export function StudioCard({
 }) {
   return (
     <div
-      className={`rounded-2xl border border-white/[0.08] bg-[#0e1118]/90 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.35)] backdrop-blur-md ${className}`}
+      className={`rounded-2xl border border-[#0b152a]/[0.08] bg-[#ffffff]/90 p-5 shadow-[0_20px_50px_rgba(11,21,42,0.105)] backdrop-blur-md ${className}`}
     >
       {children}
     </div>
@@ -54,14 +54,14 @@ export function MetricTile({
   hint?: string;
 }) {
   return (
-    <StudioCard className="transition-all duration-300 hover:-translate-y-0.5 hover:border-[rgba(168,85,247,0.28)] hover:shadow-[0_0_28px_rgba(168,85,247,0.12)]">
+    <StudioCard className="transition-all duration-300 hover:-translate-y-0.5 hover:border-[rgba(51,48,185,0.28)] hover:shadow-[0_0_28px_rgba(51,48,185,0.12)]">
       <p className="text-[11px] uppercase tracking-[0.16em] text-[#6b7280]">
         {label}
       </p>
-      <p className="mt-3 text-[1.65rem] font-semibold tracking-[-0.03em] text-white">
+      <p className="mt-3 text-[1.65rem] font-semibold tracking-[-0.03em] text-[var(--fg-1)]">
         {value}
       </p>
-      {hint ? <p className="mt-2 text-[13px] text-[#9b98a8]">{hint}</p> : null}
+      {hint ? <p className="mt-2 text-[13px] text-[#5a6479]">{hint}</p> : null}
     </StudioCard>
   );
 }
@@ -86,9 +86,9 @@ export function ScoreGauge({
       <svg width={size} height={size} className="-rotate-90">
         <defs>
           <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#ff2ec8" />
-            <stop offset="50%" stopColor="#a855f7" />
-            <stop offset="100%" stopColor="#6ea8ff" />
+            <stop offset="0%" stopColor="#c026d3" />
+            <stop offset="50%" stopColor="#3330b9" />
+            <stop offset="100%" stopColor="#2563eb" />
           </linearGradient>
         </defs>
         <circle
@@ -96,7 +96,7 @@ export function ScoreGauge({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="rgba(255,255,255,0.06)"
+          stroke="rgba(11,21,42,0.06)"
           strokeWidth={stroke}
         />
         <motion.circle
@@ -114,9 +114,9 @@ export function ScoreGauge({
         />
       </svg>
       <div className="-mt-[4.6rem] mb-8 text-center">
-        <p className="text-[1.35rem] font-semibold text-white">{value}</p>
+        <p className="text-[1.35rem] font-semibold text-[var(--fg-1)]">{value}</p>
       </div>
-      <p className="text-[12px] text-[#9b98a8]">{label}</p>
+      <p className="text-[12px] text-[#5a6479]">{label}</p>
     </div>
   );
 }
@@ -124,10 +124,10 @@ export function ScoreGauge({
 export function PriorityBadge({ priority }: { priority: string }) {
   const tone =
     priority === "P0"
-      ? "bg-gradient-to-r from-[#a855f7] to-[#6ea8ff] text-white"
+      ? "bg-gradient-to-r from-[#3330b9] to-[#2563eb] text-white"
       : priority === "P1"
-        ? "bg-white/[0.08] text-stone-200"
-        : "bg-transparent text-[#9b98a8] ring-1 ring-white/10";
+        ? "bg-[#0b152a]/[0.08] text-stone-800"
+        : "bg-transparent text-[#5a6479] ring-1 ring-[#0b152a]/10";
   return (
     <span className={`rounded-full px-2 py-0.5 text-[11px] ${tone}`}>
       {priority}
@@ -147,15 +147,15 @@ export function PanelTitle({
   return (
     <div className="mb-6">
       {eyebrow ? (
-        <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#a855f7]">
+        <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#3330b9]">
           {eyebrow}
         </p>
       ) : null}
-      <h3 className="text-[1.5rem] font-bold tracking-[-0.03em] text-white">
+      <h3 className="text-[1.5rem] font-bold tracking-[-0.03em] text-[var(--fg-1)]">
         {title}
       </h3>
       {description ? (
-        <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-[#9b98a8]">
+        <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-[#5a6479]">
           {description}
         </p>
       ) : null}
@@ -175,10 +175,10 @@ export function EmptyState({
   onAction?: () => void;
 }) {
   return (
-    <StudioCard className="flex flex-col items-start gap-4 border-[rgba(168,85,247,0.2)] bg-gradient-to-br from-[rgba(168,85,247,0.08)] via-[#0e1118] to-[rgba(110,168,255,0.06)] py-10">
+    <StudioCard className="flex flex-col items-start gap-4 border-[rgba(51,48,185,0.2)] bg-gradient-to-br from-[rgba(51,48,185,0.08)] via-[#ffffff] to-[rgba(37,99,235,0.06)] py-10">
       <div>
-        <h4 className="text-[1.1rem] font-semibold text-white">{title}</h4>
-        <p className="mt-2 max-w-lg text-[14px] leading-relaxed text-[#9b98a8]">
+        <h4 className="text-[1.1rem] font-semibold text-[var(--fg-1)]">{title}</h4>
+        <p className="mt-2 max-w-lg text-[14px] leading-relaxed text-[#5a6479]">
           {description}
         </p>
       </div>
@@ -186,7 +186,7 @@ export function EmptyState({
         <button
           type="button"
           onClick={onAction}
-          className="mkt-grad-btn rounded-full px-5 py-2.5 text-[13px] font-semibold text-white shadow-[0_0_24px_rgba(168,85,247,0.35)] transition-transform hover:-translate-y-0.5"
+          className="mkt-grad-btn rounded-full px-5 py-2.5 text-[13px] font-semibold text-[var(--fg-1)] shadow-[0_0_24px_rgba(51,48,185,0.35)] transition-transform hover:-translate-y-0.5"
         >
           {actionLabel}
         </button>
@@ -198,7 +198,7 @@ export function EmptyState({
 export function SkeletonBlock({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`animate-pulse rounded-2xl bg-white/[0.04] ring-1 ring-white/[0.06] ${className}`}
+      className={`animate-pulse rounded-2xl bg-[#0b152a]/[0.04] ring-1 ring-[#0b152a]/[0.06] ${className}`}
     />
   );
 }

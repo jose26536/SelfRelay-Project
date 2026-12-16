@@ -70,7 +70,7 @@ export class OutreachService {
         if(step.type==="wait"){if(!Number.isFinite(step.waitHours)||step.waitHours<1||step.waitHours>720)throw Error("invalid_wait");wait+=step.waitHours;continue;}
         const interpolate=(s:string)=>s.replace(/\{\{company\}\}/g,target.companyName).replace(/\{\{first_name\}\}/g,first);
         const subject=interpolate(step.subject.trim() || `${emailIndex?"Following up":"Introduction"} · ${target.companyName}`);
-        const body=interpolate(step.body.trim() || `Hi ${first},\n\n${emailIndex?"Following up on my introduction.":`I found ${target.companyName} in NORO's stored records.`}\n\nWould a short conversation be useful?`);
+        const body=interpolate(step.body.trim() || `Hi ${first},\n\n${emailIndex?"Following up on my introduction.":`I found ${target.companyName} in SelfRelay's stored records.`}\n\nWould a short conversation be useful?`);
         if(!subject||/[\r\n]/.test(subject)||subject.length>200||body.length>10000||/\{\{/.test(subject+body))throw Error("invalid_draft");
         if(emailIndex&&wait<1)throw Error("followup_wait_required");
         const id=randomUUID(),m:OutreachMessage={id,accountId,campaignId:c.id,contactId:target.personId,companyId:target.companyId,step:emailIndex++,waitHours:wait,subject,body,sender:r.from,recipient:target.email,target,evidence,personalizationStatus:step.body.trim()?"LIMITED":personalizationStatus,explanation:step.body.trim()?"User-authored template with sourced name/company merge fields; additional claims require user review.":"Evidence template uses only the stored person's name and company identity; no AI-generated facts or activity.",status:"DRAFT",createdAt:new Date(this.clock()).toISOString(),approvalId:null,scheduledAt:null,attempt:0,idempotencyKey:`outreach/${accountId}/${id}`,providerId:null,sendingAt:null,sentAt:null,lastError:null,unsubscribeToken:null,wireBody:null,replyAddress:null,conversationId:randomUUID()};
@@ -183,7 +183,7 @@ export class OutreachService {
       let messageId:string|null=null;
       if(observation.eventType==="CAMPAIGN_STATUS_CHANGED") {
         if(observation.campaignStatus!=="ACTIVE"&&!s.disabledCampaigns.includes(campaignId))s.disabledCampaigns.push(campaignId);
-        // ACTIVE is an observation, never permission to resume NORO's queue.
+        // ACTIVE is an observation, never permission to resume SelfRelay's queue.
       } else {
         const candidates=s.messages.filter(m=>m.accountId===accountId&&m.campaignId===campaignId&&m.recipient===observation.recipient&&(observation.sequence==null||m.step===observation.sequence-1));
         let m:OutreachMessage|undefined;

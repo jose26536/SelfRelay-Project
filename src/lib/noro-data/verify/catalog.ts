@@ -1,9 +1,9 @@
 /**
- * NORO Verify Stripe catalog mapping.
+ * SelfRelay Verify Stripe catalog mapping.
  * Price IDs are not secrets; secrets stay in STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET.
  * Never put a LIVE price into a TEST-mode Checkout Session.
  */
-export const VERIFY_PRODUCT_NAME = "NORO Verify";
+export const VERIFY_PRODUCT_NAME = "SelfRelay Verify";
 export const VERIFY_PAID_CHECKS_PER_MONTH = 50;
 export const VERIFY_MONTHLY_USD = 39;
 

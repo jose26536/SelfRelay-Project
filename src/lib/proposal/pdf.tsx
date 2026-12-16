@@ -124,11 +124,11 @@ export function ProposalPdfDocument({
   return (
     <Document
       title={proposal.title}
-      author="N0RO"
+      author="SelfRelay"
       subject={`Fixed-price proposal for ${proposal.startupName}`}
     >
       <Page size="A4" style={styles.coverPage}>
-        <Text style={styles.brand}>N0RO</Text>
+        <Text style={styles.brand}>SelfRelay</Text>
         <Text style={styles.coverTitle}>Software Proposal</Text>
         <Text style={styles.coverSubtitle}>{proposal.startupName}</Text>
         <Text style={styles.coverMeta}>{proposal.title}</Text>
@@ -157,7 +157,7 @@ export function ProposalPdfDocument({
           </View>
         ))}
         <View style={styles.footer} fixed>
-          <Text>N0RO Confidential</Text>
+          <Text>SelfRelay Confidential</Text>
           <Text
             render={({ pageNumber, totalPages }) =>
               `${pageNumber} / ${totalPages}`

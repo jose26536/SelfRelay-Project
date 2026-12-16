@@ -51,7 +51,7 @@ export function createLeadsShortlistSink(store:ListStore,owner:string,entitled:(
    const current=await store.listSavedLists(tenantId,'leads');
    const list=current.find(l=>l.items.some(i=>i.payload.missionId===c.id))??current.find(l=>l.name===name&&!l.items.length)??await store.createSavedList(tenantId,name,'leads');
    for(const [entityId,r] of rows){if(list.items.some(i=>i.entityId===entityId&&i.payload.missionId===c.id))continue;
-    await store.addSavedListItem(tenantId,list.id,{kind:'company',entityId,payload:{name:r.name,domain:r.domain,country:r.country,identityStatus:r.identityStatus,signalCount:r.signalCount,signalTypes:r.signalTypes,icpFit:r.icpFit??null,evidence:r.evidenceIds.flatMap(id=>{const e=evidence.get(id);return e?[{id:e.id,sourceUrl:e.sourceUrl,observedAt:e.observedAt,contentHash:e.contentHash,status:e.status}]:[];}),limitations:[...r.limitations,'Saved from an owner-approved N0RO mission. Storefront identity only: no contact discovered, nothing sent.'],missionId:c.id,missionIcpId:c.contract.icpId??null,source:'N0RO_MISSION_SHORTLIST'}});}
+    await store.addSavedListItem(tenantId,list.id,{kind:'company',entityId,payload:{name:r.name,domain:r.domain,country:r.country,identityStatus:r.identityStatus,signalCount:r.signalCount,signalTypes:r.signalTypes,icpFit:r.icpFit??null,evidence:r.evidenceIds.flatMap(id=>{const e=evidence.get(id);return e?[{id:e.id,sourceUrl:e.sourceUrl,observedAt:e.observedAt,contentHash:e.contentHash,status:e.status}]:[];}),limitations:[...r.limitations,'Saved from an owner-approved SelfRelay mission. Storefront identity only: no contact discovered, nothing sent.'],missionId:c.id,missionIcpId:c.contract.icpId??null,source:'N0RO_MISSION_SHORTLIST'}});}
    const stored=(await store.listSavedLists(tenantId,'leads')).find(l=>l.id===list.id);
    return {listId:list.id,listName:list.name,entityIds:rows.map(([entityId])=>entityId),verifiedIds:(stored?.items??[]).filter(i=>i.payload.missionId===c.id).map(i=>i.entityId)};
   });
@@ -93,7 +93,7 @@ export function createIdentityLinker(store:ListStore,owner:string,entitled:(tena
    for(const companyId of new Set(resolved.map(l=>l.companyId!))){
     if(current.items.some(i=>i.entityId===companyId||i.payload.companyId===companyId))continue;
     const group=resolved.filter(l=>l.companyId===companyId),sources=items.filter(i=>group.some(l=>l.entityId===i.entityId)),first=group[0];
-    await store.addSavedListItem(tenantId,list.id,{kind:'company',entityId:companyId,payload:{companyId,name:first.legalName,legalName:first.legalName,identityStatus:first.identity,identityEvidenceIds:first.identityEvidenceIds,storefronts:group.map(l=>({entityId:l.entityId,domain:l.domain,storeIds:l.storeIds})),domain:first.domain,icpFit:sources[0]?.payload.icpFit??null,evidence:sources.flatMap(i=>Array.isArray(i.payload.evidence)?i.payload.evidence:[]),limitations:['Canonical company linked from an audited Commerce resolution of the storefront domain; corporate registry not verified unless the identity says REGISTRY_VERIFIED.','No contact discovered by this link. Drafts still require a real verified contact and an approved matching ICP in N0RO Leads.'],linkedMissionId:c.id,missionIcpId:c.contract.icpId??null,source:'N0RO_MISSION_IDENTITY_LINK'}});
+    await store.addSavedListItem(tenantId,list.id,{kind:'company',entityId:companyId,payload:{companyId,name:first.legalName,legalName:first.legalName,identityStatus:first.identity,identityEvidenceIds:first.identityEvidenceIds,storefronts:group.map(l=>({entityId:l.entityId,domain:l.domain,storeIds:l.storeIds})),domain:first.domain,icpFit:sources[0]?.payload.icpFit??null,evidence:sources.flatMap(i=>Array.isArray(i.payload.evidence)?i.payload.evidence:[]),limitations:['Canonical company linked from an audited Commerce resolution of the storefront domain; corporate registry not verified unless the identity says REGISTRY_VERIFIED.','No contact discovered by this link. Drafts still require a real verified contact and an approved matching ICP in SelfRelay Leads.'],linkedMissionId:c.id,missionIcpId:c.contract.icpId??null,source:'N0RO_MISSION_IDENTITY_LINK'}});
    }
   });
   const stored=(await store.listSavedLists(tenantId,'leads')).find(l=>l.id===list.id);
@@ -111,7 +111,7 @@ export async function runtime(){
   import('../db'),import('../noro-data/store'),import('../noro-data/console-session'),import('../noro-data/launch-quota'),import('../noro-data/commerce/lead-discovery'),import('../noro-data/commerce/intelligence/leads-context'),
  ]);
  const account=await requireAccount();if(!account)throw new MissionError('authentication_required',401);if(account.killSwitch)throw new MissionError('account_disabled',403);
- // Existing N0RO account sessions represent account owners; team/seat delegation is not invented.
+ // Existing SelfRelay account sessions represent account owners; team/seat delegation is not invented.
  const actor:Actor={tenantId:account.id,role:'OWNER'},store=getStore(),ledger=mode==='PRODUCTION'?new CaseLedger(root,PRODUCTION_LEDGER_CAPS.segmentBytes,{maximumTotalBytes:PRODUCTION_LEDGER_CAPS.totalBytes}):new CaseLedger(root);
  if(mode==='PRODUCTION'&&(await launchQuotaContext(actor.tenantId,'leads')).limit===0)throw new MissionError('leads_plan_required',402);
  const runner=createSkillRunner(async(tenantId,signal)=>{

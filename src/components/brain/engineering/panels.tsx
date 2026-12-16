@@ -40,20 +40,20 @@ export function OverviewPanel({ data }: { data: EngineeringOverview }) {
         />
       </div>
       <StudioCard>
-        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
           Diff
         </p>
-        <p className="mt-2 text-[14px] text-stone-300">{current.diff.summary}</p>
+        <p className="mt-2 text-[14px] text-stone-700">{current.diff.summary}</p>
       </StudioCard>
       {current.validation.length > 0 ? (
         <StudioCard>
-          <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
             Validation
           </p>
           <ul className="mt-3 space-y-2">
             {current.validation.map((v) => (
-              <li key={v.id} className="text-[13px] text-stone-400">
-                <span className="text-stone-200">{v.severity}</span> — {v.summary}
+              <li key={v.id} className="text-[13px] text-stone-600">
+                <span className="text-stone-800">{v.severity}</span> — {v.summary}
               </li>
             ))}
           </ul>
@@ -90,8 +90,8 @@ export function CouncilPanel({
                   <Pill>{arch.status}</Pill>
                   <Pill>{`#${arch.order}`}</Pill>
                 </div>
-                <p className="mt-3 text-[15px] text-stone-50">{arch.label}</p>
-                <p className="mt-2 text-[13px] text-stone-400">{arch.role}</p>
+                <p className="mt-3 text-[15px] text-stone-950">{arch.label}</p>
+                <p className="mt-2 text-[13px] text-stone-600">{arch.role}</p>
                 <p className="mt-3 text-[12px] text-stone-500">
                   Decision: {decision?.status ?? "—"} · {decision?.id ?? "none"}
                 </p>
@@ -127,8 +127,8 @@ export function ArchitectsPanel({
                 <Pill>{arch.enabled ? "enabled" : "disabled"}</Pill>
                 <Pill>{arch.status}</Pill>
               </div>
-              <p className="mt-3 text-[15px] text-stone-50">{arch.label}</p>
-              <p className="mt-2 text-[13px] text-stone-400">{arch.role}</p>
+              <p className="mt-3 text-[15px] text-stone-950">{arch.label}</p>
+              <p className="mt-2 text-[13px] text-stone-600">{arch.role}</p>
               <Field
                 label="Dependencies"
                 value={arch.dependencies.join(", ") || "—"}
@@ -165,7 +165,7 @@ export function SessionsPanel({ data }: { data: EngineeringOverview }) {
                   : ""}
               </p>
               {data.current?.id === row.id ? (
-                <p className="mt-2 text-[12px] text-stone-400">
+                <p className="mt-2 text-[12px] text-stone-600">
                   Domain Model v{data.current.domainModelVersion} · Package{" "}
                   {data.current.domainModelPackageId}
                 </p>
@@ -199,7 +199,7 @@ export function DecisionGraphPanel({
               <Pill>{d.architect}</Pill>
               <Pill>{d.status}</Pill>
             </div>
-            <p className="mt-3 text-[13px] text-stone-300">{d.reason}</p>
+            <p className="mt-3 text-[13px] text-stone-700">{d.reason}</p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <Field
                 label="Dependencies"
@@ -237,7 +237,7 @@ export function DependenciesPanel({
           {current.dependencyGraph.map((edge) => (
             <StudioCard key={edge.id}>
               <Pill>{edge.id}</Pill>
-              <p className="mt-3 text-[14px] text-stone-100">
+              <p className="mt-3 text-[14px] text-stone-900">
                 {edge.fromArchitect} → {edge.toArchitect}
               </p>
             </StudioCard>
@@ -262,15 +262,15 @@ export function WorkflowPanel({
         description="Draft → Review → Approved → Superseded → Archived. Invalid transitions are rejected."
       />
       <StudioCard>
-        <p className="text-[13px] text-stone-300">
+        <p className="text-[13px] text-stone-700">
           Current session status:{" "}
-          <span className="text-stone-50">{current.status}</span>
+          <span className="text-stone-950">{current.status}</span>
         </p>
       </StudioCard>
       <div className="space-y-2">
         {current.workflow.allowedTransitions.map((t) => (
           <StudioCard key={`${t.from}-${t.to}`}>
-            <p className="text-[13px] text-stone-300">
+            <p className="text-[13px] text-stone-700">
               {t.from} → {t.to}
             </p>
           </StudioCard>
@@ -303,7 +303,7 @@ export function ConflictsPanel({
                 <Pill>{c.severity}</Pill>
                 <Pill>{c.type.replace(/_/g, " ")}</Pill>
               </div>
-              <p className="mt-3 text-[14px] text-stone-100">{c.summary}</p>
+              <p className="mt-3 text-[14px] text-stone-900">{c.summary}</p>
             </StudioCard>
           ))}
         </div>
@@ -323,7 +323,7 @@ export function ConflictsPanel({
                 <Pill>{a.status}</Pill>
                 <Pill>{a.id}</Pill>
               </div>
-              <p className="mt-3 text-[14px] text-stone-100">{a.reason}</p>
+              <p className="mt-3 text-[14px] text-stone-900">{a.reason}</p>
               <p className="mt-2 text-[12px] text-stone-500">
                 {a.decisionA} ↔ {a.decisionB}
               </p>
@@ -362,13 +362,13 @@ export function ReviewsPanel({
             value={comment}
             onChange={(e) => onCommentChange(e.target.value)}
             placeholder="Add a review comment…"
-            className="flex-1 rounded-xl bg-white/[0.04] px-3 py-2 text-[13px] text-stone-100 outline-none ring-1 ring-white/10"
+            className="flex-1 rounded-xl bg-[#0b152a]/[0.04] px-3 py-2 text-[13px] text-stone-900 outline-none ring-1 ring-[#0b152a]/10"
           />
           <button
             type="button"
             disabled={busy || !comment.trim()}
             onClick={onPostComment}
-            className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+            className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
           >
             Post
           </button>
@@ -381,8 +381,8 @@ export function ReviewsPanel({
               <Pill>{c.kind.replace(/_/g, " ")}</Pill>
               <Pill>{c.targetType}</Pill>
             </div>
-            <p className="mt-3 text-[13px] text-stone-300">{c.body}</p>
-            <p className="mt-2 text-[11px] text-stone-600">
+            <p className="mt-3 text-[13px] text-stone-700">{c.body}</p>
+            <p className="mt-2 text-[11px] text-stone-400">
               {new Date(c.createdAt).toLocaleString()}
             </p>
           </StudioCard>
@@ -416,13 +416,13 @@ export function HistoryPanel({ data }: { data: EngineeringOverview }) {
       </div>
       {current ? (
         <StudioCard>
-          <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
             Event log
           </p>
           <ul className="mt-3 space-y-2">
             {[...current.history].reverse().map((evt) => (
-              <li key={evt.id} className="text-[13px] text-stone-400">
-                <span className="text-stone-200">{evt.action}</span> — {evt.note}
+              <li key={evt.id} className="text-[13px] text-stone-600">
+                <span className="text-stone-800">{evt.action}</span> — {evt.note}
               </li>
             ))}
           </ul>
@@ -452,8 +452,8 @@ export function AuditPanel({
               <Pill>{entry.action}</Pill>
               <Pill>{entry.targetType}</Pill>
             </div>
-            <p className="mt-3 text-[13px] text-stone-300">{entry.note}</p>
-            <p className="mt-2 text-[11px] text-stone-600">
+            <p className="mt-3 text-[13px] text-stone-700">{entry.note}</p>
+            <p className="mt-2 text-[11px] text-stone-400">
               {entry.actor} · {new Date(entry.createdAt).toLocaleString()}
             </p>
           </StudioCard>
@@ -492,7 +492,7 @@ export function ExportPanel({
       <button
         type="button"
         onClick={download}
-        className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+        className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
       >
         Export session JSON
       </button>
@@ -511,17 +511,17 @@ function Empty() {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="mt-3">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
         {label}
       </p>
-      <p className="mt-1 text-[13px] text-stone-300">{value}</p>
+      <p className="mt-1 text-[13px] text-stone-700">{value}</p>
     </div>
   );
 }
 
 function Pill({ children }: { children: string }) {
   return (
-    <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-300 ring-1 ring-white/10">
+    <span className="rounded-full bg-[#0b152a]/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-700 ring-1 ring-[#0b152a]/10">
       {children}
     </span>
   );

@@ -1,7 +1,7 @@
 /**
  * Customer-funded premium enrichment.
  * Paid Apollo/Coresignal calls happen only after reserve succeeds.
- * Provider failure refunds the hold. No NORO-funded bulk enrichment.
+ * Provider failure refunds the hold. No SelfRelay-funded bulk enrichment.
  */
 import {
   assertCustomerCanFund,
@@ -168,7 +168,7 @@ export async function runPremiumEnrichment(opts: {
       code: "insufficient_credits",
       payment_required: true,
       message:
-        "PAYMENT_REQUIRED. Prepaid NORO balance cannot cover this acquisition. The paid provider was not called. NORO does not finance upstream usage.",
+        "PAYMENT_REQUIRED. Prepaid SelfRelay balance cannot cover this acquisition. The paid provider was not called. SelfRelay does not finance upstream usage.",
       estimate,
     };
   }

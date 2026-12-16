@@ -11,7 +11,7 @@ test('Commerce is additive: existing product navigation and compatibility routes
 });
 test('history and signals reads inherit account isolation and no-store authentication',async()=>{
   const calls:string[]=[];const deps:CommerceDependencies={authenticate:async()=> 'verified-account',rateLimit:async()=>false,provider:{crawl:async()=>{throw new Error('Must not collect');}},repository:{ingest:async()=>{throw new Error('Must not write');},query:async(account)=>{calls.push(account);return[];}}};
-  for(const path of [['observations','product'],['signals']]){const response=await commerceHttp(new Request('https://n0ro.com/api?accountId=foreign'),path,deps);assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'private, no-store');}
+  for(const path of [['observations','product'],['signals']]){const response=await commerceHttp(new Request('https://selfrelay.com/api?accountId=foreign'),path,deps);assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'private, no-store');}
   assert.deepEqual(calls,['verified-account','verified-account']);
 });
 test('Commerce worker and pipelines have no sending, activation, billing or paid-provider execution path',async()=>{

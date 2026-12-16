@@ -50,12 +50,12 @@ const UNAVAILABLE_COPY: Record<string, string> = {
   no_evidence: "No stored evidence was found, so no AI analysis was attempted.",
   ai_daily_limit: "The daily AI analysis limit was reached. The evidence summary above is still accurate.",
   ai_provider_error: "The AI provider failed. The evidence summary above is still accurate; nothing was invented.",
-  intelligence_plan_required: "AI analysis uses your N0RO Intelligence allowance. Start the Intelligence trial or upgrade to add it. Nothing was charged.",
+  intelligence_plan_required: "AI analysis uses your SelfRelay Intelligence allowance. Start the Intelligence trial or upgrade to add it. Nothing was charged.",
   ai_output_rejected: "The AI response could not be grounded in the cited evidence, so it was discarded.",
 };
 
 function Layer({ tone, kicker, children }: { tone: "fact" | "ai" | "warn" | "muted"; kicker: string; children: React.ReactNode }) {
-  const color = tone === "fact" ? "#2BD982" : tone === "ai" ? "#9A82FF" : tone === "warn" ? "#F5B942" : "var(--fg-4)";
+  const color = tone === "fact" ? "#15803d" : tone === "ai" ? "#3f3bc8" : tone === "warn" ? "#b7791f" : "var(--fg-4)";
   return (
     <div className="rounded-xl border border-[var(--line-1)] bg-[var(--ink-1)] p-4 sm:p-5" style={{ boxShadow: `inset 2px 0 0 ${color}` }}>
       <p className="n-mono flex items-center gap-2 text-[12px] uppercase tracking-[0.12em]" style={{ color }}>
@@ -101,7 +101,7 @@ export function AiAnalysisPanel({ analysis, facts }: { analysis: AiAnalysisView;
       {analysis.limitations.length ? (
         <div className="mt-3">
           <p className="n-eyebrow">Limitations</p>
-          <p className="mt-1 text-[13px] text-[#f3d79b]">{analysis.limitations.join(" · ")}</p>
+          <p className="mt-1 text-[13px] text-[#7a4f0a]">{analysis.limitations.join(" · ")}</p>
         </div>
       ) : null}
       {facts?.length ? <p className="n-small mt-3">{facts.length} fact{facts.length === 1 ? "" : "s"} available for citation.</p> : null}
@@ -197,7 +197,7 @@ export function NoroAi({
           </button>
         </div>
         <p className="n-small mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span>Searches the stored N0RO graph. Empty stays empty — no invented companies, contacts or metrics.</span>
+          <span>Searches the stored SelfRelay graph. Empty stays empty — no invented companies, contacts or metrics.</span>
           <span className="hidden sm:inline">
             <span className="n-kbd">Enter</span> to run · <span className="n-kbd">Shift</span>+<span className="n-kbd">Enter</span> new line
           </span>
@@ -254,13 +254,13 @@ export function NoroAi({
             </Layer>
             {result.uncertainty ? (
               <Layer tone="warn" kicker="Unknown / uncertainty">
-                <p className="text-[13px] leading-relaxed text-[#f3d79b]">{result.uncertainty}</p>
+                <p className="text-[13px] leading-relaxed text-[#7a4f0a]">{result.uncertainty}</p>
               </Layer>
             ) : null}
             {result.analysis ? <AiAnalysisPanel analysis={result.analysis} facts={result.evidenceFacts} /> : null}
           </div>
 
-          {result.inventedRows ? <p className="n-notice n-notice--error">N0RO will not invent rows.</p> : null}
+          {result.inventedRows ? <p className="n-notice n-notice--error">SelfRelay will not invent rows.</p> : null}
           {result.people?.premiumRequired ? <p className="n-notice">{result.people.note}</p> : null}
 
           {hits.length === 0 ? (
@@ -292,7 +292,7 @@ export function NoroAi({
                   </li>
                 ))}
               </ol>
-              {result.brain.errors.length ? <p className="mt-2 text-[12px] text-[#f3d79b]">Evidence gaps: {result.brain.errors.map((e) => e.code).join(" · ")}</p> : null}
+              {result.brain.errors.length ? <p className="mt-2 text-[12px] text-[#7a4f0a]">Evidence gaps: {result.brain.errors.map((e) => e.code).join(" · ")}</p> : null}
             </details>
           ) : null}
         </div>
@@ -346,7 +346,7 @@ function HitDetail({ hit }: { hit: Hit }) {
       </div>
       <div>
         <p className="n-eyebrow">Uncertainty</p>
-        <p className="mt-2 text-[13px] text-[#f3d79b]">
+        <p className="mt-2 text-[13px] text-[#7a4f0a]">
           {hit.uncertainty?.length ? hit.uncertainty.join(" · ") : "No issues recorded; absence of a recorded conflict does not prove agreement."}
         </p>
       </div>

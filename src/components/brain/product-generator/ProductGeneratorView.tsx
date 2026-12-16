@@ -96,7 +96,7 @@ export const ProductGeneratorView = memo(function ProductGeneratorView({
 
   if (!data) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-400">
+      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-600">
         {error ?? "Product Generator unavailable."}
       </div>
     );
@@ -106,7 +106,7 @@ export const ProductGeneratorView = memo(function ProductGeneratorView({
   const session = data.current;
 
   return (
-    <div className="relative min-h-dvh bg-[#070707] text-stone-50">
+    <div className="relative min-h-dvh bg-[#f6f7fb] text-stone-950">
       <div className="pointer-events-none absolute inset-0 bg-atmosphere-subtle" />
       <div className="relative z-10 mx-auto max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
@@ -127,7 +127,7 @@ export const ProductGeneratorView = memo(function ProductGeneratorView({
               type="button"
               disabled={busy || !planReady}
               onClick={() => void run(() => openProductGeneratorSession(projectId))}
-              className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+              className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
             >
               {session ? "Rebuild kernel" : "Open kernel"}
             </button>
@@ -137,7 +137,7 @@ export const ProductGeneratorView = memo(function ProductGeneratorView({
               onClick={() =>
                 void run(() => executeProductGenerator(session!.id))
               }
-              className="rounded-full bg-stone-100 px-4 py-2 text-[13px] font-medium text-stone-950 disabled:opacity-40"
+              className="rounded-full bg-stone-900 px-4 py-2 text-[13px] font-medium text-stone-50 disabled:opacity-40"
             >
               Execute
             </button>
@@ -145,7 +145,7 @@ export const ProductGeneratorView = memo(function ProductGeneratorView({
               type="button"
               disabled={busy || !session}
               onClick={() => void run(() => retryProductGenerator(session!.id))}
-              className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+              className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
             >
               Retry
             </button>
@@ -155,7 +155,7 @@ export const ProductGeneratorView = memo(function ProductGeneratorView({
               onClick={() =>
                 void run(() => resumeProductGenerator(session!.id))
               }
-              className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+              className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
             >
               Resume
             </button>
@@ -165,7 +165,7 @@ export const ProductGeneratorView = memo(function ProductGeneratorView({
               onClick={() =>
                 void run(() => rollbackProductGenerator(session!.id))
               }
-              className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+              className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
             >
               Rollback
             </button>
@@ -173,7 +173,7 @@ export const ProductGeneratorView = memo(function ProductGeneratorView({
               type="button"
               disabled={busy || !session}
               onClick={() => void run(() => abortProductGenerator(session!.id))}
-              className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+              className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
             >
               Abort
             </button>
@@ -181,13 +181,13 @@ export const ProductGeneratorView = memo(function ProductGeneratorView({
         </div>
 
         {!planReady ? (
-          <div className="mb-6 rounded-2xl bg-amber-500/10 px-4 py-3 text-[13px] text-amber-100 ring-1 ring-amber-500/20">
+          <div className="mb-6 rounded-2xl bg-amber-500/10 px-4 py-3 text-[13px] text-amber-900 ring-1 ring-amber-500/20">
             Approve a Build Plan before opening the Product Generator kernel.
           </div>
         ) : null}
 
         {error ? (
-          <div className="mb-6 rounded-2xl bg-red-500/10 px-4 py-3 text-[13px] text-red-200 ring-1 ring-red-500/20">
+          <div className="mb-6 rounded-2xl bg-red-500/10 px-4 py-3 text-[13px] text-red-800 ring-1 ring-red-500/20">
             {error}
           </div>
         ) : null}
@@ -200,8 +200,8 @@ export const ProductGeneratorView = memo(function ProductGeneratorView({
               onClick={() => setTab(item.id)}
               className={`rounded-full px-3.5 py-1.5 text-[12px] transition ${
                 tab === item.id
-                  ? "bg-white/[0.08] text-stone-50"
-                  : "text-stone-400 hover:text-stone-200"
+                  ? "bg-[#0b152a]/[0.08] text-stone-950"
+                  : "text-stone-600 hover:text-stone-800"
               }`}
             >
               {item.label}
@@ -307,8 +307,8 @@ function Graph({ session }: { session: ProductGenerationSessionPayload }) {
     <div className="space-y-3">
       {session.executionGraph.nodes.map((n) => (
         <StudioCard key={n.id}>
-          <p className="text-[15px] text-stone-50">{n.id}</p>
-          <p className="mt-2 text-[13px] text-stone-400">
+          <p className="text-[15px] text-stone-950">{n.id}</p>
+          <p className="mt-2 text-[13px] text-stone-600">
             depends on: {n.dependsOn.join(", ") || "—"}
           </p>
         </StudioCard>
@@ -330,7 +330,7 @@ function Generators({ session }: { session: ProductGenerationSessionPayload }) {
               <Pill>{state?.status ?? "pending"}</Pill>
               <Pill>{`v${g.version}`}</Pill>
             </div>
-            <p className="mt-3 text-[14px] text-stone-100">{g.label}</p>
+            <p className="mt-3 text-[14px] text-stone-900">{g.label}</p>
             <p className="mt-2 text-[12px] text-stone-500">
               deps: {g.dependencies.join(", ") || "—"}
             </p>
@@ -358,7 +358,7 @@ function Artifacts({ session }: { session: ProductGenerationSessionPayload }) {
             <Pill>{a.generatorId}</Pill>
             <Pill>{a.status}</Pill>
           </div>
-          <p className="mt-3 text-[13px] text-stone-300">{a.id}</p>
+          <p className="mt-3 text-[13px] text-stone-700">{a.id}</p>
           <p className="mt-1 text-[12px] text-stone-500">
             checksum {a.checksum} · {a.payloadRef}
           </p>
@@ -384,7 +384,7 @@ function Progress({ session }: { session: ProductGenerationSessionPayload }) {
           value={String(p.estimatedRemainingMs)}
         />
       </div>
-      <p className="mt-4 text-[13px] text-stone-400">
+      <p className="mt-4 text-[13px] text-stone-600">
         Completed {p.completedCount} / {p.totalCount}
       </p>
     </StudioCard>
@@ -406,8 +406,8 @@ function Dependencies({
       </StudioCard>
       {session.executionGraph.parallelGroups.map((g) => (
         <StudioCard key={g.id}>
-          <p className="text-[15px] text-stone-50">{g.id}</p>
-          <p className="mt-2 text-[13px] text-stone-400">
+          <p className="text-[15px] text-stone-950">{g.id}</p>
+          <p className="mt-2 text-[13px] text-stone-600">
             {g.generators.join(", ")}
           </p>
         </StudioCard>
@@ -432,7 +432,7 @@ function Validation({
             <Pill>{v.severity}</Pill>
             <Pill>{v.type.replace(/_/g, " ")}</Pill>
           </div>
-          <p className="mt-3 text-[14px] text-stone-100">{v.summary}</p>
+          <p className="mt-3 text-[14px] text-stone-900">{v.summary}</p>
         </StudioCard>
       ))}
     </div>
@@ -457,8 +457,8 @@ function History({
       <StudioCard>
         <ul className="space-y-2">
           {[...session.history].reverse().map((h) => (
-            <li key={h.id} className="text-[13px] text-stone-400">
-              <span className="text-stone-200">{h.action}</span> — {h.note}
+            <li key={h.id} className="text-[13px] text-stone-600">
+              <span className="text-stone-800">{h.action}</span> — {h.note}
             </li>
           ))}
         </ul>
@@ -468,13 +468,13 @@ function History({
           value={comment}
           onChange={(e) => onCommentChange(e.target.value)}
           placeholder="Add a comment"
-          className="min-w-[240px] flex-1 rounded-full bg-white/[0.04] px-4 py-2 text-[13px] text-stone-200 ring-1 ring-white/10 outline-none"
+          className="min-w-[240px] flex-1 rounded-full bg-[#0b152a]/[0.04] px-4 py-2 text-[13px] text-stone-800 ring-1 ring-[#0b152a]/10 outline-none"
         />
         <button
           type="button"
           disabled={busy || !comment.trim()}
           onClick={onComment}
-          className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+          className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
         >
           Comment
         </button>
@@ -497,7 +497,7 @@ function Audit({ session }: { session: ProductGenerationSessionPayload }) {
             {a.durationMs != null ? ` · ${a.durationMs}ms` : ""}
           </p>
           {a.errors.length ? (
-            <p className="mt-2 text-[13px] text-red-200">
+            <p className="mt-2 text-[13px] text-red-800">
               {a.errors.join("; ")}
             </p>
           ) : null}
@@ -523,7 +523,7 @@ function Export({ session }: { session: ProductGenerationSessionPayload }) {
     <button
       type="button"
       onClick={download}
-      className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+      className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
     >
       Export kernel session JSON
     </button>
@@ -533,17 +533,17 @@ function Export({ session }: { session: ProductGenerationSessionPayload }) {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="mt-3 first:mt-0">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
         {label}
       </p>
-      <p className="mt-1 text-[13px] text-stone-300">{value}</p>
+      <p className="mt-1 text-[13px] text-stone-700">{value}</p>
     </div>
   );
 }
 
 function Pill({ children }: { children: string }) {
   return (
-    <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-300 ring-1 ring-white/10">
+    <span className="rounded-full bg-[#0b152a]/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-700 ring-1 ring-[#0b152a]/10">
       {children}
     </span>
   );

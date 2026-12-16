@@ -9,7 +9,7 @@ export function BehaviorBeacon() {
     let source: Record<string,string> = {};
     const params = new URLSearchParams(window.location.search);
     for (const key of ["utm_source", "utm_medium", "utm_campaign"]) { const value = params.get(key); if (value) source[key] = value; }
-    try { const ref = new URL(document.referrer); if (!["n0ro.com", "www.n0ro.com", location.hostname].includes(ref.hostname)) source.referrerHost = ref.hostname; } catch { /* No referrer available. */ }
+    try { const ref = new URL(document.referrer); if (!["selfrelay.com", "www.selfrelay.com", location.hostname].includes(ref.hostname)) source.referrerHost = ref.hostname; } catch { /* No referrer available. */ }
     let chain = Promise.resolve();
     function send(events: Record<string,unknown>[]) {
       // Serialize initial page + clicks so parallel responses cannot issue competing identities.

@@ -15,7 +15,7 @@ export const ABSOLUTE_MINIMUM_MARGIN_PCT = 50;
 export const NORO_PRODUCTS = [
   {
     id: "api" as const,
-    name: "NORO API",
+    name: "SelfRelay API",
     tagline: "One API for company data, history, signals, enrichment and intelligence.",
     customer: "Developers, AI agents, applications",
     job: "API key → documentation → playground → request → response → usage.",
@@ -25,7 +25,7 @@ export const NORO_PRODUCTS = [
   },
   {
     id: "leads" as const,
-    name: "NORO Leads",
+    name: "SelfRelay Leads",
     tagline: "Find the right companies and people, then turn data into conversations.",
     customer: "Sales, growth, founders, agencies, recruiters",
     job: "Discover → enrich → verify → list → cold email → inbox → pipeline.",
@@ -35,7 +35,7 @@ export const NORO_PRODUCTS = [
   },
   {
     id: "intelligence" as const,
-    name: "NORO Intelligence",
+    name: "SelfRelay Intelligence",
     tagline: "Ask, research and monitor companies and markets on the historical graph.",
     customer: "Founders, analysts, investors, strategy and research teams",
     job: "Ask AI → research → company intelligence → signals → changes → watchlists.",
@@ -63,7 +63,7 @@ export function productFromPath(pathname: string): NoroProductId | null {
 }
 
 /**
- * customerPrice = max(configured NORO price, providerCost / (1 - minMargin))
+ * customerPrice = max(configured SelfRelay price, providerCost / (1 - minMargin))
  * 50% is a floor, not a ceiling. Value prices may be higher.
  */
 export function quoteCustomerPrice(opts: {
@@ -98,7 +98,7 @@ export function quoteCustomerPrice(opts: {
     grossMarginPercent,
     belowFloor: (grossMarginPercent ?? 0) + 1e-12 < ABSOLUTE_MINIMUM_MARGIN_PCT / 100,
     kind: "ASSUMPTION" as const,
-    note: "50% is the absolute floor. Configured NORO price may be higher. Not market-validated WTP.",
+    note: "50% is the absolute floor. Configured SelfRelay price may be higher. Not market-validated WTP.",
   };
 }
 
@@ -148,7 +148,7 @@ export const INTELLIGENCE_PLANS = [
     team: false,
     apiAllowance: true,
     kind: "ASSUMPTION" as const,
-    note: "Aligned to live NORO Intelligence list price ($39/mo).",
+    note: "Aligned to live SelfRelay Intelligence list price ($39/mo).",
   },
   {
     id: "business" as const,

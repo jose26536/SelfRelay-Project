@@ -1,6 +1,6 @@
 import type { NoroProductId } from "./types";
 
-export const NORO_AI_NAME = "NORO AI";
+export const NORO_AI_NAME = "SelfRelay AI";
 
 export type ProductNavItem = {
   href: string;
@@ -15,7 +15,7 @@ export const PRODUCT_ROUTE_MAP = {
     title: "Developer Intelligence API",
     subtitle: "Production endpoints. One key. Full provenance on every response.",
     accent: "#2E7FFF",
-    name: "NORO API",
+    name: "SelfRelay API",
     audience: "Developers, AI agents, applications",
     value: "Verified company data through one API, with evidence, provenance and confidence.",
     href: "/data/api",
@@ -34,8 +34,8 @@ export const PRODUCT_ROUTE_MAP = {
     shortName: "Leads",
     title: "Qualified B2B Prospects",
     subtitle: "Evidence-backed matches. Qualification before outreach — never spam.",
-    accent: "#00D9FF",
-    name: "NORO Leads",
+    accent: "#008F7A",
+    name: "SelfRelay Leads",
     audience: "Sales, growth, founders, agencies, recruiters",
     value: "Find companies that match your ICP and see exactly why they qualify.",
     href: "/data/leads",
@@ -55,7 +55,7 @@ export const PRODUCT_ROUTE_MAP = {
     title: "AI Research Command",
     subtitle: "Ask the graph. Grounded answers with sources — never invented rows.",
     accent: "#7C5CFF",
-    name: "NORO Intelligence",
+    name: "SelfRelay Intelligence",
     audience: "Founders, analysts, investors, strategy and research teams",
     value: "Ask a company question. Get the answer with the evidence attached.",
     href: "/data/intelligence",
@@ -139,10 +139,10 @@ export function groundedAiSummary(opts: {
   inventedRows: boolean;
 }): string {
   if (opts.inventedRows) {
-    return "NORO AI refused to answer because results would not be backed by stored evidence.";
+    return "SelfRelay AI refused to answer because results would not be backed by stored evidence.";
   }
   if (opts.matched === 0) {
-    return `No stored companies matched “${opts.query}” in the NORO graph (${opts.searched.toLocaleString()} canonical records searched). Empty means empty.`;
+    return `No stored companies matched “${opts.query}” in the SelfRelay graph (${opts.searched.toLocaleString()} canonical records searched). Empty means empty.`;
   }
   const shown = opts.names.slice(0, 5);
   const extra = opts.matched > shown.length ? ` and ${opts.matched - shown.length} more` : "";
@@ -152,5 +152,5 @@ export function groundedAiSummary(opts: {
       : opts.product === "api"
         ? "records you can request"
         : "company records";
-  return `From the owned NORO graph, ${opts.matched.toLocaleString()} ${verb} match this request: ${shown.join(", ")}${extra}. Every card below is a stored canonical company.`;
+  return `From the owned SelfRelay graph, ${opts.matched.toLocaleString()} ${verb} match this request: ${shown.join(", ")}${extra}. Every card below is a stored canonical company.`;
 }

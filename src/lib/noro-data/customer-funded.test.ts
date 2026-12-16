@@ -116,7 +116,7 @@ describe("ProviderCostRouter", () => {
     );
   });
 
-  it("STORE_HIT zeros provider COGS while keeping the NORO selling price", () => {
+  it("STORE_HIT zeros provider COGS while keeping the SelfRelay selling price", () => {
     const paid = quoteForRoute({
       route: "PAID_UPSTREAM_CUSTOMER_FUNDED",
       catalogCredits: 28,
@@ -181,7 +181,7 @@ describe("ProviderCostRouter", () => {
   });
 });
 
-describe("HARD SAFETY: insufficient NORO credits never call a paid provider", () => {
+describe("HARD SAFETY: insufficient SelfRelay credits never call a paid provider", () => {
   it("returns PAYMENT_REQUIRED / INSUFFICIENT_CREDITS and fetchCount stays 0", async () => {
     const store = createMemoryStore();
     const account = await store.createAccount("broke@example.com");
@@ -252,7 +252,7 @@ describe("HARD SAFETY: insufficient NORO credits never call a paid provider", ()
   });
 });
 
-describe("NORO Store is a reusable data asset, not a per-customer proxy", () => {
+describe("SelfRelay Store is a reusable data asset, not a per-customer proxy", () => {
   it("100 customers requesting already-stored reusable data cause one upstream call", async () => {
     const store = createMemoryStore();
     const counter = { n: 0 };

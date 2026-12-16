@@ -5,7 +5,7 @@ type Props = {
   showWord?: boolean;
 };
 
-/** Official NORO mark — transparent PNG, clipped to `size` so the 1024px asset cannot paint over the sidebar. */
+/** Official SelfRelay mark — transparent PNG, clipped to `size` so the 1024px asset cannot paint over the sidebar. */
 export function NoroLogoMark({
   size = 32,
   className = "",
@@ -22,7 +22,7 @@ export function NoroLogoMark({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/nor3.png"
+        src="/selfrelay-mark.png"
         alt=""
         width={size}
         height={size}
@@ -42,8 +42,8 @@ export function NoroWordmark({
     <span className={`inline-flex items-center gap-2.5 bg-transparent ${className}`}>
       <NoroLogoMark size={size} />
       {showWord ? (
-        <span className="text-[15px] font-bold tracking-[-0.03em] text-[#F8F9FB]">
-          NORO
+        <span className="text-[15px] font-bold tracking-[-0.03em] text-[#0B152A]">
+          SelfRelay
         </span>
       ) : null}
     </span>

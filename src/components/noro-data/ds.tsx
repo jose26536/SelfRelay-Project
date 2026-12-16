@@ -55,12 +55,12 @@ export function DataPanel({
 export function SourceBadge({ status }: { status: string }) {
   const tone =
     status === "GREEN"
-      ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200"
+      ? "border-emerald-600/30 bg-emerald-400/10 text-emerald-800"
       : status === "YELLOW"
-        ? "border-amber-400/30 bg-amber-400/10 text-amber-200"
+        ? "border-amber-600/30 bg-amber-400/10 text-amber-800"
         : status === "RED" || status === "UNKNOWN"
-          ? "border-rose-400/30 bg-rose-400/10 text-rose-200"
-          : "border-white/10 text-[var(--fg-3)]";
+          ? "border-rose-600/30 bg-rose-400/10 text-rose-800"
+          : "border-[#0b152a]/10 text-[var(--fg-3)]";
   return (
     <span className={ndCls("inline-flex rounded-full border px-2 py-0.5 text-[12px] font-semibold uppercase tracking-[0.12em]", tone)}>
       {status}
@@ -71,7 +71,7 @@ export function SourceBadge({ status }: { status: string }) {
 export function ConfidenceBadge({ value }: { value: number | null | undefined }) {
   if (value == null || Number.isNaN(value)) return null;
   const pct = value <= 1 ? Math.round(value * 100) : Math.round(value);
-  const tone = pct >= 70 ? "text-emerald-200" : pct >= 40 ? "text-amber-200" : "text-[var(--fg-3)]";
+  const tone = pct >= 70 ? "text-emerald-800" : pct >= 40 ? "text-amber-800" : "text-[var(--fg-3)]";
   return <span className={ndCls("font-mono text-[12px] font-semibold tabular-nums", tone)}>{pct}%</span>;
 }
 
@@ -107,10 +107,10 @@ export function CompanyRow({
     <button
       type="button"
       onClick={onOpen}
-      className="grid w-full grid-cols-1 gap-2 rounded-lg border border-transparent px-3 py-2.5 text-left hover:border-[var(--line-2)] hover:bg-white/[0.03] sm:grid-cols-[1.4fr_0.8fr_0.7fr_0.5fr_0.4fr]"
+      className="grid w-full grid-cols-1 gap-2 rounded-lg border border-transparent px-3 py-2.5 text-left hover:border-[var(--line-2)] hover:bg-[#0b152a]/[0.03] sm:grid-cols-[1.4fr_0.8fr_0.7fr_0.5fr_0.4fr]"
     >
       <span>
-        <span className="block text-[13px] font-semibold text-white">{name}</span>
+        <span className="block text-[13px] font-semibold text-[var(--fg-1)]">{name}</span>
         <span className="mt-0.5 block font-mono text-[12px] text-[var(--fg-4)]">{id}</span>
       </span>
       <span className="text-[12px] text-[var(--fg-2)]">{domain || "—"}</span>
@@ -137,9 +137,9 @@ export function SignalRow({
   detail?: string;
 }) {
   return (
-    <div className="flex items-start justify-between gap-3 border-b border-white/[0.04] py-2.5 last:border-0">
+    <div className="flex items-start justify-between gap-3 border-b border-[#0b152a]/[0.04] py-2.5 last:border-0">
       <div className="min-w-0">
-        <p className="truncate text-[13px] font-medium text-white">{name}</p>
+        <p className="truncate text-[13px] font-medium text-[var(--fg-1)]">{name}</p>
         <p className="mt-0.5 text-[12px] text-[var(--fg-3)]">
           {kind}
           {detail ? ` · ${detail}` : ""}
@@ -160,14 +160,14 @@ export function GraphPanel({
   if (!edges.length) {
     return (
       <p className="text-[13px] text-[var(--fg-3)]">
-        No graph edges from stored fields. N0RO does not invent relationships.
+        No graph edges from stored fields. SelfRelay does not invent relationships.
       </p>
     );
   }
   return (
     <div className="n-dots-bg relative overflow-hidden rounded-xl border border-[var(--line-1)] bg-[var(--ink-1)] px-4 py-8">
       <div className="flex flex-col items-center gap-5">
-        <div className="rounded-full border border-[#7C5CFF]/50 bg-[#7C5CFF]/15 px-4 py-2 text-[13px] font-semibold text-white">
+        <div className="rounded-full border border-[#3330b9]/50 bg-[#3330b9]/15 px-4 py-2 text-[13px] font-semibold text-white">
           {center}
         </div>
         <div className="flex flex-wrap justify-center gap-2">
@@ -177,7 +177,7 @@ export function GraphPanel({
               className="rounded-lg border border-[var(--line-2)] bg-[var(--ink-2)] px-3 py-2 text-center"
             >
               <p className="text-[12px] uppercase tracking-[0.14em] text-[var(--fg-4)]">{edge.rel}</p>
-              <p className="mt-1 text-[12px] text-white">{edge.label}</p>
+              <p className="mt-1 text-[12px] text-[var(--fg-1)]">{edge.label}</p>
             </div>
           ))}
         </div>
@@ -250,7 +250,7 @@ export function EmptyState({
 
 export function CreditIndicator({ credits }: { credits: number }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 px-3 py-1 text-[12px] text-[var(--fg-2)]">
+    <span className="inline-flex items-center gap-2 rounded-full border border-[#0b152a]/10 bg-[#0b152a]/[0.04] px-3 py-1 text-[12px] text-[var(--fg-2)]">
       <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
       {credits.toLocaleString()} credits
     </span>
@@ -276,12 +276,12 @@ export function DistributionBars({ rows }: { rows: Array<{ key: string; count: n
       {rows.map((row) => (
         <li key={row.key}>
           <div className="flex items-center justify-between text-[12px]">
-            <span className="text-white">{row.key}</span>
+            <span className="text-[var(--fg-1)]">{row.key}</span>
             <span className="font-mono tabular-nums text-[var(--fg-3)]">{row.count.toLocaleString()}</span>
           </div>
-          <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/5">
+          <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#0b152a]/5">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#00D9FF]"
+              className="h-full rounded-full bg-gradient-to-r from-[#3330b9] to-[#009c85]"
               style={{ width: `${Math.max(4, (row.count / max) * 100)}%` }}
             />
           </div>

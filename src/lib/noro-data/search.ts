@@ -141,12 +141,12 @@ export async function runUniversalSearch(opts: {
       auto,
       results: deduped,
       unavailable,
-      note: "Universal NORO search. Store-first. Blocked networks are listed, not fabricated.",
+      note: "Universal SelfRelay search. Store-first. Blocked networks are listed, not fabricated.",
     }),
     providerId: "noro-store",
     cached: !anyRefresh && deduped.length > 0,
     origin: "SEARCH",
-    source: "NORO Data Store",
+    source: "SelfRelay Data Store",
   };
 }
 

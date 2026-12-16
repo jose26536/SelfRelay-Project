@@ -181,7 +181,7 @@ function buildReviews(
       ],
       recommendations: [
         "Never commit secrets",
-        "Respect protected N0RO engines — implement only under project/",
+        "Respect protected SelfRelay engines — implement only under project/",
       ],
       score: clamp(70 - errCount * 5),
     },

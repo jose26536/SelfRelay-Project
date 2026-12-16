@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
 import { BookOpen, ChevronRight, CodeXml, CreditCard, Gauge, LogOut, Menu, UserRound, X } from "lucide-react";
-import { N0roWordmark, PRODUCT_GLYPH } from "@/components/n0ro/brand";
+import { SelfRelayWordmark, PRODUCT_GLYPH } from "@/components/n0ro/brand";
 import {
   PLATFORM_NAV,
   PRODUCT_NAV,
@@ -136,7 +136,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
 
   const account = session?.snap ? (
     <div className="flex items-center gap-2.5 rounded-xl border border-[var(--line-1)] bg-[var(--ink-2)] p-2.5">
-      <span className="grid h-8 w-8 flex-none place-items-center rounded-lg bg-gradient-to-br from-[#7C5CFF] to-[#2E7FFF] text-[12px] font-semibold uppercase text-white">
+      <span className="grid h-8 w-8 flex-none place-items-center rounded-lg bg-gradient-to-br from-[#3330b9] to-[#2563eb] text-[12px] font-semibold uppercase text-white">
         {session.snap.account.email.slice(0, 1)}
       </span>
       <span className="min-w-0 flex-1">
@@ -145,7 +145,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
       </span>
       <button
         type="button"
-        className="grid h-7 w-7 place-items-center rounded-lg text-[var(--fg-3)] hover:bg-white/5 hover:text-[var(--fg-1)]"
+        className="grid h-7 w-7 place-items-center rounded-lg text-[var(--fg-3)] hover:bg-[#0b152a]/5 hover:text-[var(--fg-1)]"
         aria-label="Sign out"
         title="Sign out"
         onClick={() => void session.signOut()}
@@ -167,7 +167,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
     <div className="n-shell nd-root">
       <aside className="n-rail" aria-label="Workspace navigation">
         <div className="flex h-14 items-center px-4">
-          <N0roWordmark href={session?.snap ? "/data" : "/"} size={24} />
+          <SelfRelayWordmark href={session?.snap ? "/data" : "/"} size={24} />
         </div>
         <nav className="flex-1 overflow-y-auto pb-4">{nav}</nav>
         <div className="border-t border-[var(--line-1)] p-3">{account}</div>
@@ -178,7 +178,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
           <button type="button" aria-label="Close navigation" className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setOpen(false)} />
           <div className="absolute inset-y-0 left-0 flex w-[84%] max-w-[300px] flex-col border-r border-[var(--line-1)] bg-[var(--ink-0)]">
             <div className="flex h-14 items-center justify-between px-4">
-              <N0roWordmark href="/" size={24} />
+              <SelfRelayWordmark href="/" size={24} />
               <button type="button" className="grid h-8 w-8 place-items-center rounded-lg text-[var(--fg-2)]" aria-label="Close navigation" onClick={() => setOpen(false)}>
                 <X className="h-4 w-4" />
               </button>

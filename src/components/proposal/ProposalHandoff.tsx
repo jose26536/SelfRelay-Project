@@ -52,14 +52,14 @@ export function ProposalHandoff({ projectId }: { projectId: string }) {
 
   return (
     <motion.div
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-white/[0.06] bg-[#070707]/95 backdrop-blur"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-[#0b152a]/[0.06] bg-[#f6f7fb]/95 backdrop-blur"
       initial={{ y: 24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ delay: 0.4, duration: 0.45 }}
     >
       <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-3 px-5 py-4 sm:px-8">
         <div className="min-w-0 flex-1">
-          <p className="text-[14px] text-stone-200">
+          <p className="text-[14px] text-stone-800">
             {blocked
               ? "Approve the interactive product preview before proposal."
               : loading
@@ -77,7 +77,7 @@ export function ProposalHandoff({ projectId }: { projectId: string }) {
         </div>
         <Link
           href="/internal/proposals"
-          className="rounded-full bg-stone-100 px-5 py-2.5 text-[13px] font-medium text-stone-950"
+          className="rounded-full bg-stone-900 px-5 py-2.5 text-[13px] font-medium text-stone-50"
         >
           Open review
         </Link>

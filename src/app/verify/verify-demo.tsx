@@ -45,12 +45,12 @@ type ApiErr = {
 
 const STATUS_ORDER = ["OFFICIAL_SOURCE", "CROSS_VERIFIED", "SINGLE_SOURCE", "CONFLICTING", "AMBIGUOUS", "REPORTED_NOT_PROVEN", "NOT_FOUND"] as const;
 const STATUS_COLOR: Record<string, string> = {
-  OFFICIAL_SOURCE: "#2BD982",
-  CROSS_VERIFIED: "#5EF0D0",
-  SINGLE_SOURCE: "#7FB2FF",
-  CONFLICTING: "#FF8FA3",
-  AMBIGUOUS: "#D9A2FF",
-  REPORTED_NOT_PROVEN: "#F5C96A",
+  OFFICIAL_SOURCE: "#15803d",
+  CROSS_VERIFIED: "#00796b",
+  SINGLE_SOURCE: "#1d4ed8",
+  CONFLICTING: "#be123c",
+  AMBIGUOUS: "#7e22ce",
+  REPORTED_NOT_PROVEN: "#92600e",
   NOT_FOUND: "#5D6176",
 };
 
@@ -139,12 +139,12 @@ function VerifyAnalysis({ profile }: { profile: VerifiedProfile }) {
         <div className="max-w-xl">
           <p className="text-[14px] font-semibold">Optional AI analysis</p>
           <p className="mt-1 text-[13px] text-[var(--fg-3)]">
-            Registry facts above are deterministic from official sources. N0RO AI analysis is optional and cites only stored evidence — it never rewrites the registry check. Uses 1 Intelligence ask, charged only when an analysis is produced.
+            Registry facts above are deterministic from official sources. SelfRelay AI analysis is optional and cites only stored evidence — it never rewrites the registry check. Uses 1 Intelligence ask, charged only when an analysis is produced.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" disabled={busy} onClick={() => void analyze()} className="n-btn n-btn--secondary n-btn--sm">
-            {busy ? "Analyzing…" : "Analyze with N0RO AI"}
+            {busy ? "Analyzing…" : "Analyze with SelfRelay AI"}
           </button>
           <a href={intelligenceHref} className="n-btn n-btn--ghost n-btn--sm">Open in Intelligence →</a>
         </div>
@@ -155,13 +155,13 @@ function VerifyAnalysis({ profile }: { profile: VerifiedProfile }) {
           {error.code === "no_session" || error.code === "unauthorized" ? (
             <>
               {" "}
-              <a href="/auth?next=/verify" className="text-sky-300 underline-offset-2 hover:underline">Sign in</a>
+              <a href="/auth?next=/verify" className="text-sky-700 underline-offset-2 hover:underline">Sign in</a>
             </>
           ) : null}
           {error.code === "intelligence_plan_required" ? (
             <>
               {" "}
-              <a href="/data/billing?product=intelligence#intelligence" className="text-violet-300 underline-offset-2 hover:underline">
+              <a href="/data/billing?product=intelligence#intelligence" className="text-violet-700 underline-offset-2 hover:underline">
                 Start Intelligence trial or manage billing
               </a>
             </>
@@ -169,8 +169,8 @@ function VerifyAnalysis({ profile }: { profile: VerifiedProfile }) {
         </p>
       ) : null}
       {ask?.summary ? (
-        <div className="rounded-xl border border-[var(--line-1)] bg-[var(--ink-1)] p-4" style={{ boxShadow: "inset 2px 0 0 #2BD982" }}>
-          <p className="n-mono text-[12px] uppercase tracking-[0.12em] text-[#2BD982]">Evidence summary · not AI-written</p>
+        <div className="rounded-xl border border-[var(--line-1)] bg-[var(--ink-1)] p-4" style={{ boxShadow: "inset 2px 0 0 #15803d" }}>
+          <p className="n-mono text-[12px] uppercase tracking-[0.12em] text-[#15803d]">Evidence summary · not AI-written</p>
           <p className="mt-2 text-[14px] leading-relaxed">{ask.summary}</p>
         </div>
       ) : null}
@@ -204,7 +204,7 @@ function ProfileCard({
   );
   return (
     <article className="space-y-5">
-      {caption ? <p className="n-mono text-[12px] uppercase tracking-[0.12em] text-[#2BD982]">{caption}</p> : null}
+      {caption ? <p className="n-mono text-[12px] uppercase tracking-[0.12em] text-[#15803d]">{caption}</p> : null}
       <div className="grid gap-5 2xl:grid-cols-[340px_minmax(0,1fr)]">
         {/* Summary */}
         <aside className="space-y-5">
@@ -225,7 +225,7 @@ function ProfileCard({
 
           <div className="n-panel p-5">
             <p className="n-eyebrow">Field status</p>
-            <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-white/5" role="img" aria-label="Field status distribution">
+            <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-[#0b152a]/5" role="img" aria-label="Field status distribution">
               {counts.map((c) => (
                 <span key={c.status} style={{ width: `${(c.n / total) * 100}%`, background: STATUS_COLOR[c.status] }} />
               ))}
@@ -243,7 +243,7 @@ function ProfileCard({
 
           <div className="n-panel p-5">
             <p className="n-eyebrow">Evidence trail</p>
-            <ol className="n-timeline mt-4" style={{ ["--accent" as string]: "#2BD982" }}>
+            <ol className="n-timeline mt-4" style={{ ["--accent" as string]: "#15803d" }}>
               <li className="n-timeline__item">
                 <span className="n-timeline__dot" />
                 <p className="text-[13px] font-medium">Query received</p>
@@ -417,7 +417,7 @@ export default function VerifyDemo({
         <div className="relative">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="flex items-center gap-2 text-[14px] font-semibold">
-              <ShieldCheck className="h-4 w-4 text-[#2BD982]" /> Check a legal entity
+              <ShieldCheck className="h-4 w-4 text-[#15803d]" /> Check a legal entity
             </p>
             {paid ? (
               <span className="n-status n-status--official">Paid · {entitlement.remaining} checks left</span>
@@ -437,7 +437,7 @@ export default function VerifyDemo({
               Company name or domain
             </label>
             <div className="n-search !h-14 flex-1">
-              <Search className={`h-4 w-4 flex-none transition-colors ${focused ? "text-[#2BD982]" : "text-[var(--fg-3)]"}`} aria-hidden />
+              <Search className={`h-4 w-4 flex-none transition-colors ${focused ? "text-[#15803d]" : "text-[var(--fg-3)]"}`} aria-hidden />
               <input
                 id="verify-query"
                 value={query}
@@ -483,7 +483,7 @@ export default function VerifyDemo({
       {paywall ? (
         <div className="n-notice n-notice--warn block">
           <p className="font-medium">A Verify trial or active subscription with remaining allowance is required.</p>
-          <p className="mt-1 opacity-80">N0RO Verify is ${VERIFY_PAID_MONTHLY_USD}/month for {VERIFY_PAID_CHECKS} checks per billing period.</p>
+          <p className="mt-1 opacity-80">SelfRelay Verify is ${VERIFY_PAID_MONTHLY_USD}/month for {VERIFY_PAID_CHECKS} checks per billing period.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <a href="/data/billing?product=verify#verify" className="n-btn n-btn--light n-btn--sm">Start free trial / Manage billing</a>
             <a href="#pricing" className="n-btn n-btn--secondary n-btn--sm">See plan</a>
@@ -495,12 +495,12 @@ export default function VerifyDemo({
         <div className="n-panel overflow-hidden">
           <div className="flex flex-wrap items-center gap-3 border-b border-[var(--line-1)] px-5 py-4">
             <StatusBadge status="AMBIGUOUS" />
-            <p className="text-[13px] text-[var(--fg-2)]">Several official records match — pick one. N0RO will not guess or merge.</p>
+            <p className="text-[13px] text-[var(--fg-2)]">Several official records match — pick one. SelfRelay will not guess or merge.</p>
           </div>
           <ul className="divide-y divide-[var(--line-1)]">
             {candidates.map((c) => (
               <li key={c.lei}>
-                <button type="button" className="flex w-full items-center gap-4 px-5 py-3.5 text-left transition-colors hover:bg-white/[0.03]" onClick={() => run({ lei: c.lei, query })}>
+                <button type="button" className="flex w-full items-center gap-4 px-5 py-3.5 text-left transition-colors hover:bg-[#0b152a]/[0.03]" onClick={() => run({ lei: c.lei, query })}>
                   <span className="min-w-0 flex-1">
                     <span className="block font-medium">{c.legalName}</span>
                     <span className="n-mono mt-0.5 block text-[12px] text-[var(--fg-3)]">{c.lei} · {c.jurisdiction ?? "—"} · {c.entityStatus ?? "—"}</span>

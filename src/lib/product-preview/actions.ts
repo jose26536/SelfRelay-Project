@@ -685,7 +685,7 @@ export async function applyComponentFeedback(input: {
       instruction: input.comment,
     },
     createdAt: new Date().toISOString(),
-    authorName: "NORO AI",
+    authorName: "SelfRelay AI",
   };
 
   const diff = {

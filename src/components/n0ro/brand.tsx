@@ -10,7 +10,7 @@ import { productNavByKey } from "@/lib/noro-data/product-nav";
  * also sent to Stripe Checkout.
  */
 export function brandCopy(text: string): string {
-  return text.replace(/\bNORO\b/g, "N0RO");
+  return text.replace(/\b(?:SelfRelay|SelfRelay|SelfRelay|SelfRelay)\b/g, "SelfRelay");
 }
 
 export const PRODUCT_GLYPH: Record<ProductNavKey, typeof Crosshair> = {
@@ -34,40 +34,56 @@ export function ProductIcon({ product, size = "md", className = "" }: { product:
   );
 }
 
-/** The official 3D N0RO mark (unaltered asset). */
-export function N0roMark({ size = 28, className = "" }: { size?: number; className?: string }) {
+/** The SelfRelay "S" symbol (public/selfrelay-mark.png, square, transparent). */
+export function SelfRelayMark({ size = 28, className = "" }: { size?: number; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/nor3.png"
+      src="/selfrelay-mark.png"
       alt=""
       width={size}
       height={size}
       className={`block shrink-0 object-contain ${className}`}
-      style={{ width: size, height: size, transform: "scale(1.55)" }}
+      style={{ width: size, height: size }}
     />
   );
 }
 
-export function N0roWordmark({ size = 26, className = "", href }: { size?: number; className?: string; href?: string }) {
+/** Full SelfRelay logo (symbol + wordmark). `size` is the rendered height in px. */
+export function SelfRelayWordmark({
+  size = 26,
+  className = "",
+  href,
+  tone = "dark",
+}: {
+  size?: number;
+  className?: string;
+  href?: string;
+  /** "dark" = navy lettering for light surfaces; "light" = white lettering for dark surfaces. */
+  tone?: "dark" | "light";
+}) {
   const inner = (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <span className="grid place-items-center overflow-hidden" style={{ width: size, height: size }}>
-        <N0roMark size={size} />
-      </span>
-      <span className="text-[16px] font-semibold tracking-[-0.03em] text-[var(--fg-1)]">
-        N0RO
-      </span>
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={tone === "light" ? "/selfrelay-logo-white.png" : "/selfrelay-logo.png"}
+      alt="SelfRelay"
+      height={size}
+      width={Math.round(size * LOGO_RATIO)}
+      className={`block h-auto shrink-0 ${className}`}
+      style={{ height: size, width: "auto" }}
+    />
   );
   return href ? (
-    <Link href={href} aria-label="N0RO home" className="shrink-0">
+    <Link href={href} aria-label="SelfRelay home" className="inline-flex shrink-0 items-center">
       {inner}
     </Link>
   ) : (
     inner
   );
 }
+
+/** Width / height of public/selfrelay-logo.png. */
+const LOGO_RATIO = 1766 / 365;
 
 /* ---------------- Evidence vocabulary ---------------- */
 

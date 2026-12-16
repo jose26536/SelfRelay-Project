@@ -36,7 +36,7 @@ export function attribution(input: Record<string, unknown>) {
 }
 export function sourceAttribution(input: Record<string, unknown>) {
   const host = input.referrerHost;
-  return { ...attribution(input), ...(typeof host === "string" && /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(host) && host.length <= 253 && !["n0ro.com", "www.n0ro.com", "localhost"].includes(host) ? { referrerHost: host } : {}) };
+  return { ...attribution(input), ...(typeof host === "string" && /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(host) && host.length <= 253 && !["selfrelay.com", "www.selfrelay.com", "localhost"].includes(host) ? { referrerHost: host } : {}) };
 }
 export function makeBehaviorEvent(input: Record<string, unknown>, identity: { visitorId: string | null; sessionId: string | null; accountId: string | null }, now = new Date()): BehaviorEvent | null {
   if (!BEHAVIOR_EVENTS.includes(input.event as typeof BEHAVIOR_EVENTS[number]) || String(input.event).startsWith("OUTREACH_")) return null;

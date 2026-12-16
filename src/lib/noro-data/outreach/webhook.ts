@@ -19,7 +19,7 @@ export async function handleResendOutreachWebhook(service:OutreachService,raw:st
       if(received.error||!received.data)return {status:503,body:{ok:false,code:"inbound_headers_unavailable"}};
       const actual=received.data,from=actual.from.match(/(?:<)?([^<>\s]+@[^<>\s]+)(?:>)?$/)?.[1]?.toLowerCase();
       const refs=Object.entries(actual.headers??{}).filter(([k])=>["in-reply-to","references"].includes(k.toLowerCase())).map(([,v])=>v).join(" ");
-      if(from!==m.recipient||!refs.includes(`<${m.id}@n0ro.com>`))return {status:200,body:{ok:true,ignored:true,reason:"reply_not_correlated"}};
+      if(from!==m.recipient||!refs.includes(`<${m.id}@selfrelay.com>`))return {status:200,body:{ok:true,ignored:true,reason:"reply_not_correlated"}};
       await service.feedback(m.accountId,{messageId:m.id,eventId:headers.id,kind:"OUTREACH_REPLIED",source:"inbound_verified",at});
       return {status:200,body:{ok:true}};
     }

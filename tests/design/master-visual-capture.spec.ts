@@ -43,7 +43,7 @@ async function mockSellerWorkspace(page: Page) {
         profile: {
           role: "seller",
           displayName: "Design Capture",
-          organization: "NORO QA",
+          organization: "SelfRelay QA",
           country: "MA",
           businessContact: "design.capture@noro.test",
           verificationStatus: "VERIFIED",
@@ -100,7 +100,7 @@ async function mockBuyerWorkspace(page: Page) {
         profile: {
           role: "buyer",
           displayName: "Design Buyer",
-          organization: "NORO QA",
+          organization: "SelfRelay QA",
           country: "MA",
           businessContact: "design.capture@noro.test",
           verificationStatus: "UNVERIFIED",
@@ -134,7 +134,7 @@ test("01 landing full + AI ask focus", async ({ page }) => {
 test("02 marketplace signup + signin", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${BASE}/data/marketplace`);
-  await expect(page.getByText(/Join NORO Marketplace|Create account|Sign in/i).first()).toBeVisible({
+  await expect(page.getByText(/Join SelfRelay Marketplace|Create account|Sign in/i).first()).toBeVisible({
     timeout: 20_000,
   });
   await page.screenshot({ path: path.join(OUT, "10-marketplace-signup.png"), fullPage: true });
@@ -202,7 +202,7 @@ test("05 buyer dataset detail and purchase panel", async ({ page }) => {
           description: "Fixture listing for visual capture only.",
         },
         product: { priceCents: 29900 },
-        seller: { displayName: "Design Capture", organization: "NORO QA" },
+        seller: { displayName: "Design Capture", organization: "SelfRelay QA" },
       }),
     });
   });

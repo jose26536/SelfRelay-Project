@@ -287,7 +287,7 @@ async function handleLegacyIntelligence(opts: {
     if (billed !== true) return billed;
     if (opts.id) {
       const payload = entityPayload(knowledge, decodeURIComponent(opts.id));
-      if (!payload) return fail(404, "not_found", "Entity not in NORO knowledge store.", { availability: "empty" });
+      if (!payload) return fail(404, "not_found", "Entity not in SelfRelay knowledge store.", { availability: "empty" });
       const account = await opts.store.getAccount(authed.accountId);
       return {
         status: 200,

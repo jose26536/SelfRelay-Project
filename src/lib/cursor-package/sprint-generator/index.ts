@@ -322,7 +322,7 @@ function buildSprint(input: {
     ],
     knownRisks: [
       "Scope creep outside sprint modules",
-      "Touching protected N0RO engines",
+      "Touching protected SelfRelay engines",
     ],
     definitionOfDone: [
       ...acceptance.slice(0, 8),

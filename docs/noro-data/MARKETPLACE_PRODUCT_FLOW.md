@@ -1,15 +1,15 @@
-# N0RO Marketplace — product flow (spec contract)
+# SelfRelay Marketplace — product flow (spec contract)
 
-This document is the letter-perfect product contract for how a data owner enters N0RO Marketplace.
+This document is the letter-perfect product contract for how a data owner enters SelfRelay Marketplace.
 Implementation status is noted per step. Live Stripe purchase remains **disabled**.
 
-## 1. How a data owner enters N0RO
+## 1. How a data owner enters SelfRelay
 
 1. **Owner creates account and uploads data**  
    CSV / JSON / Excel (.xlsx), or HTTPS API connection (JSON/CSV feed).  
    Owner provides: dataset name, what it represents, origin, share/sell rights claim, licence.
 
-2. **N0RO stores in private storage**  
+2. **SelfRelay stores in private storage**  
    Original bytes under `$NORO_DATA_ROOT/marketplace/{accountId}/{datasetId}/`.  
    Assigns dataset ID, pipeline **version**, source/rights record, starts processing.
 
@@ -23,7 +23,7 @@ Implementation status is noted per step. Live Stripe purchase remains **disabled
 
 5. **Dataset becomes a Marketplace product**  
    Owner sets price, licence, buyer permissions (CSV/JSON download and/or API), one-time vs subscription.  
-   N0RO publishes only after **quality + rights** review are approved.
+   SelfRelay publishes only after **quality + rights** review are approved.
 
 ## 2. Six agents
 
@@ -43,12 +43,12 @@ Original + processed version + modification log are retained. Wrong field change
 ```
 Data owners → Datasets + permissions + licences
        ↓
-N0RO Data Engine → Clean · Match · Enrich · Score · Audit
+SelfRelay Data Engine → Clean · Match · Enrich · Score · Audit
        ↓
-N0RO Data Warehouse → Private storage · Versions · Provenance
+SelfRelay Data Warehouse → Private storage · Versions · Provenance
        ↓
 Dataset sales (CSV/JSON downloads after ledger purchase)
-N0RO Data API (`/v1/datasets/{id}/records` — attributable usage)
+SelfRelay Data API (`/v1/datasets/{id}/records` — attributable usage)
        ↓
 Business customers → completed purchase entitlement · download · searchable records
 ```
@@ -56,10 +56,10 @@ Business customers → completed purchase entitlement · download · searchable 
 
 ## 4. Revenue split (example, not final)
 
-On a **$100** sale example: owner **$85** (85%) / N0RO **$15** (15%).  
-Storage, AI, support, payment fees, refunds, enrichment may reduce N0RO margin.  
+On a **$100** sale example: owner **$85** (85%) / SelfRelay **$15** (15%).  
+Storage, AI, support, payment fees, refunds, enrichment may reduce SelfRelay margin.  
 API subscriptions: pay sellers only when usage is attributable to their dataset id.
 
 ## 5. Growth loop
 
-Owners bring datasets → agents standardize → approved products → buyers download/API → N0RO learns demand → owners refresh → new versions sold when licence allows.
+Owners bring datasets → agents standardize → approved products → buyers download/API → SelfRelay learns demand → owners refresh → new versions sold when licence allows.

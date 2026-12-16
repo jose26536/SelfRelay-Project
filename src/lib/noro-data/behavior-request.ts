@@ -23,7 +23,7 @@ export async function recordBehaviorRequest(request: NextRequest, inputs: Record
   const previousAccountId = parseDataSession(request.cookies.get(SESSION_COOKIE)?.value);
   const boundAccountId = parseDataSession(jar.get("noro_behavior_binding")?.value) || previousAccountId;
   const { visitorId, sessionId } = behaviorIdentity(jar.get("noro_behavior_visitor")?.value, jar.get("noro_behavior_session")?.value, boundAccountId, account?.id ?? null);
-  const opts = { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax" as const, path: "/", ...(["n0ro.com", "www.n0ro.com"].includes((request.headers.get("host") || request.nextUrl.hostname).split(":")[0]) ? { domain: "n0ro.com" } : {}) };
+  const opts = { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax" as const, path: "/", ...(["selfrelay.com", "www.selfrelay.com"].includes((request.headers.get("host") || request.nextUrl.hostname).split(":")[0]) ? { domain: "selfrelay.com" } : {}) };
   if (!apiWithoutBrowser && account) jar.set("noro_behavior_binding", issueDataSession(account.id), { ...opts, maxAge: 1800 });
   else if (!apiWithoutBrowser && boundAccountId) jar.delete("noro_behavior_binding");
   if (!apiWithoutBrowser) jar.set("noro_behavior_visitor", visitorId, { ...opts, maxAge: 2592000 });

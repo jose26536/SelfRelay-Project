@@ -53,7 +53,7 @@ export function CustomerProposalPage({
               note,
             );
             setProposal(next);
-            setMessage("Change request sent. N0RO will revise the proposal.");
+            setMessage("Change request sent. SelfRelay will revise the proposal.");
           } catch (error) {
             setMessage(
               error instanceof Error

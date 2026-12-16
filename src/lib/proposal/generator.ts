@@ -117,13 +117,13 @@ export function generateProposalDocument(blueprint: BlueprintPayload): {
       headline: `${name} — Fixed-Price Product Engagement`,
       paragraphs: [
         blueprint.business.businessSummary,
-        `N0RO will design and deliver a production-ready ${name} product aligned to your Blueprint, with a fixed commercial envelope of ${money(pricing.total, pricing.currency)} inclusive of tax.`,
+        `SelfRelay will design and deliver a production-ready ${name} product aligned to your Blueprint, with a fixed commercial envelope of ${money(pricing.total, pricing.currency)} inclusive of tax.`,
         `Business goals center on solving “${blueprint.business.problem}” for ${blueprint.business.targetCustomers[0] ?? "your customers"}, with a clear outcome: a shippable v1 that validates willingness to pay and creates a foundation for scale.`,
       ],
     }),
     section("scope", "Project Scope", 2, {
       paragraphs: [
-        `N0RO will build the ${name} product exactly as specified in the approved Blueprint — no speculative features beyond the agreed envelope.`,
+        `SelfRelay will build the ${name} product exactly as specified in the approved Blueprint — no speculative features beyond the agreed envelope.`,
       ],
       groups: [
         {
@@ -230,14 +230,14 @@ export function generateProposalDocument(blueprint: BlueprintPayload): {
     }),
     section("team", "Team", 7, {
       paragraphs: [
-        "N0RO staffs a senior, accountable team for the engagement. Composition below reflects Blueprint complexity.",
+        "SelfRelay staffs a senior, accountable team for the engagement. Composition below reflects Blueprint complexity.",
       ],
       table: buildTeamTable(blueprint),
     }),
     section("fixed_price", "Fixed Price", 8, {
       headline: money(pricing.total, pricing.currency),
       paragraphs: [
-        "Price is calculated by the N0RO pricing engine from Blueprint signals (features, complexity, integrations, AI modules, platforms, timeline pressure, and risk). It is not a free-text estimate.",
+        "Price is calculated by the SelfRelay pricing engine from Blueprint signals (features, complexity, integrations, AI modules, platforms, timeline pressure, and risk). It is not a free-text estimate.",
       ],
       metrics: [
         { label: "Subtotal", value: money(pricing.subtotal, pricing.currency) },
@@ -300,14 +300,14 @@ export function generateProposalDocument(blueprint: BlueprintPayload): {
     }),
     section("warranty", "Warranty", 10, {
       paragraphs: [
-        "N0RO warrants that deliverables will materially conform to the accepted Proposal and Blueprint for thirty (30) days after final acceptance.",
+        "SelfRelay warrants that deliverables will materially conform to the accepted Proposal and Blueprint for thirty (30) days after final acceptance.",
       ],
       groups: [
         {
           title: "Covered",
           items: [
             "Defects that break agreed acceptance criteria",
-            "Regressions introduced by N0RO during the warranty window",
+            "Regressions introduced by SelfRelay during the warranty window",
             "Critical production defects preventing core workflows",
           ],
         },

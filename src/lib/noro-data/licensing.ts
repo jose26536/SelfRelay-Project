@@ -1,5 +1,5 @@
 /**
- * Source policy for the NORO Data Store.
+ * Source policy for the SelfRelay Data Store.
  * Agent review is not a lawyer sign-off. Unverified sources must not be
  * persisted for cross-customer redistribution.
  */
@@ -29,11 +29,11 @@ export type SourceLicense = {
   redistributionPolicy: RedistributionPolicy;
   /** Results may be cached only in the buying account's own state, within permittedTtlSeconds, never shared. */
   accountScopedOnly?: boolean;
-  /** N0RO's own maximum retention for contact data from this source. A policy ceiling, not a vendor grant. */
+  /** SelfRelay's own maximum retention for contact data from this source. A policy ceiling, not a vendor grant. */
   retentionMaxSeconds?: number;
 };
 
-/** Effective cache period: the shorter of the vendor's permitted period (when stated) and N0RO's own ceiling. */
+/** Effective cache period: the shorter of the vendor's permitted period (when stated) and SelfRelay's own ceiling. */
 export function contactRetentionSeconds(l: SourceLicense): number {
   const caps = [l.permittedTtlSeconds, l.retentionMaxSeconds ?? 0].filter(n => Number.isFinite(n) && n > 0);
   return caps.length ? Math.min(...caps) : 0;
@@ -52,15 +52,15 @@ export const SOURCE_LICENSES: Record<string, SourceLicense> = {
     attributionRequirement: 'Source: ECB statistics.',
     deletionRequirement: null,
     refreshPolicy: "Re-fetch when TTL (1h serving / 24h SLA) expires. Unmodified rates only.",
-    costModel: "Upstream $0. NORO infra ASSUMPTION $0.00001/uncached fetch.",
+    costModel: "Upstream $0. SelfRelay infra ASSUMPTION $0.00001/uncached fetch.",
     classification: "GREEN",
     legal: "CLEARED",
     storagePolicy: "reusable_attributed",
     redistributionPolicy: "permitted",
   },
   "noro-fetch": {
-    source: "NORO-owned customer-directed fetch of a caller-supplied public URL",
-    acquisitionMethod: "HTTP GET by NORO with SSRF controls",
+    source: "SelfRelay-owned customer-directed fetch of a caller-supplied public URL",
+    acquisitionMethod: "HTTP GET by SelfRelay with SSRF controls",
     storagePermitted: true,
     redistributionPermitted: false,
     cachingPermitted: true,
@@ -69,8 +69,8 @@ export const SOURCE_LICENSES: Record<string, SourceLicense> = {
     customerFacingResalePermitted: false,
     attributionRequirement: "Target URL as source. We sell a fetch service, not the page corpus.",
     deletionRequirement: "Expire at TTL. Do not build a resale corpus.",
-    refreshPolicy: "Technical TTL cache 300s of NORO-owned fetch. Not a licensed dataset.",
-    costModel: "NORO egress/CPU ASSUMPTION $0.0002–$0.0004/fetch.",
+    refreshPolicy: "Technical TTL cache 300s of SelfRelay-owned fetch. Not a licensed dataset.",
+    costModel: "SelfRelay egress/CPU ASSUMPTION $0.0002–$0.0004/fetch.",
     classification: "YELLOW",
     legal: "CLEARED WITH CONDITIONS",
     storagePolicy: "ttl_cache_noro_owned",
@@ -88,7 +88,7 @@ export const SOURCE_LICENSES: Record<string, SourceLicense> = {
     attributionRequirement: "IP address data is powered by IPinfo. CC BY-SA 4.0.",
     deletionRequirement: null,
     refreshPolicy: "24h TTL. Lite only — paid IPinfo fields are NOT CLEARED.",
-    costModel: "Lite API free; NORO egress ASSUMPTION $0.00002.",
+    costModel: "Lite API free; SelfRelay egress ASSUMPTION $0.00002.",
     classification: "BLOCKED",
     legal: "CLEARED WITH CONDITIONS",
     storagePolicy: "reusable_attributed",
@@ -115,7 +115,7 @@ export const SOURCE_LICENSES: Record<string, SourceLicense> = {
   youtube: {
     source: "YouTube Data API v3",
     acquisitionMethod:
-      "Official Google YouTube Data API v3 (API key; public Non-Authorized Data only). NORO-owned credential.",
+      "Official Google YouTube Data API v3 (API key; public Non-Authorized Data only). SelfRelay-owned credential.",
     storagePermitted: true,
     redistributionPermitted: false,
     cachingPermitted: true,
@@ -146,7 +146,7 @@ export const SOURCE_LICENSES: Record<string, SourceLicense> = {
     attributionRequirement: "Wikidata, CC0.",
     deletionRequirement: null,
     refreshPolicy: "24h TTL. CC0 public domain. Retrieved 2026-09-16.",
-    costModel: "Upstream $0. NORO infra ASSUMPTION $0.00002/uncached fetch.",
+    costModel: "Upstream $0. SelfRelay infra ASSUMPTION $0.00002/uncached fetch.",
     classification: "GREEN",
     legal: "CLEARED",
     storagePolicy: "reusable_attributed",
@@ -164,7 +164,7 @@ export const SOURCE_LICENSES: Record<string, SourceLicense> = {
     attributionRequirement: "Source: World Bank Open Data. CC BY 4.0.",
     deletionRequirement: null,
     refreshPolicy: "24h TTL. Indicator values are unmodified. Retrieved 2026-09-16.",
-    costModel: "Upstream $0. NORO infra ASSUMPTION $0.00002/uncached fetch.",
+    costModel: "Upstream $0. SelfRelay infra ASSUMPTION $0.00002/uncached fetch.",
     classification: "GREEN",
     legal: "CLEARED",
     storagePolicy: "reusable_attributed",
@@ -226,7 +226,7 @@ export const SOURCE_LICENSES: Record<string, SourceLicense> = {
   },
   apollo: {
     source: "Apollo.io",
-    acquisitionMethod: "Official Apollo REST API (x-api-key). NORO-owned credential.",
+    acquisitionMethod: "Official Apollo REST API (x-api-key). SelfRelay-owned credential.",
     storagePermitted: true,
     redistributionPermitted: false,
     cachingPermitted: true,
@@ -246,17 +246,17 @@ export const SOURCE_LICENSES: Record<string, SourceLicense> = {
   },
   coresignal: {
     source: "Coresignal Base Company / Employee / Job APIs",
-    acquisitionMethod: "Official Coresignal CDAPI v2 (apikey header). NORO-owned trial credential.",
+    acquisitionMethod: "Official Coresignal CDAPI v2 (apikey header). SelfRelay-owned trial credential.",
     storagePermitted: true,
     redistributionPermitted: false,
     cachingPermitted: true,
     permittedTtlSeconds: 604_800,
     derivativeNormalizedPermitted: true,
     customerFacingResalePermitted: false,
-    attributionRequirement: "Source: Coresignal. Normalized NORO entities; raw collect payloads are not redistributed.",
+    attributionRequirement: "Source: Coresignal. Normalized SelfRelay entities; raw collect payloads are not redistributed.",
     deletionRequirement: "Expire collected profiles at TTL. Search IDs may be cached 24h.",
     refreshPolicy:
-      "Search/filter is free. Collect costs 10 Coresignal credits. Daily collect cap. Snapshot numeric facts NORO observed; do not claim Coresignal history. Retrieved 2026-09-16.",
+      "Search/filter is free. Collect costs 10 Coresignal credits. Daily collect cap. Snapshot numeric facts SelfRelay observed; do not claim Coresignal history. Retrieved 2026-09-16.",
     costModel: "Search $0. Collect 10 trial credits/record. Paid USD spend default $0. Hard collect cap 3/day.",
     classification: "YELLOW",
     legal: "CLEARED WITH CONDITIONS",
@@ -264,7 +264,7 @@ export const SOURCE_LICENSES: Record<string, SourceLicense> = {
     redistributionPolicy: "forbidden",
   },
   "noro-store": {
-    source: "NORO Data Store",
+    source: "SelfRelay Data Store",
     acquisitionMethod: "Postgres store + intelligence graph",
     storagePermitted: true,
     redistributionPermitted: true,
@@ -293,7 +293,7 @@ export const SOURCE_LICENSES: Record<string, SourceLicense> = {
     attributionRequirement: "Source: SEC EDGAR.",
     deletionRequirement: null,
     refreshPolicy: "Re-fetch company_tickers.json daily. Submissions on demand. Fair-access rate guidance. Retrieved 2026-09-18.",
-    costModel: "Upstream $0. NORO egress only. FACT $0 provider invoice.",
+    costModel: "Upstream $0. SelfRelay egress only. FACT $0 provider invoice.",
     classification: "GREEN",
     legal: "CLEARED",
     storagePolicy: "reusable_attributed",
@@ -311,7 +311,7 @@ export const SOURCE_LICENSES: Record<string, SourceLicense> = {
     attributionRequirement: "Data from OpenAlex (https://openalex.org), CC0.",
     deletionRequirement: null,
     refreshPolicy: "Institution pages weekly. Do not treat as a private-company registry. Retrieved 2026-09-18.",
-    costModel: "CC0 API. NORO egress only. FACT $0 provider invoice.",
+    costModel: "CC0 API. SelfRelay egress only. FACT $0 provider invoice.",
     classification: "GREEN",
     legal: "CLEARED",
     storagePolicy: "reusable_attributed",
@@ -329,7 +329,7 @@ export const SOURCE_LICENSES: Record<string, SourceLicense> = {
     attributionRequirement: "Common Crawl index capture metadata. Original URL remains the content source.",
     deletionRequirement: "Do not store WARC page bodies as a resale corpus.",
     refreshPolicy:
-      "CDX metadata only for domains already in the NORO company graph. Availability is not a redistribution license for underlying pages. Retrieved 2026-09-18.",
+      "CDX metadata only for domains already in the SelfRelay company graph. Availability is not a redistribution license for underlying pages. Retrieved 2026-09-18.",
     costModel: "Index HTTP. ASSUMPTION $0. Do not download WARC dumps in this loop.",
     classification: "YELLOW",
     legal: "CLEARED WITH CONDITIONS",
@@ -355,7 +355,7 @@ export const SOURCE_LICENSES: Record<string, SourceLicense> = {
     redistributionPolicy: "unverified",
   },
   "paid-sim": {
-    source: "NORO paid-sim fixture",
+    source: "SelfRelay paid-sim fixture",
     acquisitionMethod: "In-process synthetic. No network.",
     storagePermitted: false,
     redistributionPermitted: false,
@@ -363,7 +363,7 @@ export const SOURCE_LICENSES: Record<string, SourceLicense> = {
     permittedTtlSeconds: 0,
     derivativeNormalizedPermitted: false,
     customerFacingResalePermitted: false,
-    attributionRequirement: "Synthetic NORO test fixture.",
+    attributionRequirement: "Synthetic SelfRelay test fixture.",
     deletionRequirement: "Do not persist.",
     refreshPolicy: "Never stored.",
     costModel: "Synthetic ASSUMPTION. No vendor invoice.",
@@ -376,7 +376,7 @@ export const SOURCE_LICENSES: Record<string, SourceLicense> = {
     source: "Hunter.io",
     acquisitionMethod: "Official API v2: email-finder/found (published addresses only) + email-verifier; X-API-KEY header",
     // Blocked: Hunter's public terms state no cache period (customer is an independent controller), and ToS §8
-    // (no "similar or competitive service" without written consent) is unresolved for N0RO. Owner asked Hunter
+    // (no "similar or competitive service" without written consent) is unresolved for SelfRelay. Owner asked Hunter
     // for written clarification on 2026-10-13. Downloading the terms is not approval.
     storagePermitted: false,
     redistributionPermitted: false,
@@ -386,7 +386,7 @@ export const SOURCE_LICENSES: Record<string, SourceLicense> = {
     derivativeNormalizedPermitted: false,
     customerFacingResalePermitted: false,
     attributionRequirement: "Source: Hunter.io (per-account lookup).",
-    deletionRequirement: "N0RO policy: remove addresses from leads, drafts, approvals and receipts at 90 days at the latest; honour 451 claimed_email; opt-out suppressions are kept separately.",
+    deletionRequirement: "SelfRelay policy: remove addresses from leads, drafts, approvals and receipts at 90 days at the latest; honour 451 claimed_email; opt-out suppressions are kept separately.",
     refreshPolicy: "Per-account on-demand lookup; never shared across accounts.",
     costModel: "Hunter pricing page (2026-10-13): 1 credit per address found (none when not found), 0.5 credit per verification (none when unknown). Capped by NORO_HUNTER_LOOKUP_CAP requests and NORO_HUNTER_CREDIT_CAP credits.",
     classification: "YELLOW",

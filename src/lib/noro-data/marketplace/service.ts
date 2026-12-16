@@ -70,7 +70,7 @@ export function resetMarketplaceCheckoutIdempotencyForTests(): void {
   fulfilledCheckoutEvents.clear();
 }
 
-/** N0RO commission example (15%). Not a final commercial rate — see EXAMPLE_REVENUE_SHARE. */
+/** SelfRelay commission example (15%). Not a final commercial rate — see EXAMPLE_REVENUE_SHARE. */
 export const DEFAULT_COMMISSION_BPS = EXAMPLE_REVENUE_SHARE.noroBps;
 
 function nid(prefix: string) {
@@ -245,7 +245,7 @@ export async function createDatasetDraft(
           dateCollected: new Date().toISOString().slice(0, 10),
           updateFrequency: "As provided by owner",
           intendedResaleRights: hasRights
-            ? "Owner claims rights to share and sell after N0RO quality + rights approval"
+            ? "Owner claims rights to share and sell after SelfRelay quality + rights approval"
             : "Rights not claimed yet",
           redistributionPermitted: hasRights ? true : null,
           commercialUsePermitted: hasRights ? true : null,
@@ -1031,7 +1031,7 @@ export async function ownerAcceptQualityReport(
   const updated = await repo.updateDataset(datasetId, {
     statusReason: [
       dataset?.statusReason?.split(" Owner must")[0] || dataset?.statusReason || "",
-      "Owner accepted quality report. Submit rights attestation; N0RO publishes only after quality + rights approval.",
+      "Owner accepted quality report. Submit rights attestation; SelfRelay publishes only after quality + rights approval.",
     ]
       .filter(Boolean)
       .join(" "),
@@ -1192,7 +1192,7 @@ export function marketplaceRevenueSharePolicy() {
     apiSubscriptionRule:
       "API subscription revenue share is calculated only when metered usage is attributable to a seller dataset (dataset id on each request). Unattributable usage is not paid to sellers.",
     marginNote:
-      "Storage, AI processing, support, payment fees, refunds, and enrichment may reduce N0RO margin below the example commission.",
+      "Storage, AI processing, support, payment fees, refunds, and enrichment may reduce SelfRelay margin below the example commission.",
   };
 }
 

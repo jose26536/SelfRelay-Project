@@ -41,7 +41,7 @@ export async function selectEnrichment(router: ProviderRouter, action: Enrichmen
 }
 export function enrichmentInput(provider: string, action: EnrichmentAction, input: Row): Row {
   const result = { ...input, action: provider === "apollo" && action === "companies.profile" ? "companies.enrich" : action };
-  // Canonical NORO IDs and domains are never passed as Coresignal person/collect IDs.
+  // Canonical SelfRelay IDs and domains are never passed as Coresignal person/collect IDs.
   if (provider === "coresignal") return { ...result, id: input.coresignalId, personId: undefined, companyId: undefined, ids: undefined };
   return result;
 }

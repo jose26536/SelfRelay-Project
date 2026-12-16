@@ -232,7 +232,7 @@ if (runs('sweep')) {
     '/data/docs', '/data/docs/intelligence', '/data/sources', '/data/account', '/data/billing', '/data/missions', '/data/outreach/test-delivery', '/internal/data',
     '/commerce', '/commerce/stores', '/commerce/products', '/commerce/signals', '/data/marketplace', '/dashboard', '/docs', '/intelligence',
     ...(process.env.DATABASE_URL ? ['/internal/proposals'] : [])];
-  const COPY_RULES = [['NORO spelling', /\bNORO\b/g], ['Marketplace', /marketplace/gi], ['live-price claim', /Live Stripe/gi], ['E-commerce label', /\bE-commerce\b/g]];
+  const COPY_RULES = [['SelfRelay spelling', /\bNORO\b/g], ['Marketplace', /marketplace/gi], ['live-price claim', /Live Stripe/gi], ['E-commerce label', /\bE-commerce\b/g]];
   const copyHits = [];
   for (const width of [1440, 375]) {
     const { c, p } = await ctx(width);
@@ -254,7 +254,7 @@ if (runs('sweep')) {
     await c.close();
   }
   const uniqueHits = [...new Set(copyHits)];
-  check('copy rules on every route (N0RO spelling, no Marketplace, no live-price claim, Commerce label)', uniqueHits.length === 0, uniqueHits.join('\n  '));
+  check('copy rules on every route (SelfRelay spelling, no Marketplace, no live-price claim, Commerce label)', uniqueHits.length === 0, uniqueHits.join('\n  '));
 }
 await b.close();
 const failed = results.filter((r) => !r.ok).length;

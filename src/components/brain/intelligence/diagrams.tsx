@@ -54,11 +54,11 @@ export function DependencyGraphView({ graph }: { graph: DependencyGraph }) {
 
   return (
     <StudioCard className="overflow-hidden p-0">
-      <div className="border-b border-white/[0.05] px-5 py-4">
+      <div className="border-b border-[#0b152a]/[0.05] px-5 py-4">
         <p className="text-[11px] uppercase tracking-[0.16em] text-stone-500">
           Interactive graph
         </p>
-        <p className="mt-1 text-[13px] text-stone-400">
+        <p className="mt-1 text-[13px] text-stone-600">
           Business → Features → Database → API → Frontend → Infrastructure →
           Deployment
         </p>
@@ -105,8 +105,8 @@ export function DependencyGraphView({ graph }: { graph: DependencyGraph }) {
               >
                 <motion.circle
                   r={isActive ? 18 : 14}
-                  fill={isActive ? "#e7e5e4" : "#1c1917"}
-                  stroke="rgba(255,255,255,0.18)"
+                  fill={isActive ? "#0b152a" : "#f1f3f8"}
+                  stroke="rgba(11,21,42,0.18)"
                   strokeWidth={1}
                   initial={false}
                   animate={{ r: isActive ? 18 : 14 }}
@@ -114,7 +114,7 @@ export function DependencyGraphView({ graph }: { graph: DependencyGraph }) {
                 <text
                   y={36}
                   textAnchor="middle"
-                  className="fill-stone-400"
+                  className="fill-stone-600"
                   style={{ fontSize: 10 }}
                 >
                   {node.label.length > 18
@@ -127,11 +127,11 @@ export function DependencyGraphView({ graph }: { graph: DependencyGraph }) {
         </svg>
       </div>
       {activeNode ? (
-        <div className="border-t border-white/[0.05] px-5 py-4">
+        <div className="border-t border-[#0b152a]/[0.05] px-5 py-4">
           <p className="text-[12px] uppercase tracking-[0.14em] text-stone-500">
             {activeNode.node.layer}
           </p>
-          <p className="mt-1 text-[15px] text-stone-100">
+          <p className="mt-1 text-[15px] text-stone-900">
             {activeNode.node.label}
           </p>
           {activeNode.node.detail ? (
@@ -155,12 +155,12 @@ export function HorizontalBar({
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between text-[12px]">
-        <span className="text-stone-400">{label}</span>
-        <span className="text-stone-200">{value}</span>
+        <span className="text-stone-600">{label}</span>
+        <span className="text-stone-800">{value}</span>
       </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+      <div className="h-1.5 overflow-hidden rounded-full bg-[#0b152a]/[0.06]">
         <motion.div
-          className="h-full rounded-full bg-stone-200"
+          className="h-full rounded-full bg-stone-800"
           initial={{ width: 0 }}
           animate={{ width: `${value}%` }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}

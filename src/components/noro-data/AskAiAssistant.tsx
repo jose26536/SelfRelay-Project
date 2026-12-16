@@ -56,8 +56,8 @@ function contextFromPath(pathname: string) {
   if (pathname.startsWith("/commerce")) {
     return {
       id: "commerce" as const,
-      title: "N0RO Commerce",
-      accent: "#7C5CFF",
+      title: "SelfRelay Commerce",
+      accent: "#3330b9",
       prompts: [
         "What can I do here?",
         "How does Commerce AI work?",
@@ -70,7 +70,7 @@ function contextFromPath(pathname: string) {
     return {
       id: "missions" as const,
       title: "Mission Control",
-      accent: "#7C5CFF",
+      accent: "#3330b9",
       prompts: [
         "What can I do here?",
         "What requires owner approval?",
@@ -122,11 +122,11 @@ function contextFromPath(pathname: string) {
   if (pathname.startsWith("/data")) {
     return {
       id: "workspace" as const,
-      title: "N0RO workspace",
-      accent: "#7C5CFF",
+      title: "SelfRelay workspace",
+      accent: "#3330b9",
       prompts: [
         "What can I do here?",
-        "What should I do next in N0RO?",
+        "What should I do next in SelfRelay?",
         "How does Verify work?",
         "Show me how Intelligence works",
       ],
@@ -134,11 +134,11 @@ function contextFromPath(pathname: string) {
   }
   return {
     id: "home" as const,
-    title: "N0RO",
-    accent: "#7C5CFF",
+    title: "SelfRelay",
+    accent: "#3330b9",
     prompts: [
       "What can I do here?",
-      "What should I do next in N0RO?",
+      "What should I do next in SelfRelay?",
       "How does Verify work?",
       "How do I use the API?",
       "Show me how Intelligence works",
@@ -161,7 +161,7 @@ function answerFor(question: string, pathname: string, creditBalance: number | n
           ? "Credits remaining: 0. No prepaid usage balance on this account."
           : `Credits remaining: ${creditBalance.toLocaleString()} (from your account).`;
     return [
-      "Billing truth from the live N0RO catalog:",
+      "Billing truth from the live SelfRelay catalog:",
       ...lines,
       "",
       `Trial: ${NORO_TRIAL.days} days · $${NORO_TRIAL.amountTodayUsd} today · card required · then monthly unless canceled.`,
@@ -172,20 +172,20 @@ function answerFor(question: string, pathname: string, creditBalance: number | n
 
   if (/ai-?native|grounded ai|ai analysis|commerce ai|verify\s*→?\s*ai|orchestration|operating brief|readiness/.test(q)) {
     return [
-      "N0RO AI-native means intelligence inside real product work — not a chatbot bolted on:",
-      "• Product readiness — what matters now, what N0RO knows, and the best next action on each workspace",
+      "SelfRelay AI-native means intelligence inside real product work — not a chatbot bolted on:",
+      "• Product readiness — what matters now, what SelfRelay knows, and the best next action on each workspace",
       "• Mission Control — owner-approved plans; no silent external actions",
       "• Grounded analysis — optional AI that cites only returned facts, labels itself, and fails closed",
       "",
       "AI analysis is optional, labelled, and metered as Intelligence asks. It never invents rows.",
-      "If evidence is missing, N0RO says so. Caps apply per account and globally when AI is enabled.",
+      "If evidence is missing, SelfRelay says so. Caps apply per account and globally when AI is enabled.",
     ].join("\n");
   }
 
   if (/verify/.test(q)) {
     return [
-      "N0RO Verify confirms company legal identity against official registries.",
-      "You enter a company name; N0RO returns a verified profile with source and confidence on every field.",
+      "SelfRelay Verify confirms company legal identity against official registries.",
+      "You enter a company name; SelfRelay returns a verified profile with source and confidence on every field.",
       "Primary sources in product today include GLEIF and SEC EDGAR when a match exists.",
       "Verify → AI re-reads the registry profile server-side and charges an Intelligence ask only when AI is produced.",
       `Plan: $${subscriptionLine("verify")}.`,
@@ -195,7 +195,7 @@ function answerFor(question: string, pathname: string, creditBalance: number | n
 
   if (/commerce|signal/.test(q) && !/watchlist/.test(q)) {
     return [
-      "N0RO Commerce surfaces verified storefront changes from stored observations.",
+      "SelfRelay Commerce surfaces verified storefront changes from stored observations.",
       "Deterministic explanations always stay; AI analysis is optional behind x-noro-ai-analysis and uses Intelligence asks.",
       "First observations establish a baseline — they do not prove launches, revenue, or buying intent.",
       "Open /commerce/signals — start from verified observations, then optionally add grounded AI.",
@@ -212,7 +212,7 @@ function answerFor(question: string, pathname: string, creditBalance: number | n
 
   if (/api|endpoint|key|docs/.test(q)) {
     return [
-      "N0RO API is the developer intelligence surface.",
+      "SelfRelay API is the developer intelligence surface.",
       "Use your workspace to create a key, open the playground, and call documented endpoints.",
       "Responses carry provenance — sources stay attached to the data. Grounded AI attaches when enabled.",
       `Plan: $${subscriptionLine("api")}.`,
@@ -222,7 +222,7 @@ function answerFor(question: string, pathname: string, creditBalance: number | n
 
   if (/lead|prospect|qualif|outreach|spam/.test(q)) {
     return [
-      "N0RO Leads finds qualified B2B prospects with evidence — not spam lists.",
+      "SelfRelay Leads finds qualified B2B prospects with evidence — not spam lists.",
       "Discovery → enrich → verify → list → outreach only when the match is defensible.",
       "Each match should explain why it qualified. Optional Intelligence AI is available for grounded analysis.",
       `Plan: $${subscriptionLine("leads")}.`,
@@ -231,7 +231,7 @@ function answerFor(question: string, pathname: string, creditBalance: number | n
 
   if (/intel|research|watchlist|graph/.test(q)) {
     return [
-      "N0RO Intelligence is the AI research command over the company graph.",
+      "SelfRelay Intelligence is the AI research command over the company graph.",
       "Ask grounded questions; answers cite stored evidence. Empty stays empty.",
       "Optional grounded AI analysis labels itself and cites only returned facts.",
       "Use watchlists, signals, changes, and trends for ongoing research.",
@@ -242,7 +242,7 @@ function answerFor(question: string, pathname: string, creditBalance: number | n
   if (/what can i do|here\?|onboarding|start|help/.test(q)) {
     return [
       `You are on ${ctx.title}.`,
-      "Across N0RO you can:",
+      "Across SelfRelay you can:",
       "• Verify — confirm company identity with evidence (+ optional AI)",
       "• API — call production endpoints with provenance",
       "• Intelligence — ask the graph with grounded answers",
@@ -256,7 +256,7 @@ function answerFor(question: string, pathname: string, creditBalance: number | n
   }
 
   return [
-    "I can help with N0RO products, operating briefs, onboarding, usage, and how to perform common tasks.",
+    "I can help with SelfRelay products, operating briefs, onboarding, usage, and how to perform common tasks.",
     "I will not invent customers, metrics, billing numbers, or capabilities that are not in the product.",
     "",
     "Try a suggested prompt, or ask about AI-native readiness, Verify, API, Intelligence, Leads, Commerce, Missions, Docs, trial, or usage.",
@@ -336,12 +336,12 @@ function AskAiPanel() {
         onClick={() => ctx.setOpen(false)}
       />
       <aside
-        className={`fixed inset-y-0 right-0 z-[70] flex w-full max-w-[420px] flex-col border-l border-[var(--line-2)] bg-[var(--ink-2)] shadow-[-20px_0_60px_rgba(0,0,0,0.55)] transition-transform duration-200 ease-out ${
-          ctx.open ? "translate-x-0" : "translate-x-full"
+        className={`fixed inset-y-0 right-0 z-[70] flex w-full max-w-[420px] flex-col border-l border-[var(--line-2)] bg-[var(--ink-2)] transition-transform duration-200 ease-out ${
+          ctx.open ? "translate-x-0 shadow-[-20px_0_60px_rgba(11,21,42,0.12)]" : "translate-x-full"
         }`}
         role="dialog"
         aria-modal="true"
-        aria-label="N0RO Ask AI"
+        aria-label="SelfRelay Ask AI"
       >
         <div className="flex items-center justify-between gap-3 border-b border-[var(--line-1)] px-5 py-4">
           <div className="min-w-0">
@@ -357,7 +357,7 @@ function AskAiPanel() {
           </div>
           <button
             type="button"
-            className="rounded-lg border border-[rgba(124,92,255,0.2)] p-2 text-[var(--fg-2)] hover:text-white"
+            className="rounded-lg border border-[rgba(51,48,185,0.2)] p-2 text-[var(--fg-2)] hover:text-[var(--fg-1)]"
             aria-label="Close Ask AI"
             onClick={() => ctx.setOpen(false)}
           >
@@ -370,14 +370,14 @@ function AskAiPanel() {
             <div className="noro-glass rounded-xl p-4">
               <p className="text-[13px] leading-relaxed text-[var(--fg-2)]">
                 Ask about this page, products, onboarding, or usage. Answers stay grounded in
-                real N0RO capabilities — no invented metrics.
+                real SelfRelay capabilities — no invented metrics.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {page.prompts.map((p) => (
                   <button
                     key={p}
                     type="button"
-                    className="rounded-full border border-[rgba(124,92,255,0.28)] bg-[rgba(124,92,255,0.08)] px-3 py-1.5 text-[12px] text-[var(--fg-2)] transition-colors hover:border-[rgba(124,92,255,0.55)] hover:text-white"
+                    className="rounded-full border border-[rgba(51,48,185,0.28)] bg-[rgba(51,48,185,0.08)] px-3 py-1.5 text-[12px] text-[var(--fg-2)] transition-colors hover:border-[rgba(51,48,185,0.55)] hover:text-[var(--fg-1)]"
                     onClick={() => void submit(p)}
                   >
                     {p}
@@ -391,8 +391,8 @@ function AskAiPanel() {
                 key={`${m.role}-${i}`}
                 className={`rounded-xl px-4 py-3 text-[13px] leading-relaxed whitespace-pre-wrap ${
                   m.role === "user"
-                    ? "ml-8 bg-[rgba(124,92,255,0.18)] text-[var(--fg-1)]"
-                    : "mr-4 border border-[rgba(124,92,255,0.14)] bg-[rgba(26,29,46,0.75)] text-[var(--fg-2)]"
+                    ? "ml-8 bg-[rgba(51,48,185,0.18)] text-[var(--fg-1)]"
+                    : "mr-4 border border-[rgba(51,48,185,0.14)] bg-[rgba(26,29,46,0.75)] text-[var(--fg-2)]"
                 }`}
               >
                 {m.text}
@@ -400,12 +400,12 @@ function AskAiPanel() {
             ))
           )}
           {busy ? (
-            <p className="text-[12px] text-[var(--fg-3)]">Thinking with N0RO context…</p>
+            <p className="text-[12px] text-[var(--fg-3)]">Thinking with SelfRelay context…</p>
           ) : null}
         </div>
 
         <form
-          className="border-t border-[rgba(124,92,255,0.14)] p-4"
+          className="border-t border-[rgba(51,48,185,0.14)] p-4"
           onSubmit={(e) => {
             e.preventDefault();
             void submit(input);
@@ -421,7 +421,7 @@ function AskAiPanel() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask me anything..."
-              className="max-h-32 min-h-[48px] flex-1 resize-none bg-transparent px-2 py-2 text-[14px] text-white outline-none placeholder:text-[var(--fg-3)]"
+              className="max-h-32 min-h-[48px] flex-1 resize-none bg-transparent px-2 py-2 text-[14px] text-[var(--fg-1)] outline-none placeholder:text-[var(--fg-3)]"
             />
             <button
               type="submit"

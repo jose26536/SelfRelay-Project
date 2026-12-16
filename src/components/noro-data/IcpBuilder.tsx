@@ -66,7 +66,7 @@ export function IcpBuilder() {
         </div>
         <p className="mt-1.5 text-[12px] text-[var(--fg-2)]">{company.reasons.join(" · ")}</p>
         <p className="n-mono mt-1.5 text-[12px] text-[var(--fg-4)]">{company.sources.join(", ") || "Sources unknown"} · {company.freshness || "Observed date unknown"}</p>
-        {company.uncertainty.length ? <p className="mt-1.5 text-[12px] text-[#f3d79b]">{company.uncertainty.join(" · ")}</p> : null}
+        {company.uncertainty.length ? <p className="mt-1.5 text-[12px] text-[#7a4f0a]">{company.uncertainty.join(" · ")}</p> : null}
         <p className="mt-2 text-[12px] text-[var(--fg-3)]">People: {company.peopleDiscovery.STATUS} — {company.peopleDiscovery.reason}. Enrichment: {company.enrichment.STATUS} {company.enrichment.reason}. Registry verification: {company.verification.STATUS}.</p>
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           <button disabled={busy} className="n-btn n-btn--secondary n-btn--sm" onClick={() => void perform(() => discover({ companyId: company.id, includePeople: true }))}>Show stored people</button>

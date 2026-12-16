@@ -58,7 +58,7 @@ export function InteractivePreviewApp({
 
   if (!screen) {
     return (
-      <div className="flex h-[70vh] items-center justify-center text-sm text-[#9b98a8]">
+      <div className="flex h-[70vh] items-center justify-center text-sm text-[#5a6479]">
         No screens generated.
       </div>
     );
@@ -67,7 +67,7 @@ export function InteractivePreviewApp({
   return (
     <div
       style={cssVars}
-      className={`overflow-hidden border shadow-[0_30px_80px_rgba(0,0,0,0.45)] ${radiusClass(brand)} ${
+      className={`overflow-hidden border shadow-[0_30px_80px_rgba(11,21,42,0.135)] ${radiusClass(brand)} ${
         isMobile ? "mx-auto max-w-[390px]" : "w-full"
       }`}
     >
@@ -240,7 +240,7 @@ export function InteractivePreviewApp({
                       setDialogOpen(false);
                       notify("Confirmed");
                     }}
-                    className="rounded-full px-3 py-1.5 text-[12px] font-semibold text-white"
+                    className="rounded-full px-3 py-1.5 text-[12px] font-semibold text-[var(--fg-1)]"
                     style={{ background: "var(--pv-primary)" }}
                   >
                     Confirm
@@ -254,7 +254,7 @@ export function InteractivePreviewApp({
         <AnimatePresence>
           {toast ? (
             <motion.div
-              className="pointer-events-none absolute bottom-4 left-1/2 z-30 -translate-x-1/2 rounded-full px-4 py-2 text-[12px] text-white shadow-lg"
+              className="pointer-events-none absolute bottom-4 left-1/2 z-30 -translate-x-1/2 rounded-full px-4 py-2 text-[12px] text-[var(--fg-1)] shadow-lg"
               style={{ background: brand.primary }}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
@@ -374,7 +374,7 @@ function SectionView({
                   }
                 >
                   <span
-                    className="h-5 w-5 rounded-full bg-white transition"
+                    className="h-5 w-5 rounded-full bg-[#0b152a] transition"
                     style={{
                       transform:
                         formValues[field.id] === "on"
@@ -548,8 +548,8 @@ export function ScreenThumbnails({
           onClick={() => onSelect(s.id)}
           className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] ${
             s.id === activeId
-              ? "bg-white text-black"
-              : "border border-white/10 text-[#9b98a8]"
+              ? "bg-[#0b152a] text-white"
+              : "border border-[#0b152a]/10 text-[#5a6479]"
           }`}
         >
           {s.name}

@@ -95,7 +95,7 @@ export function getMarketplaceConfigReport(
       ok: Boolean(webhook) && !liveWebhookAlias,
       requiredFor: "Signed webhook fulfillment",
       instruction:
-        "Stripe Dashboard (Test mode) → Developers → Webhooks → Add endpoint https://www.n0ro.com/api/noro-data/marketplace/checkout/webhook → copy Signing secret → fly secrets set -a n0ro NORO_MARKETPLACE_STRIPE_WEBHOOK_SECRET=<signing-secret>",
+        "Stripe Dashboard (Test mode) → Developers → Webhooks → Add endpoint https://www.selfrelay.com/api/noro-data/marketplace/checkout/webhook → copy Signing secret → fly secrets set -a n0ro NORO_MARKETPLACE_STRIPE_WEBHOOK_SECRET=<signing-secret>",
     },
     {
       id: "webhook_not_live_secret",
@@ -128,7 +128,7 @@ export function getMarketplaceConfigReport(
   }
   if (!webhook || liveWebhookAlias) {
     missingExternalActions.push(
-      "Create Stripe Test-mode webhook endpoint https://www.n0ro.com/api/noro-data/marketplace/checkout/webhook and set NORO_MARKETPLACE_STRIPE_WEBHOOK_SECRET=<signing-secret>",
+      "Create Stripe Test-mode webhook endpoint https://www.selfrelay.com/api/noro-data/marketplace/checkout/webhook and set NORO_MARKETPLACE_STRIPE_WEBHOOK_SECRET=<signing-secret>",
     );
   }
   if (purchaseMode !== "stripe_test") {
@@ -137,7 +137,7 @@ export function getMarketplaceConfigReport(
     );
   }
   missingExternalActions.push(
-    "Complete one interactive Google sign-in at https://www.n0ro.com/auth/google?next=%2Fdata%2Fmarketplace (see GOOGLE_OAUTH_BROWSER_TEST.md)",
+    "Complete one interactive Google sign-in at https://www.selfrelay.com/auth/google?next=%2Fdata%2Fmarketplace (see GOOGLE_OAUTH_BROWSER_TEST.md)",
   );
   missingExternalActions.push(
     "Provide first real seller intro/contact (see FIRST_REAL_SELLER_ONBOARDING.md) — do not fabricate",

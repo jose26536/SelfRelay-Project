@@ -94,7 +94,7 @@ export const BuildAgentView = memo(function BuildAgentView({
   }
   if (!data) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center text-stone-400">
+      <div className="flex min-h-[50vh] items-center justify-center text-stone-600">
         {error ?? "Build Agent unavailable"}
       </div>
     );
@@ -112,11 +112,11 @@ export const BuildAgentView = memo(function BuildAgentView({
         description="Executes the approved Project Specification and Build Plan only — parallel workers, incremental rebuilds, merge, compile, checkpoints, rollback. No architecture decisions."
       />
 
-      {error ? <p className="mt-4 text-[13px] text-rose-400">{error}</p> : null}
+      {error ? <p className="mt-4 text-[13px] text-rose-600">{error}</p> : null}
 
       {blocked ? (
         <StudioCard className="mt-4">
-          <ul className="list-disc pl-5 text-[12px] text-amber-200">
+          <ul className="list-disc pl-5 text-[12px] text-amber-800">
             {data.blockingIssues.map((i) => (
               <li key={i}>{i}</li>
             ))}
@@ -129,7 +129,7 @@ export const BuildAgentView = memo(function BuildAgentView({
           type="button"
           disabled={busy || blocked}
           onClick={() => run(() => refreshBuildAgent(projectId))}
-          className="rounded-full bg-stone-100 px-4 py-2 text-[12px] font-medium text-stone-950 disabled:opacity-50"
+          className="rounded-full bg-stone-900 px-4 py-2 text-[12px] font-medium text-stone-50 disabled:opacity-50"
         >
           Run Build Agent
         </button>
@@ -158,7 +158,7 @@ export const BuildAgentView = memo(function BuildAgentView({
         />
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-white/[0.04] p-1 ring-1 ring-white/10">
+      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-[#0b152a]/[0.04] p-1 ring-1 ring-[#0b152a]/10">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -166,8 +166,8 @@ export const BuildAgentView = memo(function BuildAgentView({
             onClick={() => setTab(t.id)}
             className={`rounded-full px-3 py-1.5 text-[11px] transition ${
               tab === t.id
-                ? "bg-stone-100 text-stone-950"
-                : "text-stone-400 hover:text-stone-200"
+                ? "bg-stone-900 text-stone-50"
+                : "text-stone-600 hover:text-stone-800"
             }`}
           >
             {t.label}
@@ -204,7 +204,7 @@ function TabBody({
   if (!session) {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-400">
+        <p className="text-[13px] text-stone-600">
           No Build Agent run yet. Requires approved Project Specification + Build
           Plan.
         </p>
@@ -220,11 +220,11 @@ function TabBody({
           <p className="text-[12px] uppercase tracking-wide text-stone-500">
             Gate
           </p>
-          <p className="mt-2 text-[14px] text-stone-100">{s.gate.reason}</p>
-          <p className="mt-2 text-[12px] text-stone-400">
+          <p className="mt-2 text-[14px] text-stone-900">{s.gate.reason}</p>
+          <p className="mt-2 text-[12px] text-stone-600">
             Sources: {s.discovery.sourcePackages.join(", ") || "spec"}
           </p>
-          <p className="mt-1 text-[11px] text-emerald-300/80">
+          <p className="mt-1 text-[11px] text-emerald-700/80">
             executeOnly · noArchitectureDecisions · noTechnologyDecisions
           </p>
         </StudioCard>
@@ -232,7 +232,7 @@ function TabBody({
           <p className="text-[12px] uppercase tracking-wide text-stone-500">
             Incremental
           </p>
-          <p className="mt-2 text-[13px] text-stone-300">{s.incremental.reason}</p>
+          <p className="mt-2 text-[13px] text-stone-700">{s.incremental.reason}</p>
         </StudioCard>
       </div>
     );
@@ -243,8 +243,8 @@ function TabBody({
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {s.assignments.slice(0, 24).map((a) => (
           <StudioCard key={a.id}>
-            <p className="text-[13px] text-stone-100">{a.workerName}</p>
-            <p className="mt-1 text-[12px] text-amber-200/90">{a.moduleName}</p>
+            <p className="text-[13px] text-stone-900">{a.workerName}</p>
+            <p className="mt-1 text-[12px] text-amber-800/90">{a.moduleName}</p>
             <p className="mt-2 text-[11px] text-stone-500">
               [{a.status}] · group {a.parallelGroup} · v{a.version}
             </p>
@@ -260,13 +260,13 @@ function TabBody({
         <p className="text-[12px] text-stone-500">
           Overall {s.progress.overallPercent}%
         </p>
-        <ul className="mt-4 max-h-[28rem] space-y-2 overflow-y-auto font-mono text-[12px] text-stone-300">
+        <ul className="mt-4 max-h-[28rem] space-y-2 overflow-y-auto font-mono text-[12px] text-stone-700">
           {s.progress.modules.map((m) => (
             <li key={m.moduleId}>
-              <span className="inline-block w-40 truncate text-stone-400">
+              <span className="inline-block w-40 truncate text-stone-600">
                 {m.name}
               </span>{" "}
-              <span className="text-amber-200/90">{m.bar}</span>{" "}
+              <span className="text-amber-800/90">{m.bar}</span>{" "}
               <span className="text-stone-500">{m.status}</span>
             </li>
           ))}
@@ -278,7 +278,7 @@ function TabBody({
   if (tab === "deps") {
     return (
       <StudioCard>
-        <pre className="max-h-96 overflow-auto text-[11px] text-stone-400">
+        <pre className="max-h-96 overflow-auto text-[11px] text-stone-600">
           {s.dependencyGraph.mermaid}
         </pre>
       </StudioCard>
@@ -288,8 +288,8 @@ function TabBody({
   if (tab === "incremental") {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-200">{s.incremental.reason}</p>
-        <p className="mt-3 text-[12px] text-stone-400">
+        <p className="text-[13px] text-stone-800">{s.incremental.reason}</p>
+        <p className="mt-3 text-[12px] text-stone-600">
           Rebuild {s.incremental.rebuildModuleIds.length} · Skipped{" "}
           {s.incremental.skippedModuleIds.length}
         </p>
@@ -303,7 +303,7 @@ function TabBody({
         <ul className="space-y-3 text-[12px]">
           {s.compile.map((c) => (
             <li key={c.id}>
-              <p className="text-stone-100">
+              <p className="text-stone-900">
                 tsc={c.typescript} build={c.build} tests={c.tests} pkg=
                 {c.packageValidation}
               </p>
@@ -311,12 +311,12 @@ function TabBody({
                 {c.durationMs}ms · coverage {c.coveragePercent}%
               </p>
               {c.errors.map((e) => (
-                <p key={e} className="text-rose-300">
+                <p key={e} className="text-rose-700">
                   {e}
                 </p>
               ))}
               {c.warnings.map((w) => (
-                <p key={w} className="text-amber-200">
+                <p key={w} className="text-amber-800">
                   {w}
                 </p>
               ))}
@@ -330,10 +330,10 @@ function TabBody({
   if (tab === "merge") {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-200">
+        <p className="text-[13px] text-stone-800">
           Merged {s.merge.mergedArtifactCount} · silent merge forbidden
         </p>
-        <ul className="mt-3 space-y-2 text-[12px] text-stone-400">
+        <ul className="mt-3 space-y-2 text-[12px] text-stone-600">
           {s.merge.conflicts.map((c) => (
             <li key={c.id}>
               [{c.status}] {c.detail}
@@ -353,8 +353,8 @@ function TabBody({
         <ul className="space-y-3 text-[12px]">
           {s.rollbacks.map((r) => (
             <li key={r.id}>
-              <p className="text-rose-300">{r.failedModuleId}</p>
-              <p className="text-emerald-300/80">
+              <p className="text-rose-700">{r.failedModuleId}</p>
+              <p className="text-emerald-700/80">
                 Restored {r.restoredCheckpointId}
               </p>
               <p className="text-stone-500">{r.detail}</p>
@@ -374,11 +374,11 @@ function TabBody({
         <ul className="space-y-3 text-[12px]">
           {s.timeline.map((t) => (
             <li key={t.id} className="flex gap-3">
-              <span className="w-12 font-mono text-amber-200/90">
+              <span className="w-12 font-mono text-amber-800/90">
                 {t.clockLabel}
               </span>
               <div>
-                <p className="text-stone-100">
+                <p className="text-stone-900">
                   {t.actor} · {t.action}
                 </p>
                 <p className="text-stone-500">{t.detail}</p>
@@ -393,7 +393,7 @@ function TabBody({
   if (tab === "metrics") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-300">
+        <ul className="space-y-2 text-[12px] text-stone-700">
           <li>Compile time: {s.metrics.compileTimeMs}ms</li>
           <li>Build time: {s.metrics.buildTimeMs}ms</li>
           <li>Tests: {s.metrics.testsRun}</li>
@@ -417,7 +417,7 @@ function TabBody({
         <ul className="max-h-[28rem] space-y-2 overflow-y-auto text-[12px]">
           {s.checkpoints.map((c) => (
             <li key={c.id}>
-              <span className="text-stone-100">{c.moduleName}</span>{" "}
+              <span className="text-stone-900">{c.moduleName}</span>{" "}
               <span className="text-stone-500">
                 [{c.validation}] {c.workerId} · resumable
               </span>
@@ -458,7 +458,7 @@ function TabBody({
             onClick={() =>
               run(() => exportBuildAgentSession(session.id, format))
             }
-            className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10"
+            className="rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10"
           >
             Export {format}
           </button>

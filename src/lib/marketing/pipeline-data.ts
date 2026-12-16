@@ -58,7 +58,7 @@ export const NAV_LINKS: NavLink[] = [
 ];
 
 export const HERO = {
-  eyebrow: "NORO",
+  eyebrow: "SelfRelay",
   headlineBefore: "Verified Intelligence",
   headlineAccent: "Operating Core",
   subtext: "Enterprise-grade company intelligence with evidence attached.",
@@ -83,7 +83,7 @@ export const HERO_FLOAT_CARDS = {
 };
 
 export const PIPELINE_SECTION = {
-  title: "From Idea to Production — The NORO Pipeline",
+  title: "From Idea to Production — The SelfRelay Pipeline",
   subtitle: "A complete AI engineering operating system.",
 };
 
@@ -100,7 +100,7 @@ export const PIPELINE_STEPS: PipelineStep[] = [
     id: "blueprint",
     number: "02",
     title: "Blueprint",
-    description: "NORO builds a structured product blueprint.",
+    description: "SelfRelay builds a structured product blueprint.",
     color: "purple",
     icon: "blueprint",
   },
@@ -163,7 +163,7 @@ export const PIPELINE_STEPS: PipelineStep[] = [
 ];
 
 export const WHY_SECTION = {
-  badge: "Why NORO?",
+  badge: "Why SelfRelay?",
   title: "The AI Engineering OS built for serious builders.",
 };
 
@@ -171,7 +171,7 @@ export const FEATURES: FeatureItem[] = [
   {
     id: "prompt",
     title: "No Prompt Engineering",
-    description: "Describe the idea — NORO owns the engineering process.",
+    description: "Describe the idea — SelfRelay owns the engineering process.",
     color: "purple",
     icon: "prompt",
   },
@@ -213,14 +213,14 @@ export const FEATURES: FeatureItem[] = [
 ];
 
 export const DESCRIBE_SECTION = {
-  badge: "See NORO in action",
+  badge: "See SelfRelay in action",
   title: "Describe your idea.",
   example: "Example: CRM for dentists with appointments, payments, and patient portal.",
   placeholder: "Describe your idea...",
   cta: "Generate Project",
   flow: [
     { id: "idea", label: "Your Idea", tone: "blue" as const },
-    { id: "building", label: "NORO is building… 42 sprints planned", tone: "orange" as const },
+    { id: "building", label: "SelfRelay is building… 42 sprints planned", tone: "orange" as const },
     { id: "ready", label: "Production Ready", tone: "green" as const },
   ],
 };
@@ -318,7 +318,7 @@ export const DASHBOARD_MOCK = {
 export const FOOTER = {
   blurb:
     "Verified company intelligence with evidence attached. Official sources, confidence you can inspect, and qualified prospects.",
-  copyright: "© 2026 NORO",
+  copyright: "© 2026 SelfRelay",
   columns: [
     {
       title: "Product",
@@ -337,7 +337,7 @@ export const FOOTER = {
         { href: "/data/docs", label: "Documentation" },
         { href: "/data/sources", label: "Sources" },
         { href: "/data/docs", label: "API Reference" },
-        { href: "/#noro-pay", label: "NORO Pay" },
+        { href: "/#noro-pay", label: "SelfRelay Pay" },
       ],
     },
     {

@@ -1,16 +1,16 @@
-/* NORO landing — approved orbit reference (scoped under .lr) */
+/* SelfRelay landing — approved orbit reference (scoped under .lr) */
 
 .lr-page {
-  background: #03050c;
-  color: #f4f6ff;
+  background: #ffffff;
+  color: #0b152a;
 }
 
 .lr-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(3, 5, 12, 0.72);
+  border-bottom: 1px solid rgba(11, 21, 42, 0.06);
+  background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(18px);
 }
 
@@ -40,7 +40,7 @@
 .lr-nav__link {
   font-size: 14px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(11, 21, 42, 0.82);
   transition: color 0.2s ease;
 }
 
@@ -58,7 +58,7 @@
   display: none;
   font-size: 14px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(11, 21, 42, 0.75);
 }
 
 @media (min-width: 768px) {
@@ -72,41 +72,41 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffffff 0%, #e4eaff 100%);
-  color: #0a1024;
+  background: linear-gradient(180deg, #ffffff 0%, #e8ebf7 100%);
+  color: #ffffff;
   font-size: 13px;
   font-weight: 600;
   padding: 0.55rem 1.25rem;
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.35),
-    0 8px 32px rgba(255, 255, 255, 0.18),
-    0 0 48px rgba(46, 127, 255, 0.22);
+    0 0 0 1px rgba(11, 21, 42, 0.35),
+    0 8px 32px rgba(11, 21, 42, 0.18),
+    0 0 48px rgba(37, 99, 235, 0.22);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .lr-cta:hover {
   transform: translateY(-1px);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.5),
-    0 12px 40px rgba(255, 255, 255, 0.22),
-    0 0 56px rgba(46, 127, 255, 0.32);
+    0 0 0 1px rgba(11, 21, 42, 0.5),
+    0 12px 40px rgba(11, 21, 42, 0.22),
+    0 0 56px rgba(37, 99, 235, 0.32);
 }
 
 .lr-hero {
   position: relative;
   overflow: hidden;
   min-height: min(100dvh, 920px);
-  background: radial-gradient(ellipse 90% 70% at 72% 42%, rgba(46, 127, 255, 0.2) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 50% at 20% 30%, rgba(124, 92, 255, 0.12) 0%, transparent 50%),
-    linear-gradient(180deg, #03050c 0%, #050a18 45%, #030508 100%);
+  background: radial-gradient(ellipse 90% 70% at 72% 42%, rgba(37, 99, 235, 0.2) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 20% 30%, rgba(51, 48, 185, 0.12) 0%, transparent 50%),
+    linear-gradient(180deg, #ffffff 0%, #050a18 45%, #f6f7fb 100%);
 }
 
 .lr-hero__grid {
   pointer-events: none;
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(46, 127, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(46, 127, 255, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
   background-size: 80px 80px;
   mask-image: radial-gradient(ellipse 80% 70% at 65% 45%, black 15%, transparent 70%);
   opacity: 0.7;
@@ -137,7 +137,7 @@
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(0, 217, 255, 0.85);
+  color: rgba(0, 156, 133, 0.85);
 }
 
 .lr-hero__title {
@@ -147,11 +147,11 @@
   line-height: 1.08;
   letter-spacing: -0.03em;
   color: #fff;
-  text-shadow: 0 0 48px rgba(255, 255, 255, 0.1);
+  text-shadow: 0 0 48px rgba(11, 21, 42, 0.1);
 }
 
 .lr-hero__title-accent {
-  background: linear-gradient(90deg, #ffffff 0%, #7c5cff 42%, #2e7fff 68%, #00d9ff 100%);
+  background: linear-gradient(90deg, #ffffff 0%, #3330b9 42%, #2563eb 68%, #009c85 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -162,7 +162,7 @@
   max-width: 34rem;
   font-size: 1.05rem;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(11, 21, 42, 0.58);
 }
 
 .lr-hero__ctas {
@@ -177,7 +177,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(11, 21, 42, 0.32);
   padding: 0.75rem 1.75rem;
   font-size: 14px;
   font-weight: 600;
@@ -186,8 +186,8 @@
 }
 
 .lr-hero__ghost:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.48);
+  background: rgba(11, 21, 42, 0.06);
+  border-color: rgba(11, 21, 42, 0.48);
 }
 
 .lr-hero__bullets {
@@ -203,7 +203,7 @@
   align-items: center;
   gap: 0.65rem;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(11, 21, 42, 0.72);
 }
 
 .lr-hero__bullets li::before {
@@ -211,8 +211,8 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #00d9ff, #2e7fff);
-  box-shadow: 0 0 12px rgba(0, 217, 255, 0.55);
+  background: linear-gradient(135deg, #009c85, #2563eb);
+  box-shadow: 0 0 12px rgba(0, 156, 133, 0.55);
 }
 
 .lr-hero__visual {
@@ -232,16 +232,16 @@
   inset: 0 0 0 0;
   border-radius: 50%;
   overflow: hidden;
-  mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000 58%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000 58%, transparent 78%);
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #0b152a 58%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #0b152a 58%, transparent 78%);
 }
 
 .lr-glass {
-  background: rgba(46, 127, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(11, 21, 42, 0.14);
   backdrop-filter: blur(16px);
   border-radius: 16px;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 16px 48px rgba(11, 21, 42, 0.12);
 }
 
 .lr-panel {
@@ -257,19 +257,19 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(0, 217, 255, 0.9);
+  color: rgba(0, 156, 133, 0.9);
 }
 
 .lr-panel__body {
   margin-top: 0.35rem;
   font-size: 12px;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(11, 21, 42, 0.75);
 }
 
 .lr-products {
   padding: 5rem 0 5.5rem;
-  background: linear-gradient(180deg, #030508 0%, #070d1c 100%);
+  background: linear-gradient(180deg, #f6f7fb 0%, #070d1c 100%);
 }
 
 .lr-products__inner {
@@ -302,20 +302,20 @@
   min-height: 260px;
   padding: 1.5rem;
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(8, 14, 32, 0.65);
+  border: 1px solid rgba(11, 21, 42, 0.1);
+  background: rgba(255, 255, 255, 0.65);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .lr-product-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(46, 127, 255, 0.35);
-  box-shadow: 0 20px 50px rgba(46, 127, 255, 0.12);
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 20px 50px rgba(37, 99, 235, 0.12);
 }
 
 .lr-trust {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(11, 21, 42, 0.08);
+  border-bottom: 1px solid rgba(11, 21, 42, 0.08);
   background: #040810;
   padding: 4rem 0;
 }
@@ -335,8 +335,8 @@
 .lr-trust__cap {
   padding: 1.25rem;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(11, 21, 42, 0.08);
+  background: rgba(11, 21, 42, 0.02);
 }
 
 .lr-trust__metrics {

@@ -31,7 +31,7 @@ export function createIpinfoLiteProvider(opts?: {
       return action === "lookup";
     },
     estimateCost() {
-      return money(0.00002, "IPinfo Lite is free; NORO egress");
+      return money(0.00002, "IPinfo Lite is free; SelfRelay egress");
     },
     async fetch(input): Promise<ProviderFetchResult> {
       requests += 1;

@@ -5,7 +5,7 @@ import { operatorPayload } from "@/lib/noro-data/operator";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "N0RO Data operator",
+  title: "SelfRelay Data operator",
 };
 
 export default async function InternalDataPage() {

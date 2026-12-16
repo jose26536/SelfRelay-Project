@@ -16,7 +16,7 @@ export function NdButton({
     primary: "noro-btn-primary",
     secondary: "noro-btn-secondary",
     ghost: "noro-btn-ghost",
-    danger: "border border-[#ff5c7a]/40 bg-[#ff5c7a]/12 text-[#ffd0d8] hover:bg-[#ff5c7a]/20",
+    danger: "border border-[#d6375a]/40 bg-[#d6375a]/12 text-[#9f1239] hover:bg-[#d6375a]/20",
   }[variant];
   return (
     <button className={ndCls("noro-btn", styles, className)} {...props}>
@@ -128,9 +128,9 @@ export function NdAlert({
   children: ReactNode;
 }) {
   const toneCls = {
-    info: "border-[rgba(124,92,255,0.3)] bg-[rgba(124,92,255,0.08)] text-[#dce9ff]",
-    warn: "border-[rgba(245,185,66,0.35)] bg-[rgba(245,185,66,0.1)] text-[#fff4d6]",
-    danger: "border-[rgba(255,92,122,0.35)] bg-[rgba(255,92,122,0.1)] text-[#ffd0d8]",
+    info: "border-[rgba(51,48,185,0.3)] bg-[rgba(51,48,185,0.08)] text-[#2a27a0]",
+    warn: "border-[rgba(183,121,31,0.35)] bg-[rgba(183,121,31,0.1)] text-[#7a4f0a]",
+    danger: "border-[rgba(214,55,90,0.35)] bg-[rgba(214,55,90,0.1)] text-[#9f1239]",
   }[tone];
   return (
     <div className={ndCls("rounded-xl border px-4 py-3 text-[13px] leading-relaxed", toneCls)}>
@@ -214,7 +214,7 @@ export function NdDialog({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
       <div className="n-card n-card--raised w-full max-w-md p-6">
-        <h2 className="text-lg font-semibold text-white">{title}</h2>
+        <h2 className="text-lg font-semibold text-[var(--fg-1)]">{title}</h2>
         <p className="mt-2 text-[13px] leading-relaxed text-[var(--fg-3)]">{body}</p>
         <div className="mt-5 flex justify-end gap-2">
           <NdButton type="button" variant="ghost" onClick={onCancel} disabled={busy}>

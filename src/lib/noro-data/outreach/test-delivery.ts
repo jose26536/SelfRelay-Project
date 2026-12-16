@@ -55,17 +55,17 @@ export function testDeliveryConfig(env: NodeJS.ProcessEnv) {
 export function composeTestMessage(id: string, from: string, postal: string) {
   const reference = id.slice(-8).toUpperCase();
   return {
-    subject: `N0RO delivery test ${reference}`,
+    subject: `SelfRelay delivery test ${reference}`,
     body: [
-      "This is a one-time delivery test from N0RO (https://n0ro.com).",
+      "This is a one-time delivery test from SelfRelay (https://selfrelay.com).",
       "",
-      "The owner of this inbox asked N0RO to send exactly one test message here to confirm that email from the N0RO outreach system is delivered. It is not marketing and was not sent to any researched contact.",
+      "The owner of this inbox asked SelfRelay to send exactly one test message here to confirm that email from the SelfRelay outreach system is delivered. It is not marketing and was not sent to any researched contact.",
       "",
       `Reference: ${reference}`,
       `Sender: ${from}`,
       `Postal address: ${postal}`,
       "",
-      "N0RO software allows only this one test message to this address. No further messages will be sent.",
+      "SelfRelay software allows only this one test message to this address. No further messages will be sent.",
     ].join("\n"),
   };
 }
@@ -164,7 +164,7 @@ export class TestDeliveryService {
     return this.tx(async state => { const r = this.own(state.testDelivery, accountId); r.delivery = { ...observed, checkedAt: this.now() }; return publicView(r); });
   }
 
-  /** The owner's statement that the message is in the inbox. N0RO cannot observe the inbox itself. */
+  /** The owner's statement that the message is in the inbox. SelfRelay cannot observe the inbox itself. */
   async confirmReceipt(accountId: string, id: string, confirm: boolean) {
     if (confirm !== true) throw Error("explicit_confirmation_required");
     return this.tx(async state => {

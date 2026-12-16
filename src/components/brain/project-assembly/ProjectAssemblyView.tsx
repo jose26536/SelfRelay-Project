@@ -93,7 +93,7 @@ export const ProjectAssemblyView = memo(function ProjectAssemblyView({
 
   if (!data) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-400">
+      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-600">
         {error ?? "Project Specification unavailable."}
       </div>
     );
@@ -112,15 +112,15 @@ export const ProjectAssemblyView = memo(function ProjectAssemblyView({
       />
 
       {error ? (
-        <p className="mt-4 text-[13px] text-rose-400">{error}</p>
+        <p className="mt-4 text-[13px] text-rose-600">{error}</p>
       ) : null}
 
       {blocked ? (
         <StudioCard className="mt-4">
-          <p className="text-[13px] text-amber-200">
+          <p className="text-[13px] text-amber-800">
             Assembly blocked until every input package is approved:
           </p>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-400">
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-600">
             {data.blockingIssues.map((issue) => (
               <li key={issue}>{issue}</li>
             ))}
@@ -133,7 +133,7 @@ export const ProjectAssemblyView = memo(function ProjectAssemblyView({
           type="button"
           disabled={busy || blocked}
           onClick={() => run(() => runProjectAssembly(projectId))}
-          className="rounded-full bg-stone-100 px-4 py-2 text-[12px] font-medium text-stone-950 disabled:opacity-50"
+          className="rounded-full bg-stone-900 px-4 py-2 text-[12px] font-medium text-stone-50 disabled:opacity-50"
         >
           Assemble Project Specification
         </button>
@@ -155,7 +155,7 @@ export const ProjectAssemblyView = memo(function ProjectAssemblyView({
         <MetricTile label="Status" value={session?.status ?? "none"} />
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-white/[0.04] p-1 ring-1 ring-white/10">
+      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-[#0b152a]/[0.04] p-1 ring-1 ring-[#0b152a]/10">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -163,8 +163,8 @@ export const ProjectAssemblyView = memo(function ProjectAssemblyView({
             onClick={() => setTab(t.id)}
             className={`rounded-full px-3 py-1.5 text-[11px] transition ${
               tab === t.id
-                ? "bg-stone-100 text-stone-950"
-                : "text-stone-400 hover:text-stone-200"
+                ? "bg-stone-900 text-stone-50"
+                : "text-stone-600 hover:text-stone-800"
             }`}
           >
             {t.label}
@@ -213,7 +213,7 @@ function TabBody({
   if (!session) {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-400">
+        <p className="text-[13px] text-stone-600">
           No Project Specification yet. Assemble after all packages are ready.
         </p>
       </StudioCard>
@@ -225,14 +225,14 @@ function TabBody({
   if (tab === "overview") {
     return (
       <StudioCard>
-        <p className="text-[14px] text-stone-100">{spec.overview.vision}</p>
-        <p className="mt-3 text-[12px] text-stone-400">
+        <p className="text-[14px] text-stone-900">{spec.overview.vision}</p>
+        <p className="mt-3 text-[12px] text-stone-600">
           {spec.overview.businessScope}
         </p>
-        <p className="mt-2 text-[12px] text-stone-400">
+        <p className="mt-2 text-[12px] text-stone-600">
           {spec.overview.systemScope}
         </p>
-        <ul className="mt-4 list-disc space-y-1 pl-5 text-[12px] text-stone-300">
+        <ul className="mt-4 list-disc space-y-1 pl-5 text-[12px] text-stone-700">
           {spec.overview.objectives.map((o) => (
             <li key={o}>{o}</li>
           ))}
@@ -244,11 +244,11 @@ function TabBody({
   if (tab === "architecture") {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-300">{spec.architecture.summary}</p>
-        <ul className="mt-4 space-y-3 text-[12px] text-stone-400">
+        <p className="text-[13px] text-stone-700">{spec.architecture.summary}</p>
+        <ul className="mt-4 space-y-3 text-[12px] text-stone-600">
           {spec.architecture.layers.map((l) => (
             <li key={l.id}>
-              <span className="text-stone-100">{l.name}</span>
+              <span className="text-stone-900">{l.name}</span>
               <ul className="mt-1 list-disc pl-5">
                 {l.responsibilities.map((r) => (
                   <li key={r}>{r}</li>
@@ -257,7 +257,7 @@ function TabBody({
             </li>
           ))}
         </ul>
-        <pre className="mt-4 overflow-x-auto rounded-lg bg-black/40 p-3 text-[11px] text-stone-400">
+        <pre className="mt-4 overflow-x-auto rounded-lg bg-[#0b152a]/[0.04] p-3 text-[11px] text-stone-600">
           {spec.architecture.mermaid}
         </pre>
       </StudioCard>
@@ -267,10 +267,10 @@ function TabBody({
   if (tab === "modules") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-300">
+        <ul className="space-y-2 text-[12px] text-stone-700">
           {spec.modules.map((m) => (
             <li key={m.id}>
-              <span className="text-stone-100">{m.name}</span>{" "}
+              <span className="text-stone-900">{m.name}</span>{" "}
               <span className="text-stone-500">[{m.layer}]</span> — {m.purpose}
             </li>
           ))}
@@ -282,10 +282,10 @@ function TabBody({
   if (tab === "dependencies") {
     return (
       <StudioCard>
-        <p className="text-[12px] text-stone-400">
+        <p className="text-[12px] text-stone-600">
           Backend → Database → API → Frontend → QA
         </p>
-        <ul className="mt-3 max-h-80 space-y-1 overflow-y-auto text-[11px] text-stone-400">
+        <ul className="mt-3 max-h-80 space-y-1 overflow-y-auto text-[11px] text-stone-600">
           {spec.dependencies.edges.slice(0, 80).map((e) => (
             <li key={e.id}>
               {e.from} → {e.to}
@@ -293,11 +293,11 @@ function TabBody({
           ))}
         </ul>
         {spec.dependencies.cycles.length ? (
-          <p className="mt-3 text-[12px] text-rose-400">
+          <p className="mt-3 text-[12px] text-rose-600">
             Cycles: {spec.dependencies.cycles.length}
           </p>
         ) : (
-          <p className="mt-3 text-[12px] text-emerald-400/80">No cycles</p>
+          <p className="mt-3 text-[12px] text-emerald-600/80">No cycles</p>
         )}
       </StudioCard>
     );
@@ -306,10 +306,10 @@ function TabBody({
   if (tab === "roadmap") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-300">
+        <ul className="space-y-2 text-[12px] text-stone-700">
           {spec.roadmap.map((r) => (
             <li key={r.phaseId}>
-              Phase {r.order}: <span className="text-stone-100">{r.phaseName}</span>{" "}
+              Phase {r.order}: <span className="text-stone-900">{r.phaseName}</span>{" "}
               — {r.packages.join(", ") || "none"}
             </li>
           ))}
@@ -321,7 +321,7 @@ function TabBody({
   if (tab === "folder") {
     return (
       <StudioCard>
-        <ul className="space-y-1 font-mono text-[12px] text-stone-400">
+        <ul className="space-y-1 font-mono text-[12px] text-stone-600">
           {spec.folderStructure.map((n) => (
             <li key={n.path}>{n.path}</li>
           ))}
@@ -333,7 +333,7 @@ function TabBody({
   if (tab === "validation") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-300">
+        <ul className="space-y-2 text-[12px] text-stone-700">
           {spec.validation.length === 0 ? (
             <li className="text-stone-500">No issues</li>
           ) : (
@@ -351,13 +351,13 @@ function TabBody({
   if (tab === "readiness") {
     return (
       <StudioCard>
-        <p className="text-[14px] text-stone-100">
+        <p className="text-[14px] text-stone-900">
           Overall: {spec.readiness.overall}
         </p>
-        <ul className="mt-3 space-y-2 text-[12px] text-stone-400">
+        <ul className="mt-3 space-y-2 text-[12px] text-stone-600">
           {spec.readiness.dimensions.map((d) => (
             <li key={d.id}>
-              <span className="text-stone-200">
+              <span className="text-stone-800">
                 {d.label}: {d.score}
               </span>{" "}
               — {d.explanation}
@@ -371,7 +371,7 @@ function TabBody({
   if (tab === "history") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-400">
+        <ul className="space-y-2 text-[12px] text-stone-600">
           {session.history.map((h) => (
             <li key={h.id}>
               {h.action}: {h.note}
@@ -383,7 +383,7 @@ function TabBody({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Add comment"
-            className="flex-1 rounded-lg bg-white/[0.04] px-3 py-2 text-[12px] text-stone-200 ring-1 ring-white/10"
+            className="flex-1 rounded-lg bg-[#0b152a]/[0.04] px-3 py-2 text-[12px] text-stone-800 ring-1 ring-[#0b152a]/10"
           />
           <button
             type="button"
@@ -394,7 +394,7 @@ function TabBody({
                 setComment("");
               })
             }
-            className="rounded-full bg-stone-100 px-3 py-1.5 text-[11px] text-stone-950 disabled:opacity-50"
+            className="rounded-full bg-stone-900 px-3 py-1.5 text-[11px] text-stone-50 disabled:opacity-50"
           >
             Comment
           </button>
@@ -414,13 +414,13 @@ function TabBody({
             onClick={() =>
               run(() => exportProjectAssemblySession(session.id, format))
             }
-            className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10 disabled:opacity-50"
+            className="rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
           >
             Export {format}
           </button>
         ))}
       </div>
-      <ul className="mt-4 space-y-1 text-[12px] text-stone-400">
+      <ul className="mt-4 space-y-1 text-[12px] text-stone-600">
         {session.exports.map((e) => (
           <li key={`${e.format}-${e.filename}-${e.createdAt}`}>
             {e.format} — {e.filename}

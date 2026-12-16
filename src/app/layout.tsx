@@ -36,10 +36,10 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "N0RO — Company intelligence with evidence attached",
+  title: "SelfRelay — Company intelligence with evidence attached",
   description:
-    "N0RO Leads, Commerce, Verify and Intelligence: company data from official registries and public sources, with the source, date and confidence on every fact.",
-  applicationName: "N0RO",
+    "SelfRelay Leads, Commerce, Verify and Intelligence: company data from official registries and public sources, with the source, date and confidence on every fact.",
+  applicationName: "SelfRelay",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -63,7 +63,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} ${jetbrains.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
-      <body className="n-app min-h-dvh bg-[#07080f] text-[var(--fg-1)]">
+      <body className="n-app min-h-dvh bg-[var(--ink-1)] text-[var(--fg-1)]">
         <SessionProvider><BehaviorBeacon />
           <AskAiProvider>
             <LaunchVisit />

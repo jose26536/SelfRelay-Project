@@ -14,20 +14,20 @@ import { PageHeader, StatusBadge } from "@/components/n0ro/brand";
 const exampleProfile = exampleProfileJson as VerifiedProfile;
 
 export const metadata: Metadata = {
-  title: "N0RO Verify — evidence-backed company verification",
+  title: "SelfRelay Verify — evidence-backed company verification",
   description:
-    "Give N0RO a company name. Get a verified profile with source and confidence on every field. $39/mo · 2-day trial · card required.",
+    "Give SelfRelay a company name. Get a verified profile with source and confidence on every field. $39/mo · 2-day trial · card required.",
   openGraph: {
-    title: "N0RO Verify — evidence-backed company verification",
+    title: "SelfRelay Verify — evidence-backed company verification",
     description:
       "Company identity checks with GLEIF + SEC EDGAR evidence. $39/mo · 2-day trial · card required.",
-    url: "https://n0ro.com/verify",
-    siteName: "N0RO",
+    url: "https://selfrelay.com/verify",
+    siteName: "SelfRelay",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "N0RO Verify",
+    title: "SelfRelay Verify",
     description: "Evidence-backed company identity. $39/mo · 2-day trial · card required.",
   },
 };
@@ -64,7 +64,7 @@ const FAQ = [
   { q: "Is this scraped?", a: "No — official registries only for this product path (GLEIF and SEC EDGAR today)." },
   { q: "How fresh is the data?", a: "Per field. Each result shows the source and the retrieval timestamp inline." },
   { q: "Can I check any company?", a: "Legal-entity identity and registration facts are in scope. Funding rounds, hiring signals and personal contacts are out of scope for this product." },
-  { q: "What happens when names collide?", a: "N0RO lists the matching official records and lets you pick. It never merges entities on your behalf." },
+  { q: "What happens when names collide?", a: "SelfRelay lists the matching official records and lets you pick. It never merges entities on your behalf." },
 ];
 
 export default function VerifyLandingPage() {
@@ -74,7 +74,7 @@ export default function VerifyLandingPage() {
         product="verify"
         eyebrow="Verify · Company verification"
         title="Verify a company with evidence"
-        description="Give N0RO a company name. Get the legal identity from official registries, with status, source, link and retrieval time on every field — not a guess, not a scrape."
+        description="Give SelfRelay a company name. Get the legal identity from official registries, with status, source, link and retrieval time on every field — not a guess, not a scrape."
       />
       <div id="verify-box" className="scroll-mt-24">
         <LaunchOffer product="verify" />
@@ -89,11 +89,11 @@ export default function VerifyLandingPage() {
             <ol className="mt-8 space-y-5">
               {[
                 ["You give a name", "Legal name, brand or domain."],
-                ["N0RO resolves the entity", "GLEIF first; SEC EDGAR issuer match where a close title exists."],
+                ["SelfRelay resolves the entity", "GLEIF first; SEC EDGAR issuer match where a close title exists."],
                 ["You get every field with its receipt", "Status, source, link and retrieval time — including honest gaps."],
               ].map(([t, b], i) => (
                 <li key={t} className="flex gap-4">
-                  <span className="n-mono grid h-7 w-7 flex-none place-items-center rounded-lg border border-[var(--line-2)] text-[12px] text-[#2BD982]">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="n-mono grid h-7 w-7 flex-none place-items-center rounded-lg border border-[var(--line-2)] text-[12px] text-[#15803d]">{String(i + 1).padStart(2, "0")}</span>
                   <span>
                     <span className="block text-[16px] font-semibold">{t}</span>
                     <span className="mt-0.5 block text-[14px] text-[var(--fg-3)]">{b}</span>
@@ -121,7 +121,7 @@ export default function VerifyLandingPage() {
             { icon: GitMerge, t: "No silent merges", b: "Ambiguous names return candidates. You pick the entity." },
           ].map((c) => (
             <div key={c.t} className="n-card p-5">
-              <c.icon className="h-5 w-5 text-[#2BD982]" strokeWidth={1.7} />
+              <c.icon className="h-5 w-5 text-[#15803d]" strokeWidth={1.7} />
               <p className="mt-3 text-[14px] font-semibold">{c.t}</p>
               <p className="mt-1 text-[13px] text-[var(--fg-3)]">{c.b}</p>
             </div>
@@ -132,11 +132,11 @@ export default function VerifyLandingPage() {
       <section id="sources" className="mt-16 scroll-mt-24 border-t border-[var(--line-1)] pt-12">
         <p className="n-eyebrow">Registry sources</p>
         <h2 className="n-h2 mt-3">Sources in this product</h2>
-        <p className="n-body mt-3 max-w-2xl">Verify queries these registries directly. Other N0RO sources exist in the broader platform but are not claimed here until this path uses them.</p>
+        <p className="n-body mt-3 max-w-2xl">Verify queries these registries directly. Other SelfRelay sources exist in the broader platform but are not claimed here until this path uses them.</p>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {SOURCES.map((s) => (
             <div key={s.name} className="n-card flex items-start gap-4 p-5">
-              <span className="n-product-icon n-product-icon--lg" style={{ ["--accent" as string]: "#2BD982" }}><Landmark strokeWidth={1.8} /></span>
+              <span className="n-product-icon n-product-icon--lg" style={{ ["--accent" as string]: "#15803d" }}><Landmark strokeWidth={1.8} /></span>
               <div>
                 <p className="text-[16px] font-semibold">{s.name}</p>
                 <p className="mt-1 text-[13px] text-[var(--fg-3)]">{s.role}</p>
@@ -149,7 +149,7 @@ export default function VerifyLandingPage() {
           <ul className="mt-4 grid gap-2 md:grid-cols-2">
             {SEGMENTS.map((seg) => (
               <li key={seg} className="flex items-center gap-3 rounded-xl border border-[var(--line-1)] px-4 py-3 text-[14px] text-[var(--fg-2)]">
-                <Check className="h-4 w-4 flex-none text-[#2BD982]" /> {seg}
+                <Check className="h-4 w-4 flex-none text-[#15803d]" /> {seg}
               </li>
             ))}
           </ul>
@@ -172,15 +172,15 @@ export default function VerifyLandingPage() {
             </dl>
           </div>
           <div className="n-frame self-start p-7">
-            <p className="text-[13px] font-semibold text-[#2BD982]">N0RO Verify</p>
+            <p className="text-[13px] font-semibold text-[#15803d]">SelfRelay Verify</p>
             <p className="mt-4 flex items-baseline gap-1.5">
               <span className="text-[48px] font-semibold tracking-[-0.04em]">${VERIFY_PAID_MONTHLY_USD}</span>
               <span className="text-[14px] text-[var(--fg-3)]">/ month</span>
             </p>
             <ul className="mt-5 space-y-2.5 text-[14px] text-[var(--fg-2)]">
-              <li className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 text-[#2BD982]" /> {VERIFY_PAID_CHECKS} checks per billing month after trial</li>
-              <li className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 text-[#2BD982]" /> Up to {VERIFY_FREE_LIMIT} registry checks in the 2-day trial</li>
-              <li className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 text-[#2BD982]" /> Source, status and retrieval time on every field</li>
+              <li className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 text-[#15803d]" /> {VERIFY_PAID_CHECKS} checks per billing month after trial</li>
+              <li className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 text-[#15803d]" /> Up to {VERIFY_FREE_LIMIT} registry checks in the 2-day trial</li>
+              <li className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 text-[#15803d]" /> Source, status and retrieval time on every field</li>
             </ul>
             <a href="/data/billing?product=verify#verify" className="n-btn n-btn--primary mt-7 w-full">Start free trial</a>
             <p className="n-mono mt-3 text-[12px] text-[var(--fg-4)]">Card required for the trial and for paid allowance after it.</p>

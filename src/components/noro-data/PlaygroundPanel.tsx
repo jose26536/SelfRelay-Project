@@ -74,7 +74,7 @@ export function PlaygroundPanel({
   }
 
   if (!spec) {
-    return <NdEmpty title="No endpoints" body="No live N0RO Data endpoints are enabled." />;
+    return <NdEmpty title="No endpoints" body="No live SelfRelay Data endpoints are enabled." />;
   }
 
   return (
@@ -92,7 +92,7 @@ export function PlaygroundPanel({
             }}
             aria-pressed={endpoint === c.id}
             className={`block min-h-10 flex-none whitespace-nowrap rounded-lg border px-3 py-2 text-left text-[13px] lg:w-full ${
-              endpoint === c.id ? "border-[var(--line-3)] bg-white/[0.06] text-[var(--fg-1)]" : "border-transparent text-[var(--fg-3)] hover:bg-white/[0.04] hover:text-[var(--fg-1)]"
+              endpoint === c.id ? "border-[var(--line-3)] bg-[#0b152a]/[0.06] text-[var(--fg-1)]" : "border-transparent text-[var(--fg-3)] hover:bg-[#0b152a]/[0.04] hover:text-[var(--fg-1)]"
             }`}
           >
             {c.category}/{c.action}
@@ -106,7 +106,7 @@ export function PlaygroundPanel({
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            className="mt-3 h-36 w-full rounded-lg border border-white/10 bg-black p-3 font-mono text-[12px] text-emerald-200 outline-none focus:border-violet-400/70"
+            className="mt-3 h-36 w-full rounded-lg border border-[#0b152a]/10 bg-white p-3 font-mono text-[12px] text-emerald-800 outline-none focus:border-violet-600/70"
             spellCheck={false}
           />
           <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -123,7 +123,7 @@ export function PlaygroundPanel({
               </NdButton>
             ) : null}
           </div>
-          {error ? <p className="mt-3 text-sm text-rose-300">{error}</p> : null}
+          {error ? <p className="mt-3 text-sm text-rose-700">{error}</p> : null}
         </NdCard>
         {meta ? <p className="text-[12px] text-[var(--fg-3)]">{meta}</p> : null}
         {out ? <NdCode>{out}</NdCode> : <NdEmpty title="No response yet" body="Run a request against production with your session key." />}

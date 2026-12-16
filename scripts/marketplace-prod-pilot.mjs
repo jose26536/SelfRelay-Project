@@ -5,7 +5,7 @@
  * Writes evidence JSON to reports/noro-data/PILOT_E2E_EVIDENCE.json
  *
  * Usage:
- *   PILOT_BASE=https://n0ro.com node scripts/marketplace-prod-pilot.mjs
+ *   PILOT_BASE=https://selfrelay.com node scripts/marketplace-prod-pilot.mjs
  *   PILOT_OPERATOR_KEY=…  optional; if unset, admin steps expect PILOT_ADMIN cookie jar after bootstrap
  */
 
@@ -13,7 +13,7 @@ import { createWriteStream, mkdirSync, writeFileSync, readFileSync, existsSync }
 import { randomBytes } from "node:crypto";
 import { resolve } from "node:path";
 
-const BASE = (process.env.PILOT_BASE || "https://n0ro.com").replace(/\/$/, "");
+const BASE = (process.env.PILOT_BASE || "https://selfrelay.com").replace(/\/$/, "");
 const stamp = new Date().toISOString().replace(/[:.]/g, "-");
 const suffix = randomBytes(3).toString("hex");
 const PASSWORD = process.env.PILOT_PASSWORD || `Pilot-Synth-${suffix}-9x!`;
@@ -146,10 +146,10 @@ async function putProfile(who, role) {
     body: JSON.stringify({
       role,
       displayName: `SYNTH ${role} ${suffix}`,
-      organization: "NORO Synthetic Pilot Org — NOT REAL DATA",
+      organization: "SelfRelay Synthetic Pilot Org — NOT REAL DATA",
       country: "MA",
       businessContact: who.email,
-      website: "https://n0ro.com",
+      website: "https://selfrelay.com",
       businessType: "synthetic_pilot",
     }),
   });
@@ -185,7 +185,7 @@ async function main() {
     body: JSON.stringify({
       role: "admin",
       displayName: `SYNTH admin ${suffix}`,
-      organization: "NORO Synthetic Pilot Ops",
+      organization: "SelfRelay Synthetic Pilot Ops",
       country: "MA",
       businessContact: accounts.admin.email,
       businessType: "synthetic_pilot",
@@ -296,9 +296,9 @@ async function runWithOperator(opKey) {
     body: JSON.stringify({
       title: `[SYNTHETIC PILOT ${suffix}] Fake Companies Fixture — DO NOT TREAT AS REAL`,
       description:
-        "SYNTHETIC TEST DATA ONLY. Generated for N0RO marketplace pilot. Not real companies. Withdraw after test.",
+        "SYNTHETIC TEST DATA ONLY. Generated for SelfRelay marketplace pilot. Not real companies. Withdraw after test.",
       represents: "Synthetic company rows for QA",
-      origin: "Generated in NORO pilot script",
+      origin: "Generated in SelfRelay pilot script",
       hasShareSellRights: true,
       licenceName: "Synthetic Pilot Licence",
       proposedPriceCents: 500,
@@ -347,7 +347,7 @@ async function runWithOperator(opKey) {
     method: "POST",
     body: JSON.stringify({
       sourceName: "Synthetic generator",
-      ownershipAuthority: "NORO Synthetic Pilot Org",
+      ownershipAuthority: "SelfRelay Synthetic Pilot Org",
       collectionMethod: "Programmatically generated for QA",
       licenceName: "Synthetic Pilot Licence",
       licenceUrl: null,

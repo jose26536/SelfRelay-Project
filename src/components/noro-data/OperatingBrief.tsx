@@ -14,8 +14,8 @@ const MODE_LABEL: Record<BriefMode, string> = {
 };
 
 const TONE: Record<"ok" | "warn" | "muted", string> = {
-  ok: "text-[#4ee59a]",
-  warn: "text-[#f5c96a]",
+  ok: "text-[#087a48]",
+  warn: "text-[#92600e]",
   muted: "text-[var(--fg-3)]",
 };
 
@@ -36,7 +36,7 @@ export function OperatingBrief({ product }: { product: NoroProductId | "verify" 
     return (
       <section className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-[var(--line-1)] bg-[var(--ink-2)] px-4 py-2.5" aria-label={`${brief.title} operating brief`}>
         <p className="flex items-center gap-2 text-[13px] text-[var(--fg-2)]">
-          <span className="grid h-4 w-4 place-items-center rounded-full bg-[#00C853]/20 text-[#4ee59a]"><Check className="h-3 w-3" /></span>
+          <span className="grid h-4 w-4 place-items-center rounded-full bg-[#0a9a5c]/20 text-[#087a48]"><Check className="h-3 w-3" /></span>
           {brief.title} is ready · {brief.situation}
         </p>
         <button type="button" className="text-[12px] text-[var(--fg-3)] hover:text-[var(--fg-1)]" onClick={() => setOpen(true)}>Details</button>
@@ -54,7 +54,7 @@ export function OperatingBrief({ product }: { product: NoroProductId | "verify" 
         <ol className="hidden flex-wrap items-center gap-1.5 sm:flex">
           {steps.map((s, i) => (
             <li key={s.label} className="flex items-center gap-1.5">
-              <span className={`inline-flex h-6 items-center gap-1.5 rounded-lg border px-2 text-[12px] ${s.done ? "border-[#00C853]/30 bg-[#00C853]/10 text-[#4ee59a]" : "border-[var(--line-2)] text-[var(--fg-3)]"}`}>
+              <span className={`inline-flex h-6 items-center gap-1.5 rounded-lg border px-2 text-[12px] ${s.done ? "border-[#0a9a5c]/30 bg-[#0a9a5c]/10 text-[#087a48]" : "border-[var(--line-2)] text-[var(--fg-3)]"}`}>
                 {s.done ? <Check className="h-3 w-3" /> : <span className="h-1.5 w-1.5 rounded-full bg-current opacity-60" />}
                 {s.label}
               </span>
@@ -76,7 +76,7 @@ export function OperatingBrief({ product }: { product: NoroProductId | "verify" 
       {open ? (
         <div className="grid gap-6 border-t border-[var(--line-1)] px-4 py-5 sm:px-5 md:grid-cols-3">
           <div>
-            <p className="n-eyebrow">What N0RO knows</p>
+            <p className="n-eyebrow">What SelfRelay knows</p>
             <ul className="mt-3 space-y-2">
               {brief.known.map((f) => (
                 <li key={f.label} className="flex justify-between gap-3 text-[13px]">

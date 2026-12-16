@@ -27,7 +27,7 @@ export async function fetchMarketplaceApiSource(
 
   const headers: Record<string, string> = {
     accept: "application/json,text/csv,text/plain,*/*",
-    "user-agent": "N0RO-Marketplace-API-Source/1.0",
+    "user-agent": "SelfRelay-Marketplace-API-Source/1.0",
   };
   if (input.bearerToken?.trim()) {
     headers.authorization = `Bearer ${input.bearerToken.trim()}`;

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MCP_TOOL_CONTRACT } from "@/lib/noro-data/intelligence";
 
 export const metadata = {
-  title: "Intelligence APIs — N0RO Data",
+  title: "Intelligence APIs — SelfRelay Data",
   description: "Store-first intelligence: search, trends, entities, watchlists, historical metrics.",
 };
 
@@ -16,28 +16,28 @@ export default function IntelligenceDocs() {
           Authorization: <code>Bearer noro_…</code>. Historical snapshots are ECB and World Bank
           only. YouTube is TTL-cached, never a derived-metrics corpus.
         </p>
-        <pre className="n-code mt-6 overflow-auto">{`curl -s https://n0ro.com/api/v1/noro-data/trends \\
+        <pre className="n-code mt-6 overflow-auto">{`curl -s https://selfrelay.com/api/v1/noro-data/trends \\
   -H "Authorization: Bearer noro_…"
 
-curl -s https://n0ro.com/api/v1/noro-data/search \\
+curl -s https://selfrelay.com/api/v1/noro-data/search \\
   -H "Authorization: Bearer noro_…" \\
   -H "content-type: application/json" \\
   -d '{"query":"EUR"}'
 
-curl -s https://n0ro.com/api/v1/noro-data/companies/search \\
+curl -s https://selfrelay.com/api/v1/noro-data/companies/search \\
   -H "Authorization: Bearer noro_…" \\
   -H "content-type: application/json" \\
   -d '{"q":"OpenAI"}'
 
-curl -s https://n0ro.com/api/v1/noro-data/companies/ecb.europa.eu \\
+curl -s https://selfrelay.com/api/v1/noro-data/companies/ecb.europa.eu \\
   -H "Authorization: Bearer noro_…"
 
-curl -s https://n0ro.com/api/v1/noro-data/watchlists \\
+curl -s https://selfrelay.com/api/v1/noro-data/watchlists \\
   -H "Authorization: Bearer noro_…" \\
   -H "content-type: application/json" \\
   -d '{"name":"core","targets":[{"key":"fxpair:EUR/USD","type":"fx_pair"}]}'
 
-curl -s https://n0ro.com/api/v1/noro-data/entities/fxpair%3AEUR%2FUSD \\
+curl -s https://selfrelay.com/api/v1/noro-data/entities/fxpair%3AEUR%2FUSD \\
   -H "Authorization: Bearer noro_…"`}</pre>
         <h2 className="n-eyebrow mt-12">
           Endpoints

@@ -68,7 +68,7 @@ export function BackendArchitectPanel({
               (current.status !== "draft" && current.status !== "review")
             }
             onClick={onRun}
-            className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+            className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
           >
             {bad ? "Regenerate" : "Run architect"}
           </button>
@@ -76,7 +76,7 @@ export function BackendArchitectPanel({
             type="button"
             disabled={busy || !bad || bad.status !== "draft"}
             onClick={() => onTransition("review")}
-            className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+            className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
           >
             Send to review
           </button>
@@ -90,7 +90,7 @@ export function BackendArchitectPanel({
               bad.blockingIssues.length > 0
             }
             onClick={() => onTransition("approved")}
-            className="rounded-full bg-stone-100 px-4 py-2 text-[13px] font-medium text-stone-950 disabled:opacity-40"
+            className="rounded-full bg-stone-900 px-4 py-2 text-[13px] font-medium text-stone-50 disabled:opacity-40"
           >
             Approve decision
           </button>
@@ -98,7 +98,7 @@ export function BackendArchitectPanel({
       </div>
 
       {!saReady ? (
-        <div className="rounded-2xl bg-amber-500/10 px-4 py-3 text-[13px] text-amber-100 ring-1 ring-amber-500/20">
+        <div className="rounded-2xl bg-amber-500/10 px-4 py-3 text-[13px] text-amber-900 ring-1 ring-amber-500/20">
           Approve a Software Architect decision before running Backend Architect.
         </div>
       ) : null}
@@ -111,8 +111,8 @@ export function BackendArchitectPanel({
             onClick={() => setSection(item.id)}
             className={`rounded-full px-3 py-1.5 text-[12px] transition ${
               section === item.id
-                ? "bg-white/[0.08] text-stone-50"
-                : "text-stone-400 hover:text-stone-200"
+                ? "bg-[#0b152a]/[0.08] text-stone-950"
+                : "text-stone-600 hover:text-stone-800"
             }`}
           >
             {item.label}
@@ -156,11 +156,11 @@ function Overview({ bad }: { bad: BackendArchitectureDecision }) {
         <MetricTile label="API" value={bad.api.style} />
       </div>
       <StudioCard>
-        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
           Decision
         </p>
-        <p className="mt-2 text-[18px] text-stone-50">{bad.decision}</p>
-        <p className="mt-3 text-[13px] text-stone-400">{bad.rationale}</p>
+        <p className="mt-2 text-[18px] text-stone-950">{bad.decision}</p>
+        <p className="mt-3 text-[13px] text-stone-600">{bad.rationale}</p>
       </StudioCard>
       <StudioCard>
         <List title="Pros" items={bad.pros} />
@@ -181,8 +181,8 @@ function Framework({ bad }: { bad: BackendArchitectureDecision }) {
             <Pill>{`score ${row.total}`}</Pill>
             {row.framework === bad.framework ? <Pill>selected</Pill> : null}
           </div>
-          <p className="mt-3 text-[13px] text-stone-400">{row.summary}</p>
-          <p className="mt-2 text-[11px] text-stone-600">
+          <p className="mt-3 text-[13px] text-stone-600">{row.summary}</p>
+          <p className="mt-2 text-[11px] text-stone-400">
             DDD {row.criteria.dddCompatibility} · CQRS{" "}
             {row.criteria.cqrsCompatibility} · Events{" "}
             {row.criteria.eventDrivenCompatibility} · Services{" "}
@@ -278,7 +278,7 @@ function Validation({ bad }: { bad: BackendArchitectureDecision }) {
             <Pill>{v.severity}</Pill>
             <Pill>{v.type.replace(/_/g, " ")}</Pill>
           </div>
-          <p className="mt-3 text-[14px] text-stone-100">{v.summary}</p>
+          <p className="mt-3 text-[14px] text-stone-900">{v.summary}</p>
         </StudioCard>
       ))}
     </div>
@@ -312,8 +312,8 @@ function Alternatives({ bad }: { bad: BackendArchitectureDecision }) {
       {bad.alternatives.map((alt) => (
         <StudioCard key={alt.framework}>
           <Pill>{`score ${alt.total}`}</Pill>
-          <p className="mt-3 text-[15px] text-stone-50">{alt.framework}</p>
-          <p className="mt-2 text-[13px] text-stone-400">{alt.summary}</p>
+          <p className="mt-3 text-[15px] text-stone-950">{alt.framework}</p>
+          <p className="mt-2 text-[13px] text-stone-600">{alt.summary}</p>
         </StudioCard>
       ))}
     </div>
@@ -325,8 +325,8 @@ function History({ bad }: { bad: BackendArchitectureDecision }) {
     <StudioCard>
       <ul className="space-y-2">
         {[...bad.history].reverse().map((h) => (
-          <li key={h.id} className="text-[13px] text-stone-400">
-            <span className="text-stone-200">{h.action}</span> — {h.note}
+          <li key={h.id} className="text-[13px] text-stone-600">
+            <span className="text-stone-800">{h.action}</span> — {h.note}
           </li>
         ))}
       </ul>
@@ -350,7 +350,7 @@ function Export({ bad }: { bad: BackendArchitectureDecision }) {
     <button
       type="button"
       onClick={download}
-      className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+      className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
     >
       Export decision JSON
     </button>
@@ -360,12 +360,12 @@ function Export({ bad }: { bad: BackendArchitectureDecision }) {
 function List({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="mt-4 first:mt-0">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
         {title}
       </p>
       <ul className="mt-2 space-y-1">
         {items.map((item) => (
-          <li key={item} className="text-[13px] text-stone-400">
+          <li key={item} className="text-[13px] text-stone-600">
             — {item}
           </li>
         ))}
@@ -377,17 +377,17 @@ function List({ title, items }: { title: string; items: string[] }) {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="mt-3 first:mt-0">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
         {label}
       </p>
-      <p className="mt-1 text-[13px] text-stone-300">{value}</p>
+      <p className="mt-1 text-[13px] text-stone-700">{value}</p>
     </div>
   );
 }
 
 function Pill({ children }: { children: string }) {
   return (
-    <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-300 ring-1 ring-white/10">
+    <span className="rounded-full bg-[#0b152a]/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-700 ring-1 ring-[#0b152a]/10">
       {children}
     </span>
   );

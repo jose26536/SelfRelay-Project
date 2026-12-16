@@ -92,7 +92,7 @@ export const ImplementationFactoryView = memo(
 
     if (!data) {
       return (
-        <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-400">
+        <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-600">
           {error ?? "Implementation Factory unavailable."}
         </div>
       );
@@ -111,15 +111,15 @@ export const ImplementationFactoryView = memo(
         />
 
         {error ? (
-          <p className="mt-4 text-[13px] text-rose-400">{error}</p>
+          <p className="mt-4 text-[13px] text-rose-600">{error}</p>
         ) : null}
 
         {blocked ? (
           <StudioCard className="mt-4">
-            <p className="text-[13px] text-amber-200">
+            <p className="text-[13px] text-amber-800">
               Generation blocked until approved packages are ready:
             </p>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-400">
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-600">
               {data.blockingIssues.map((issue) => (
                 <li key={issue}>{issue}</li>
               ))}
@@ -129,7 +129,7 @@ export const ImplementationFactoryView = memo(
 
         {!blocked && data.softWarnings.length > 0 ? (
           <StudioCard className="mt-4">
-            <p className="text-[12px] text-stone-400">Soft inputs missing:</p>
+            <p className="text-[12px] text-stone-600">Soft inputs missing:</p>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-[11px] text-stone-500">
               {data.softWarnings.map((w) => (
                 <li key={w}>{w}</li>
@@ -143,7 +143,7 @@ export const ImplementationFactoryView = memo(
             type="button"
             disabled={busy || blocked}
             onClick={() => run(() => runImplementationFactory(projectId))}
-            className="rounded-full bg-stone-100 px-4 py-2 text-[12px] font-medium text-stone-950 disabled:opacity-50"
+            className="rounded-full bg-stone-900 px-4 py-2 text-[12px] font-medium text-stone-50 disabled:opacity-50"
           >
             Generate Implementation
           </button>
@@ -166,7 +166,7 @@ export const ImplementationFactoryView = memo(
           />
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-white/[0.04] p-1 ring-1 ring-white/10">
+        <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-[#0b152a]/[0.04] p-1 ring-1 ring-[#0b152a]/10">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -174,8 +174,8 @@ export const ImplementationFactoryView = memo(
               onClick={() => setTab(t.id)}
               className={`rounded-full px-3 py-1.5 text-[11px] transition ${
                 tab === t.id
-                  ? "bg-stone-100 text-stone-950"
-                  : "text-stone-400 hover:text-stone-200"
+                  ? "bg-stone-900 text-stone-50"
+                  : "text-stone-600 hover:text-stone-800"
               }`}
             >
               {t.label}
@@ -225,7 +225,7 @@ function TabBody({
   if (!session) {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-400">
+        <p className="text-[13px] text-stone-600">
           No implementation yet. Generate after packages are approved.
         </p>
       </StudioCard>
@@ -237,10 +237,10 @@ function TabBody({
   if (tab === "modules") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-300">
+        <ul className="space-y-2 text-[12px] text-stone-700">
           {s.modules.map((m) => (
             <li key={m.id}>
-              <span className="text-stone-100">{m.name}</span>
+              <span className="text-stone-900">{m.name}</span>
               <span className="text-stone-500">
                 {" "}
                 — {m.fileIds.length} files
@@ -254,7 +254,7 @@ function TabBody({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Add comment"
-            className="flex-1 rounded-lg bg-white/[0.04] px-3 py-2 text-[12px] text-stone-200 ring-1 ring-white/10"
+            className="flex-1 rounded-lg bg-[#0b152a]/[0.04] px-3 py-2 text-[12px] text-stone-800 ring-1 ring-[#0b152a]/10"
           />
           <button
             type="button"
@@ -265,7 +265,7 @@ function TabBody({
                 setComment("");
               })
             }
-            className="rounded-full bg-stone-100 px-3 py-1.5 text-[11px] text-stone-950 disabled:opacity-50"
+            className="rounded-full bg-stone-900 px-3 py-1.5 text-[11px] text-stone-50 disabled:opacity-50"
           >
             Comment
           </button>
@@ -284,7 +284,7 @@ function TabBody({
     ];
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-400">
+        <ul className="space-y-2 text-[12px] text-stone-600">
           {layers.map((layer) => (
             <li key={layer}>
               {layer}:{" "}
@@ -299,7 +299,7 @@ function TabBody({
   if (tab === "code") {
     return (
       <StudioCard>
-        <ul className="max-h-96 space-y-1 overflow-y-auto font-mono text-[11px] text-stone-400">
+        <ul className="max-h-96 space-y-1 overflow-y-auto font-mono text-[11px] text-stone-600">
           {s.files
             .filter((f) => f.layer !== "docs" && f.layer !== "test")
             .slice(0, 80)
@@ -316,7 +316,7 @@ function TabBody({
   if (tab === "tests") {
     return (
       <StudioCard>
-        <ul className="max-h-96 space-y-1 overflow-y-auto text-[11px] text-stone-400">
+        <ul className="max-h-96 space-y-1 overflow-y-auto text-[11px] text-stone-600">
           {s.files
             .filter((f) => f.layer === "test")
             .map((f) => (
@@ -332,7 +332,7 @@ function TabBody({
   if (tab === "validation") {
     return (
       <StudioCard>
-        <ul className="space-y-1 text-[12px] text-stone-400">
+        <ul className="space-y-1 text-[12px] text-stone-600">
           <li>lint: {s.validation.lint}</li>
           <li>build: {s.validation.build}</li>
           <li>tests: {s.validation.tests}</li>
@@ -354,7 +354,7 @@ function TabBody({
   if (tab === "build") {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-300">{s.gate.reason}</p>
+        <p className="text-[13px] text-stone-700">{s.gate.reason}</p>
         <ul className="mt-3 space-y-1 text-[12px] text-stone-500">
           <li>npm install</li>
           <li>npm run lint → {s.validation.lint}</li>
@@ -368,7 +368,7 @@ function TabBody({
   if (tab === "coverage") {
     return (
       <StudioCard>
-        <ul className="space-y-1 text-[12px] text-stone-400">
+        <ul className="space-y-1 text-[12px] text-stone-600">
           <li>statements: {s.coverage.statements}%</li>
           <li>branches: {s.coverage.branches}%</li>
           <li>functions: {s.coverage.functions}%</li>
@@ -382,7 +382,7 @@ function TabBody({
   if (tab === "docs") {
     return (
       <StudioCard>
-        <ul className="space-y-1 text-[12px] text-stone-400">
+        <ul className="space-y-1 text-[12px] text-stone-600">
           {s.docs.map((d) => (
             <li key={d}>{d}</li>
           ))}
@@ -394,8 +394,8 @@ function TabBody({
   if (tab === "regeneration") {
     return (
       <StudioCard>
-        <p className="text-[12px] text-stone-300">{s.regeneration.reason}</p>
-        <p className="mt-3 text-[11px] font-medium text-stone-200">
+        <p className="text-[12px] text-stone-700">{s.regeneration.reason}</p>
+        <p className="mt-3 text-[11px] font-medium text-stone-800">
           Regenerated
         </p>
         <ul className="mt-1 space-y-1 text-[11px] text-stone-500">
@@ -403,7 +403,7 @@ function TabBody({
             <li key={id}>{id}</li>
           ))}
         </ul>
-        <p className="mt-3 text-[11px] font-medium text-stone-200">Skipped</p>
+        <p className="mt-3 text-[11px] font-medium text-stone-800">Skipped</p>
         <ul className="mt-1 space-y-1 text-[11px] text-stone-500">
           {s.regeneration.skippedModuleIds.map((id) => (
             <li key={id}>{id}</li>
@@ -424,13 +424,13 @@ function TabBody({
             onClick={() =>
               run(() => exportImplementationFactorySession(session.id, format))
             }
-            className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10 disabled:opacity-50"
+            className="rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
           >
             Export {format}
           </button>
         ))}
       </div>
-      <ul className="mt-4 space-y-1 text-[12px] text-stone-400">
+      <ul className="mt-4 space-y-1 text-[12px] text-stone-600">
         {session.exports.map((e) => (
           <li key={`${e.format}-${e.filename}-${e.createdAt}`}>
             {e.format} — {e.filename}

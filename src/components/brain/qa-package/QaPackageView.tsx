@@ -85,7 +85,7 @@ export const QaPackageView = memo(function QaPackageView({
 
   if (!data) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-400">
+      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-600">
         {error ?? "QA Package unavailable."}
       </div>
     );
@@ -103,15 +103,15 @@ export const QaPackageView = memo(function QaPackageView({
       />
 
       {error ? (
-        <p className="mt-4 text-[13px] text-rose-400">{error}</p>
+        <p className="mt-4 text-[13px] text-rose-600">{error}</p>
       ) : null}
 
       {blocked ? (
         <StudioCard className="mt-4">
-          <p className="text-[13px] text-amber-200">
+          <p className="text-[13px] text-amber-800">
             Generation blocked until prerequisites are approved:
           </p>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-400">
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-600">
             {data.blockingIssues.map((issue) => (
               <li key={issue}>{issue}</li>
             ))}
@@ -124,7 +124,7 @@ export const QaPackageView = memo(function QaPackageView({
           type="button"
           disabled={busy || blocked}
           onClick={() => run(() => runQaPackageGenerator(projectId))}
-          className="rounded-full bg-stone-100 px-4 py-2 text-[12px] font-medium text-stone-950 disabled:opacity-50"
+          className="rounded-full bg-stone-900 px-4 py-2 text-[12px] font-medium text-stone-50 disabled:opacity-50"
         >
           Generate QA Package
         </button>
@@ -146,7 +146,7 @@ export const QaPackageView = memo(function QaPackageView({
         />
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-white/[0.04] p-1 ring-1 ring-white/10">
+      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-[#0b152a]/[0.04] p-1 ring-1 ring-[#0b152a]/10">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -154,8 +154,8 @@ export const QaPackageView = memo(function QaPackageView({
             onClick={() => setTab(t.id)}
             className={`rounded-full px-3 py-1.5 text-[11px] transition ${
               tab === t.id
-                ? "bg-stone-100 text-stone-950"
-                : "text-stone-400 hover:text-stone-200"
+                ? "bg-stone-900 text-stone-50"
+                : "text-stone-600 hover:text-stone-800"
             }`}
           >
             {t.label}
@@ -204,7 +204,7 @@ function TabBody({
   if (!session) {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-400">
+        <p className="text-[13px] text-stone-600">
           No QA package yet. Generate after Frontend Package is ready.
         </p>
       </StudioCard>
@@ -214,8 +214,8 @@ function TabBody({
   if (tab === "overview") {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-300">{session.startupName}</p>
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-[12px] text-stone-400">
+        <p className="text-[13px] text-stone-700">{session.startupName}</p>
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-[12px] text-stone-600">
           {session.coverageNotes.map((n) => (
             <li key={n}>{n}</li>
           ))}
@@ -227,10 +227,10 @@ function TabBody({
   if (tab === "surfaces") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-300">
+        <ul className="space-y-2 text-[12px] text-stone-700">
           {session.surfaces.map((s) => (
             <li key={s.id}>
-              <span className="text-stone-100">{s.name}</span>{" "}
+              <span className="text-stone-900">{s.name}</span>{" "}
               <span className="text-stone-500">({s.kind})</span> — {s.purpose}
             </li>
           ))}
@@ -242,7 +242,7 @@ function TabBody({
   if (tab === "validation") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-300">
+        <ul className="space-y-2 text-[12px] text-stone-700">
           {session.validation.length === 0 ? (
             <li className="text-stone-500">No issues</li>
           ) : (
@@ -260,7 +260,7 @@ function TabBody({
   if (tab === "history") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-400">
+        <ul className="space-y-2 text-[12px] text-stone-600">
           {session.history.map((h) => (
             <li key={h.id}>
               {h.action}: {h.note}
@@ -272,7 +272,7 @@ function TabBody({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Add comment"
-            className="flex-1 rounded-lg bg-white/[0.04] px-3 py-2 text-[12px] text-stone-200 ring-1 ring-white/10"
+            className="flex-1 rounded-lg bg-[#0b152a]/[0.04] px-3 py-2 text-[12px] text-stone-800 ring-1 ring-[#0b152a]/10"
           />
           <button
             type="button"
@@ -283,7 +283,7 @@ function TabBody({
                 setComment("");
               })
             }
-            className="rounded-full bg-stone-100 px-3 py-1.5 text-[11px] text-stone-950 disabled:opacity-50"
+            className="rounded-full bg-stone-900 px-3 py-1.5 text-[11px] text-stone-50 disabled:opacity-50"
           >
             Comment
           </button>
@@ -303,13 +303,13 @@ function TabBody({
             onClick={() =>
               run(() => exportQaPackageSession(session.id, format))
             }
-            className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10 disabled:opacity-50"
+            className="rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
           >
             Export {format}
           </button>
         ))}
       </div>
-      <ul className="mt-4 space-y-1 text-[12px] text-stone-400">
+      <ul className="mt-4 space-y-1 text-[12px] text-stone-600">
         {session.exports.map((e) => (
           <li key={`${e.format}-${e.filename}-${e.createdAt}`}>
             {e.format} — {e.filename}

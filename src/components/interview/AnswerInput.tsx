@@ -161,7 +161,7 @@ function AnswerInputInner({
             }}
             placeholder="Tell us who…"
             disabled={disabled}
-            className="w-full rounded-2xl border border-white/10 bg-stone-950/60 px-4 py-3 text-[15px] text-stone-100 outline-none placeholder:text-stone-600 focus:border-stone-500"
+            className="w-full rounded-2xl border border-[#0b152a]/10 bg-stone-50/60 px-4 py-3 text-[15px] text-stone-900 outline-none placeholder:text-stone-400 focus:border-stone-500"
           />
         ) : null}
 
@@ -174,7 +174,7 @@ function AnswerInputInner({
                 disabled ||
                 (question.type === "multi" ? !canSubmitMulti : !canSubmitSingle)
               }
-              className="rounded-full bg-stone-100 px-5 py-2.5 text-[14px] font-medium text-stone-950 transition enabled:hover:bg-white disabled:opacity-40"
+              className="rounded-full bg-stone-900 px-5 py-2.5 text-[14px] font-medium text-stone-50 transition enabled:hover:bg-[#0b152a] disabled:opacity-40"
             >
               Continue
             </button>
@@ -205,15 +205,15 @@ function AnswerInputInner({
           rows={4}
           placeholder={question.placeholder}
           disabled={disabled}
-          className="w-full resize-none rounded-2xl border border-white/10 bg-stone-950/70 px-4 py-3.5 text-[15px] leading-relaxed text-stone-100 outline-none placeholder:text-stone-600 focus:border-stone-500"
+          className="w-full resize-none rounded-2xl border border-[#0b152a]/10 bg-stone-50/70 px-4 py-3.5 text-[15px] leading-relaxed text-stone-900 outline-none placeholder:text-stone-400 focus:border-stone-500"
         />
         <div className="mt-2 flex items-center justify-between gap-3">
-          <p className="text-[12px] text-stone-600">⌘ Enter to send</p>
+          <p className="text-[12px] text-stone-400">⌘ Enter to send</p>
           <button
             type="button"
             onClick={submitText}
             disabled={disabled || !canSubmitText}
-            className="rounded-full bg-stone-100 px-5 py-2.5 text-[14px] font-medium text-stone-950 transition enabled:hover:bg-white disabled:opacity-40"
+            className="rounded-full bg-stone-900 px-5 py-2.5 text-[14px] font-medium text-stone-50 transition enabled:hover:bg-[#0b152a] disabled:opacity-40"
           >
             Send
           </button>
@@ -249,7 +249,7 @@ function AnswerInputInner({
           }}
           placeholder={question.placeholder}
           disabled={disabled}
-          className={`w-full rounded-2xl border border-white/10 bg-stone-950/70 py-3.5 text-[15px] text-stone-100 outline-none placeholder:text-stone-600 focus:border-stone-500 ${
+          className={`w-full rounded-2xl border border-[#0b152a]/10 bg-stone-50/70 py-3.5 text-[15px] text-stone-900 outline-none placeholder:text-stone-400 focus:border-stone-500 ${
             question.type === "number" ? "pl-8 pr-4" : "px-4"
           }`}
         />
@@ -259,7 +259,7 @@ function AnswerInputInner({
         onClick={submitText}
         disabled={disabled || !canSubmitText}
         aria-label="Send"
-        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-950 transition enabled:hover:bg-white disabled:opacity-40"
+        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-stone-900 text-stone-50 transition enabled:hover:bg-[#0b152a] disabled:opacity-40"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
           <path
@@ -293,8 +293,8 @@ function OptionChip({
       disabled={disabled}
       className={`rounded-full px-4 py-2.5 text-[14px] tracking-[-0.01em] transition ${
         selected
-          ? "bg-stone-100 text-stone-950"
-          : "bg-stone-900/80 text-stone-300 ring-1 ring-white/10 hover:bg-stone-800 hover:text-stone-50"
+          ? "bg-stone-900 text-stone-50"
+          : "bg-stone-100/80 text-stone-700 ring-1 ring-[#0b152a]/10 hover:bg-stone-200 hover:text-stone-950"
       } disabled:opacity-50`}
     >
       {label}

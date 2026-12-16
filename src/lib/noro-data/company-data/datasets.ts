@@ -1,6 +1,6 @@
 /**
  * Company Data product catalog.
- * Customer-facing brand/copy stays under N0RO; full provenance is internal-only
+ * Customer-facing brand/copy stays under SelfRelay; full provenance is internal-only
  * except legally required attribution/disclaimers on public projections.
  */
 
@@ -97,11 +97,11 @@ export const NORO_CONTRACTOR_INTELLIGENCE: CompanyDataDataset = {
     "nyc-active-home-improvement-contractors",
   ],
   slug: "noro-contractor-intelligence",
-  title: "N0RO Contractor Intelligence",
+  title: "SelfRelay Contractor Intelligence",
   shortDescription:
     "A curated directory of active home improvement contractors, with business identity, address, and available business phone data.",
   description:
-    "A curated directory of active home improvement contractors, with business identity, address, and available business phone data. Records are packaged for search and API access. Phone values, when available, are source-attributed only — N0RO does not independently verify every record and does not claim ownership of the underlying source data.",
+    "A curated directory of active home improvement contractors, with business identity, address, and available business phone data. Records are packaged for search and API access. Phone values, when available, are source-attributed only — SelfRelay does not independently verify every record and does not claim ownership of the underlying source data.",
   niche: NORO_CONTRACTOR_INTELLIGENCE_ID,
   coverage: {
     asOf: "2026-10-19",
@@ -121,14 +121,14 @@ export const NORO_CONTRACTOR_INTELLIGENCE: CompanyDataDataset = {
     {
       name: "business_phone",
       availability: "paid_access_only",
-      notes: "Available business phone when present; not independently verified by N0RO.",
+      notes: "Available business phone when present; not independently verified by SelfRelay.",
     },
     { name: "email", availability: "not_in_source", notes: "Not available in this product" },
     { name: "website", availability: "not_in_source", notes: "Not available in this product" },
   ],
   limitations: [
-    "N0RO does not independently verify every record.",
-    "N0RO does not own the underlying source data; this product is a curated packaging layer.",
+    "SelfRelay does not independently verify every record.",
+    "SelfRelay does not own the underlying source data; this product is a curated packaging layer.",
     "Business phones, when available, are source-attributed only — not dial-verified or TCPA consent.",
     "No email, website, or named decision-maker fields in this product.",
     "Buyer remains responsible for outreach compliance and suppression lists.",
@@ -162,9 +162,9 @@ export const NORO_CONTRACTOR_INTELLIGENCE: CompanyDataDataset = {
     publicDistributionEnabled: false,
     liveCheckoutEnabled: false,
     redistributionRightsConfirmed: false,
-    purchaseContactEmail: "contact@n0ro.com",
+    purchaseContactEmail: "contact@selfrelay.com",
     offerSummary:
-      "N0RO Contractor Intelligence — $299/month list price. Purchase disabled until source terms and redistribution requirements are confirmed.",
+      "SelfRelay Contractor Intelligence — $299/month list price. Purchase disabled until source terms and redistribution requirements are confirmed.",
     blockedReason:
       "Purchase is disabled until applicable source terms and redistribution requirements are confirmed. Live payments remain off.",
   },
@@ -178,7 +178,7 @@ export const NORO_CONTRACTOR_INTELLIGENCE: CompanyDataDataset = {
     snapshotDate: "2026-10-19",
     updateFrequency: "Weekly (portal metadata)",
     requiredAttribution:
-      "Includes data from NYC Department of Consumer and Worker Protection — Legally Operating Businesses (dataset w7w3-xahh). N0RO curates and packages this directory; underlying source data remains with the publishing agency.",
+      "Includes data from NYC Department of Consumer and Worker Protection — Legally Operating Businesses (dataset w7w3-xahh). SelfRelay curates and packages this directory; underlying source data remains with the publishing agency.",
     termsSummary:
       "Published portal terms and Local Law 11 materials indicate public datasets are available without registration, license, or usage restrictions, and may require identification of source, version, and modifications when republished. Commercial redistribution for paid product use remains gated until requirements are confirmed. Data is provided AS IS without warranty by the City.",
     termsReferences: [
@@ -197,7 +197,7 @@ export const NORO_CONTRACTOR_INTELLIGENCE: CompanyDataDataset = {
     ],
   },
   publicLegalNotice:
-    "N0RO Contractor Intelligence is a curated directory. N0RO does not independently verify every record and does not own the underlying source data. Snapshot 2026-10-19. Required attribution: includes data from NYC Department of Consumer and Worker Protection — Legally Operating Businesses (w7w3-xahh).",
+    "SelfRelay Contractor Intelligence is a curated directory. SelfRelay does not independently verify every record and does not own the underlying source data. Snapshot 2026-10-19. Required attribution: includes data from NYC Department of Consumer and Worker Protection — Legally Operating Businesses (w7w3-xahh).",
 };
 
 export const COMPANY_DATA_DATASETS: readonly CompanyDataDataset[] = [NORO_CONTRACTOR_INTELLIGENCE];

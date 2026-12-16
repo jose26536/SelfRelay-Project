@@ -69,7 +69,7 @@ function Discovery() {
         <div role="alert" className={`n-notice ${activation ? 'n-notice--warn' : 'n-notice--error'} flex flex-wrap items-center justify-between gap-3`}>
           <span>{error}</span>
           <span className="flex gap-2">
-            {activation ? <Link href={activation} className="n-btn n-btn--light n-btn--sm">Activate N0RO Leads</Link> : null}
+            {activation ? <Link href={activation} className="n-btn n-btn--light n-btn--sm">Activate SelfRelay Leads</Link> : null}
             <button className="n-btn n-btn--secondary n-btn--sm" onClick={() => { setDetailError(''); setRetry(n => n + 1); }}><RotateCcw className="h-3.5 w-3.5" /> Retry</button>
           </span>
         </div>
@@ -92,7 +92,7 @@ function Discovery() {
               <thead><tr><th>Storefront</th><th>Company identity</th><th>Signals</th><th>Confidence</th><th>Observed</th></tr></thead>
               <tbody>
                 {result.items.map(row => (
-                  <tr key={row.id} data-selected={selected === row.id ? 'true' : 'false'} className="cursor-pointer data-[selected=true]:bg-[#00D9FF]/[0.05]" onClick={() => void inspectStore(row.id)}>
+                  <tr key={row.id} data-selected={selected === row.id ? 'true' : 'false'} className="cursor-pointer data-[selected=true]:bg-[#009c85]/[0.05]" onClick={() => void inspectStore(row.id)}>
                     <td>
                       <button type="button" disabled={detailBusy} className="text-left" aria-label={`Inspect ${row.name || row.domain}`}>
                         <span className="n-cell-strong block">{row.name || row.domain}</span>
@@ -115,7 +115,7 @@ function Discovery() {
             <aside className="n-panel self-start xl:sticky xl:top-20">
               <div className="n-panel__head">
                 <div className="min-w-0"><p className="n-panel__title truncate">{selectedRow.name || selectedRow.domain}</p><p className="n-mono truncate text-[12px] text-[var(--fg-3)]">{selectedRow.canonicalDomain ?? selectedRow.domain}</p></div>
-                <button type="button" aria-label="Close profile" className="grid h-7 w-7 place-items-center rounded-lg text-[var(--fg-3)] hover:bg-white/5" onClick={() => setPick(null)}><X className="h-4 w-4" /></button>
+                <button type="button" aria-label="Close profile" className="grid h-7 w-7 place-items-center rounded-lg text-[var(--fg-3)] hover:bg-[#0b152a]/5" onClick={() => setPick(null)}><X className="h-4 w-4" /></button>
               </div>
               <div className="max-h-[calc(100dvh-160px)] overflow-y-auto p-5"><StoreProfile row={detail.row} profile={detail.profile} /></div>
             </aside>
@@ -156,7 +156,7 @@ function StoreProfile({ row, profile }: { row: StoreRow; profile: DiscoveryProfi
       <section>
         <p className="n-eyebrow">Observed commercial signals</p>
         {row.signals.length ? (
-          <ol className="n-timeline mt-4" style={{ ['--accent' as string]: '#00D9FF' }}>
+          <ol className="n-timeline mt-4" style={{ ['--accent' as string]: '#009c85' }}>
             {row.signals.map(s => (
               <li key={s.signalId} className="n-timeline__item">
                 <span className="n-timeline__dot" />

@@ -15,9 +15,9 @@ function money(amount: number, currency: string) {
 
 function SectionBody({ content }: { content: ProposalSectionContent }) {
   return (
-    <div className="space-y-5 text-[15px] leading-relaxed text-stone-300">
+    <div className="space-y-5 text-[15px] leading-relaxed text-stone-700">
       {content.headline ? (
-        <p className="font-display text-[2rem] tracking-[-0.03em] text-stone-50">
+        <p className="font-display text-[2rem] tracking-[-0.03em] text-stone-950">
           {content.headline}
         </p>
       ) : null}
@@ -54,9 +54,9 @@ function SectionBody({ content }: { content: ProposalSectionContent }) {
           {content.table.map((row) => (
             <div
               key={row.label}
-              className="flex justify-between gap-4 border-b border-white/[0.04] py-2"
+              className="flex justify-between gap-4 border-b border-[#0b152a]/[0.04] py-2"
             >
-              <span className="text-stone-200">{row.label}</span>
+              <span className="text-stone-800">{row.label}</span>
               <span className="text-stone-500">{row.value}</span>
             </div>
           ))}
@@ -67,10 +67,10 @@ function SectionBody({ content }: { content: ProposalSectionContent }) {
           {content.metrics.map((row) => (
             <div
               key={row.label}
-              className="flex justify-between gap-4 border-b border-white/[0.04] py-2"
+              className="flex justify-between gap-4 border-b border-[#0b152a]/[0.04] py-2"
             >
               <span>{row.label}</span>
-              <span className="tabular-nums text-stone-100">{row.value}</span>
+              <span className="tabular-nums text-stone-900">{row.value}</span>
             </div>
           ))}
         </div>
@@ -107,13 +107,13 @@ export function CustomerProposalView({
       <div className="pointer-events-none absolute inset-0 bg-atmosphere-subtle" />
       <div className="relative z-10 mx-auto max-w-3xl px-5 pb-28 pt-10 sm:px-8">
         <header className="pb-12">
-          <p className="font-display text-[15px] tracking-[-0.02em] text-stone-400">
-            N0RO
+          <p className="font-display text-[15px] tracking-[-0.02em] text-stone-600">
+            SelfRelay
           </p>
-          <h1 className="mt-6 font-display text-[clamp(2.4rem,7vw,3.5rem)] leading-[0.95] tracking-[-0.035em] text-stone-50">
+          <h1 className="mt-6 font-display text-[clamp(2.4rem,7vw,3.5rem)] leading-[0.95] tracking-[-0.035em] text-stone-950">
             Software Proposal
           </h1>
-          <p className="mt-4 text-[16px] text-stone-400">{proposal.startupName}</p>
+          <p className="mt-4 text-[16px] text-stone-600">{proposal.startupName}</p>
           <p className="mt-2 text-[13px] text-stone-500">
             Version {proposal.currentVersion}
             {proposal.status === "accepted" ? " · Accepted" : null}
@@ -123,21 +123,21 @@ export function CustomerProposalView({
         {sections.map((section, index) => (
           <section
             key={section.key}
-            className="border-t border-white/[0.06] py-12"
+            className="border-t border-[#0b152a]/[0.06] py-12"
           >
             <p className="mb-3 text-[12px] uppercase tracking-[0.18em] text-stone-500">
               {String(index + 1).padStart(2, "0")}
             </p>
-            <h2 className="mb-8 font-display text-[clamp(1.6rem,4vw,2.1rem)] tracking-[-0.03em] text-stone-50">
+            <h2 className="mb-8 font-display text-[clamp(1.6rem,4vw,2.1rem)] tracking-[-0.03em] text-stone-950">
               {section.title}
             </h2>
             <SectionBody content={section.content} />
             {section.key === "fixed_price" ? (
-              <div className="mt-8 rounded-2xl bg-stone-950/60 p-5 ring-1 ring-white/[0.05]">
+              <div className="mt-8 rounded-2xl bg-stone-50/60 p-5 ring-1 ring-[#0b152a]/[0.05]">
                 <p className="text-[12px] uppercase tracking-[0.14em] text-stone-500">
                   Deposit due to start
                 </p>
-                <p className="mt-2 font-display text-[2rem] text-stone-50">
+                <p className="mt-2 font-display text-[2rem] text-stone-950">
                   {money(
                     proposal.pricing.depositAmount,
                     proposal.pricing.currency,
@@ -149,22 +149,22 @@ export function CustomerProposalView({
         ))}
 
         {message ? (
-          <p className="mb-6 text-[14px] text-emerald-400/90">{message}</p>
+          <p className="mb-6 text-[14px] text-emerald-600/90">{message}</p>
         ) : null}
 
         {proposal.invoice?.readyForCheckout ? (
-          <div className="mb-8 rounded-2xl bg-stone-950/70 p-5 ring-1 ring-white/[0.06]">
-            <TestModePaymentNotice className="mb-2 text-[13px] font-medium text-amber-200/90" />
-            <p className="text-[14px] text-stone-300">
+          <div className="mb-8 rounded-2xl bg-stone-50/70 p-5 ring-1 ring-[#0b152a]/[0.06]">
+            <TestModePaymentNotice className="mb-2 text-[13px] font-medium text-amber-800/90" />
+            <p className="text-[14px] text-stone-700">
               Deposit invoice generated. No Stripe session exists on this tree.
             </p>
-            <p className="mt-2 tabular-nums text-stone-100">
+            <p className="mt-2 tabular-nums text-stone-900">
               {money(proposal.invoice.amount, proposal.invoice.currency)}
             </p>
           </div>
         ) : null}
 
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-white/[0.06] bg-[#070707]/95 backdrop-blur">
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-[#0b152a]/[0.06] bg-[#f6f7fb]/95 backdrop-blur">
           <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-3 px-5 py-4 sm:px-8">
             {!locked ? (
               <>
@@ -172,7 +172,7 @@ export function CustomerProposalView({
                   type="button"
                   onClick={onAccept}
                   disabled={accepting}
-                  className="rounded-full bg-stone-100 px-5 py-2.5 text-[14px] font-medium text-stone-950 disabled:opacity-50"
+                  className="rounded-full bg-stone-900 px-5 py-2.5 text-[14px] font-medium text-stone-50 disabled:opacity-50"
                 >
                   {accepting ? "Accepting…" : "Accept Proposal"}
                 </button>
@@ -180,17 +180,17 @@ export function CustomerProposalView({
                   type="button"
                   onClick={onRequestChanges}
                   disabled={requesting}
-                  className="rounded-full px-5 py-2.5 text-[14px] text-stone-300 ring-1 ring-white/10 disabled:opacity-50"
+                  className="rounded-full px-5 py-2.5 text-[14px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
                 >
                   Request Changes
                 </button>
               </>
             ) : (
-              <p className="text-[14px] text-stone-400">Proposal accepted</p>
+              <p className="text-[14px] text-stone-600">Proposal accepted</p>
             )}
             <Link
               href={`/p/${proposal.publicToken}/pdf`}
-              className="ml-auto rounded-full px-5 py-2.5 text-[14px] text-stone-300 ring-1 ring-white/10"
+              className="ml-auto rounded-full px-5 py-2.5 text-[14px] text-stone-700 ring-1 ring-[#0b152a]/10"
             >
               Download PDF
             </Link>

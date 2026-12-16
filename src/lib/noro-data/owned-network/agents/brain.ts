@@ -9,7 +9,7 @@ export function researchIntent(text: string, plan: QueryPlan) {
   const unsupported = !text.trim() || /\b(weather|recipe|write code|tell.*joke|buy|purchase|send.*emails?|private.*data)\b/i.test(text);
   const kind = unsupported ? "unsupported" : /\b(leads?|prospects?|people|contacts?|ctos?|decision makers?|enrich)\b/i.test(text) || plan.filters.peopleRole ? "lead_research"
     : /\b(chang(?:e|ed|es)|happening|growing|growth|social|signals?|trends?|history|watchlists?|hiring)\b/i.test(text) ? "company_intelligence" : "company_research";
-  return { kind, objective: kind === "unsupported" ? "Request is outside stored NORO research capabilities" : kind === "lead_research" ? "Identify and qualify companies and available company-linked people" : kind === "company_intelligence" ? "Compare observed company evidence and changes" : "Identify companies from stored evidence",
+  return { kind, objective: kind === "unsupported" ? "Request is outside stored SelfRelay research capabilities" : kind === "lead_research" ? "Identify and qualify companies and available company-linked people" : kind === "company_intelligence" ? "Compare observed company evidence and changes" : "Identify companies from stored evidence",
     criteria: structuredClone(plan.filters), requestedOutput: kind === "lead_research" ? "ranked_companies_and_people" : "ranked_companies", understood: !unsupported };
 }
 

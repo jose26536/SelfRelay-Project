@@ -46,7 +46,7 @@ export function buildCursorMemory(input: {
       body: [
         "# Protected Modules",
         "",
-        "Do not modify upstream N0RO engines or regenerate packages.",
+        "Do not modify upstream SelfRelay engines or regenerate packages.",
         "Implement only within project/ boundaries for the current sprint.",
         "Never read Engineering Brain, Requirements, or Blueprint — use Project Specification only.",
       ].join("\n"),
@@ -92,7 +92,7 @@ export function buildCursorMemory(input: {
         "- src/lib/brain/**",
         "- src/lib/domain-model/**",
         "- prisma/schema.prisma (unless a sprint explicitly owns a migration task grounded in Project Specification)",
-        "- Regenerating any N0RO package JSON sessions",
+        "- Regenerating any SelfRelay package JSON sessions",
       ].join("\n"),
     },
   ];

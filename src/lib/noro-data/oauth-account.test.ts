@@ -26,7 +26,7 @@ test("Google account linking rejects unverified or non-Google identities", async
 test("auth keeps the product, query and hash while rejecting external redirects", () => {
   const path = "/data/billing?product=api#api";
   assert.equal(customerReturnPath(path), path);
-  assert.equal(customerReturnPath("/verify?company=NORO"), "/verify?company=NORO");
+  assert.equal(customerReturnPath("/verify?company=SelfRelay"), "/verify?company=SelfRelay");
   assert.equal(customerReturnPath("/data/marketplace"), "/data/marketplace");
   for (const path of ["https://evil.example", "//evil.example", "/\\evil.example", "/auth/google", "/data\nLocation: evil", "javascript:alert(1)"]) assert.equal(customerReturnPath(path), "/dashboard");
 });

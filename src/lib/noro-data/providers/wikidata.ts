@@ -15,7 +15,7 @@ function raw(value: unknown) {
   return { provenance: "raw" as const, value };
 }
 
-const UA = "NORO-Data/1.0 (https://n0ro.com/data; Wikidata CC0 client)";
+const UA = "SelfRelay-Data/1.0 (https://selfrelay.com/data; Wikidata CC0 client)";
 
 export function createWikidataProvider(opts?: { fetchImpl?: FetchLike }): DataProvider {
   const fetchImpl = opts?.fetchImpl ?? fetch;
@@ -29,7 +29,7 @@ export function createWikidataProvider(opts?: { fetchImpl?: FetchLike }): DataPr
       return action === "profile" || action === "lookup";
     },
     estimateCost() {
-      return money(0.00002, "Wikidata CC0; NORO egress");
+      return money(0.00002, "Wikidata CC0; SelfRelay egress");
     },
     async fetch(input): Promise<ProviderFetchResult> {
       requests += 1;

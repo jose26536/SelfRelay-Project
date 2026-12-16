@@ -50,7 +50,7 @@ async function issueHttpKey(email = "http@example.com") {
   return { store, account, secret: issued.plaintextOnce!, key: issued };
 }
 
-describe("NORO Data V1 HTTP + security", () => {
+describe("SelfRelay Data V1 HTTP + security", () => {
   beforeEach(() => {
     resetStore();
     resetRuntime();
@@ -336,7 +336,7 @@ describe("NORO Data V1 HTTP + security", () => {
   });
 });
 
-describe("NORO Data live Frankfurter", () => {
+describe("SelfRelay Data live Frankfurter", () => {
   it("fetches a real ECB-attributed rate table", async () => {
     resetStore();
     resetRuntime();

@@ -183,7 +183,7 @@ export async function handleCompanyDataDatasets(_request: NextRequest, deps: Com
     corpus: CORPUS_META,
     commercial: {
       livePayments: live,
-      note: "Product listings and pricing are public under N0RO branding. Purchase stays disabled until source terms and redistribution requirements are confirmed; live payments remain off.",
+      note: "Product listings and pricing are public under SelfRelay branding. Purchase stays disabled until source terms and redistribution requirements are confirmed; live payments remain off.",
     },
     returned: datasets.length,
     datasets,

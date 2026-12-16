@@ -137,26 +137,26 @@ export const BlueprintIntelligence = memo(function BlueprintIntelligence({
 
   if (error || !report) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-400">
+      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-600">
         {error ?? "Intelligence report is not available yet."}
       </div>
     );
   }
 
   return (
-    <div className="relative min-h-dvh bg-[#070707] text-stone-50">
+    <div className="relative min-h-dvh bg-[#f6f7fb] text-stone-950">
       <div className="pointer-events-none absolute inset-0 bg-atmosphere-subtle" />
       <div className="pointer-events-none absolute inset-0 bg-grain opacity-[0.025]" />
 
       <div className="relative z-10 mx-auto flex min-h-dvh max-w-[1400px]">
-        <aside className="hidden w-64 shrink-0 border-r border-white/[0.05] px-4 py-6 lg:block">
+        <aside className="hidden w-64 shrink-0 border-r border-[#0b152a]/[0.05] px-4 py-6 lg:block">
           <p className="px-3 font-display text-[17px] tracking-[-0.02em]">
-            N0RO
+            SelfRelay
           </p>
           <p className="mt-1 px-3 text-[12px] text-stone-500">
             Blueprint Intelligence
           </p>
-          <p className="mt-4 px-3 text-[13px] text-stone-400">
+          <p className="mt-4 px-3 text-[13px] text-stone-600">
             {report.startupName}
           </p>
           <nav className="mt-8 space-y-1">
@@ -167,8 +167,8 @@ export const BlueprintIntelligence = memo(function BlueprintIntelligence({
                 onClick={() => setActive(item.id)}
                 className={`w-full rounded-xl px-3 py-2.5 text-left text-[13px] transition ${
                   active === item.id
-                    ? "bg-white/[0.08] text-stone-50"
-                    : "text-stone-400 hover:bg-white/[0.03] hover:text-stone-200"
+                    ? "bg-[#0b152a]/[0.08] text-stone-950"
+                    : "text-stone-600 hover:bg-[#0b152a]/[0.03] hover:text-stone-800"
                 }`}
               >
                 {item.label}
@@ -186,7 +186,7 @@ export const BlueprintIntelligence = memo(function BlueprintIntelligence({
             <button
               type="button"
               onClick={() => setMobileNavOpen((v) => !v)}
-              className="rounded-full px-3 py-1.5 text-[12px] text-stone-300 ring-1 ring-white/10"
+              className="rounded-full px-3 py-1.5 text-[12px] text-stone-700 ring-1 ring-[#0b152a]/10"
             >
               {mobileNavOpen ? "Close" : "Sections"}
             </button>
@@ -204,8 +204,8 @@ export const BlueprintIntelligence = memo(function BlueprintIntelligence({
                   }}
                   className={`rounded-xl px-3 py-2 text-left text-[12px] ${
                     active === item.id
-                      ? "bg-white/[0.08] text-stone-50"
-                      : "bg-white/[0.03] text-stone-400"
+                      ? "bg-[#0b152a]/[0.08] text-stone-950"
+                      : "bg-[#0b152a]/[0.03] text-stone-600"
                   }`}
                 >
                   {item.label}
@@ -247,7 +247,7 @@ export const BlueprintIntelligence = memo(function BlueprintIntelligence({
                 type="button"
                 disabled={regenerating}
                 onClick={() => void regenerate()}
-                className="mt-5 rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-50"
+                className="mt-5 rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
               >
                 {regenerating ? "Regenerating…" : "Regenerate analysis"}
               </button>

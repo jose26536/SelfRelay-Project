@@ -7,7 +7,7 @@ import { routeNativeAsk } from "@/lib/noro-data/ai/agent-professions";
 
 const EXAMPLES = ["Find B2B SaaS companies in France", "Verify stripe.com", "Watch signals on fintech in the UK"] as const;
 
-/** Natural-language entry that routes to the right N0RO product (no answer is generated here). */
+/** Natural-language entry that routes to the right SelfRelay product (no answer is generated here). */
 export function HeroCommand() {
   const router = useRouter();
   const [value, setValue] = useState("");
@@ -30,7 +30,7 @@ export function HeroCommand() {
         }}
       >
         <Search className="h-4 w-4 flex-none text-[var(--fg-3)]" aria-hidden />
-        <label htmlFor="n-hero-ask" className="sr-only">Ask N0RO</label>
+        <label htmlFor="n-hero-ask" className="sr-only">Ask SelfRelay</label>
         <input
           id="n-hero-ask"
           value={value}

@@ -21,7 +21,7 @@ export function SystemStatusBar({
 }) {
   if (!live) {
     return (
-      <div className="flex items-center gap-3 border-b border-white/[0.08] bg-[#090b11]/90 px-4 py-2 text-[11px] text-[#6b7280] backdrop-blur-xl">
+      <div className="flex items-center gap-3 border-b border-[#0b152a]/[0.08] bg-[#ffffff]/90 px-4 py-2 text-[11px] text-[#6b7280] backdrop-blur-xl">
         Syncing execution state…
       </div>
     );
@@ -57,14 +57,14 @@ export function SystemStatusBar({
 
   return (
     <div
-      className="sticky top-0 z-30 flex flex-wrap items-center gap-2 border-b border-white/[0.08] bg-[#090b11]/92 px-4 py-2 backdrop-blur-xl"
+      className="sticky top-0 z-30 flex flex-wrap items-center gap-2 border-b border-[#0b152a]/[0.08] bg-[#ffffff]/92 px-4 py-2 backdrop-blur-xl"
       role="status"
       aria-live="polite"
     >
       {chips.map((c) => (
         <div
           key={c.label}
-          className="flex items-center gap-1.5 rounded-full border border-white/[0.06] bg-white/[0.03] px-2.5 py-1"
+          className="flex items-center gap-1.5 rounded-full border border-[#0b152a]/[0.06] bg-[#0b152a]/[0.03] px-2.5 py-1"
         >
           <span className="text-[10px] uppercase tracking-[0.14em] text-[#6b7280]">
             {c.label}
@@ -80,7 +80,7 @@ export function SystemStatusBar({
           <button
             type="button"
             onClick={onOpenSearch}
-            className="rounded-full border border-white/[0.1] px-3 py-1 text-[11px] text-[#c4c2d0] transition hover:bg-white/[0.04]"
+            className="rounded-full border border-[#0b152a]/[0.1] px-3 py-1 text-[11px] text-[#3a4660] transition hover:bg-[#0b152a]/[0.04]"
           >
             Search
           </button>

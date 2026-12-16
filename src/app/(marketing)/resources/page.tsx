@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/n0ro/SiteHeader";
 import { SiteFooter } from "@/components/n0ro/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Resources — N0RO",
+  title: "Resources — SelfRelay",
   description: "Tools and resources for founders building and scaling technology companies.",
 };
 
@@ -18,7 +18,7 @@ export default function ResourcesPage() {
         <p className="n-eyebrow">Resources</p>
         <h1 className="n-h1 mt-4 max-w-3xl">Founder resources</h1>
         <p className="n-lede mt-5 max-w-2xl">Tools and resources for founders building and scaling technology companies.</p>
-        <p className="n-small mt-3 max-w-2xl">Independent listings. These are not N0RO products, partners, or endorsements.</p>
+        <p className="n-small mt-3 max-w-2xl">Independent listings. These are not SelfRelay products, partners, or endorsements.</p>
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           <article className="n-card flex flex-col p-6">
             <p className="n-eyebrow">Founder tool</p>

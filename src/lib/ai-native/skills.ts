@@ -32,7 +32,7 @@ export function createSkillRunner(read:SourceReader,loadIcp?:IcpLoader){return a
    if(!icp)return {...empty('Linked ICP is unavailable to this account; no candidates were qualified.'),evidence:source.evidence,limitations,blocker:'Linked ICP is no longer available to this account; revise the mission with a current ICP.'};
    const fitted=candidates.map(row=>({...row,icpFit:icpFit(row,icp)})),kept=fitted.filter(row=>row.icpFit.every(check=>check.status!=='NOT_MET'));
    const unknown=[...new Set(kept.flatMap(row=>row.icpFit.filter(check=>check.status==='UNKNOWN').map(check=>check.criterion)))];
-   limitations.push(`Linked ICP "${icp.name}": ${fitted.length-kept.length} of ${fitted.length} evidence-qualified candidates excluded by recorded country/domain evidence.`,...(unknown.length?[`ICP criteria not evidenced by storefront sources and left unverified: ${unknown.join(', ')}.`]:[]),'ICP fit here narrows research only; outreach drafts still require ICP approval in N0RO Leads.');
+   limitations.push(`Linked ICP "${icp.name}": ${fitted.length-kept.length} of ${fitted.length} evidence-qualified candidates excluded by recorded country/domain evidence.`,...(unknown.length?[`ICP criteria not evidenced by storefront sources and left unverified: ${unknown.join(', ')}.`]:[]),'ICP fit here narrows research only; outreach drafts still require ICP approval in SelfRelay Leads.');
    if(fitted.length&&!kept.length)return {...empty('No evidence-qualified candidate meets the linked ICP.'),evidence:source.evidence,limitations,blocker:'No evidence-qualified candidate meets the linked ICP; revise the ICP or import authorized evidence.'};
    candidates=kept;
   }

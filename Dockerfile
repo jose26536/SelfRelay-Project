@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# NORO control-plane image. Full tree is required: the compiler writes
+# SelfRelay control-plane image. Full tree is required: the compiler writes
 # generated-apps from in-repo sources. Do not switch to Next standalone
 # output (that would drop compiler sources). Matches the live Fly image
 # that was built on Node 22 + Debian OpenSSL 3 (prisma binary target).

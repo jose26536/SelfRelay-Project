@@ -119,7 +119,7 @@ export async function createMarketplaceCheckoutSession(
           currency: (input.currency || "usd").toLowerCase(),
           unit_amount: Math.floor(input.amountCents),
           product_data: {
-            name: `N0RO Dataset — ${input.datasetTitle}`.slice(0, 120),
+            name: `SelfRelay Dataset — ${input.datasetTitle}`.slice(0, 120),
             metadata: {
               dataset_id: input.datasetId,
               marketplace_purchase_id: input.purchaseId,

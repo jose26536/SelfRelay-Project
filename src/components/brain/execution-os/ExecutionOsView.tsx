@@ -97,7 +97,7 @@ export const ExecutionOsView = memo(function ExecutionOsView({
   }
   if (!data) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center text-stone-400">
+      <div className="flex min-h-[50vh] items-center justify-center text-stone-600">
         {error ?? "Execution OS unavailable"}
       </div>
     );
@@ -115,11 +115,11 @@ export const ExecutionOsView = memo(function ExecutionOsView({
         description="Workers coordinate, negotiate, delegate, recover, and advance themselves. Supervisor observes — nobody clicks buttons."
       />
 
-      {error ? <p className="mt-4 text-[13px] text-rose-400">{error}</p> : null}
+      {error ? <p className="mt-4 text-[13px] text-rose-600">{error}</p> : null}
 
       {blocked ? (
         <StudioCard className="mt-4">
-          <ul className="list-disc pl-5 text-[12px] text-amber-200">
+          <ul className="list-disc pl-5 text-[12px] text-amber-800">
             {data.blockingIssues.map((i) => (
               <li key={i}>{i}</li>
             ))}
@@ -132,7 +132,7 @@ export const ExecutionOsView = memo(function ExecutionOsView({
           type="button"
           disabled={busy || blocked}
           onClick={() => run(() => refreshExecutionOs(projectId))}
-          className="rounded-full bg-stone-100 px-4 py-2 text-[12px] font-medium text-stone-950 disabled:opacity-50"
+          className="rounded-full bg-stone-900 px-4 py-2 text-[12px] font-medium text-stone-50 disabled:opacity-50"
         >
           Refresh Execution OS
         </button>
@@ -158,7 +158,7 @@ export const ExecutionOsView = memo(function ExecutionOsView({
         />
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-white/[0.04] p-1 ring-1 ring-white/10">
+      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-[#0b152a]/[0.04] p-1 ring-1 ring-[#0b152a]/10">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -166,8 +166,8 @@ export const ExecutionOsView = memo(function ExecutionOsView({
             onClick={() => setTab(t.id)}
             className={`rounded-full px-3 py-1.5 text-[11px] transition ${
               tab === t.id
-                ? "bg-stone-100 text-stone-950"
-                : "text-stone-400 hover:text-stone-200"
+                ? "bg-stone-900 text-stone-50"
+                : "text-stone-600 hover:text-stone-800"
             }`}
           >
             {t.label}
@@ -224,7 +224,7 @@ function TabBody({
   if (!session) {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-400">
+        <p className="text-[13px] text-stone-600">
           No Execution OS snapshot yet. Refresh after Project Specification exists.
         </p>
       </StudioCard>
@@ -239,8 +239,8 @@ function TabBody({
           <p className="text-[12px] uppercase tracking-wide text-stone-500">
             Supervisor
           </p>
-          <p className="mt-2 text-[14px] text-stone-100">{s.supervisor.summary}</p>
-          <p className="mt-2 text-[12px] text-emerald-300/80">
+          <p className="mt-2 text-[14px] text-stone-900">{s.supervisor.summary}</p>
+          <p className="mt-2 text-[12px] text-emerald-700/80">
             Next: {s.supervisor.nextAction}
           </p>
         </StudioCard>
@@ -248,11 +248,11 @@ function TabBody({
           <p className="text-[12px] uppercase tracking-wide text-stone-500">
             Sprint Heatmap
           </p>
-          <ul className="mt-3 space-y-2 font-mono text-[12px] text-stone-300">
+          <ul className="mt-3 space-y-2 font-mono text-[12px] text-stone-700">
             {s.heatmap.map((h) => (
               <li key={h.workerId}>
-                <span className="inline-block w-28 text-stone-400">{h.name}</span>{" "}
-                <span className="text-amber-200/90">{h.bar}</span>
+                <span className="inline-block w-28 text-stone-600">{h.name}</span>{" "}
+                <span className="text-amber-800/90">{h.bar}</span>
               </li>
             ))}
           </ul>
@@ -267,17 +267,17 @@ function TabBody({
         <ul className="space-y-3 text-[12px]">
           {s.supervisor.decisions.map((d) => (
             <li key={d.id}>
-              <span className="text-amber-200">[{d.kind}]</span>{" "}
-              <span className="text-stone-100">{d.summary}</span>
+              <span className="text-amber-800">[{d.kind}]</span>{" "}
+              <span className="text-stone-900">{d.summary}</span>
               <p className="text-stone-500">{d.rationale}</p>
             </li>
           ))}
         </ul>
-        <div className="mt-6 border-t border-white/10 pt-4">
+        <div className="mt-6 border-t border-[#0b152a]/10 pt-4">
           <p className="text-[12px] uppercase tracking-wide text-stone-500">
             Audit trail
           </p>
-          <ul className="mt-2 max-h-64 space-y-2 overflow-y-auto text-[11px] text-stone-400">
+          <ul className="mt-2 max-h-64 space-y-2 overflow-y-auto text-[11px] text-stone-600">
             {s.auditTrail.map((a) => (
               <li key={a.id}>{a.decision}</li>
             ))}
@@ -292,12 +292,12 @@ function TabBody({
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {s.workers.map((w) => (
           <StudioCard key={w.id}>
-            <p className="text-[14px] text-stone-100">{w.name}</p>
-            <p className="mt-1 text-[11px] uppercase tracking-wide text-amber-200/80">
+            <p className="text-[14px] text-stone-900">{w.name}</p>
+            <p className="mt-1 text-[11px] uppercase tracking-wide text-amber-800/80">
               {w.state}
             </p>
-            <p className="mt-2 text-[12px] text-stone-400">{w.role}</p>
-            <p className="mt-1 text-[12px] text-stone-300">
+            <p className="mt-2 text-[12px] text-stone-600">{w.role}</p>
+            <p className="mt-1 text-[12px] text-stone-700">
               {w.currentTask ?? "—"}
             </p>
             <p className="mt-2 text-[11px] text-stone-500">{w.responsibility}</p>
@@ -316,7 +316,7 @@ function TabBody({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search messages…"
-              className="flex-1 rounded-lg bg-white/[0.04] px-3 py-2 text-[12px] text-stone-200 ring-1 ring-white/10"
+              className="flex-1 rounded-lg bg-[#0b152a]/[0.04] px-3 py-2 text-[12px] text-stone-800 ring-1 ring-[#0b152a]/10"
             />
             <button
               type="button"
@@ -326,7 +326,7 @@ function TabBody({
                   setHits(await searchExecutionOsMessages(projectId, query));
                 })
               }
-              className="rounded-full bg-stone-100 px-4 py-2 text-[12px] text-stone-950 disabled:opacity-50"
+              className="rounded-full bg-stone-900 px-4 py-2 text-[12px] text-stone-50 disabled:opacity-50"
             >
               Search
             </button>
@@ -334,13 +334,13 @@ function TabBody({
         ) : null}
         <ul className="max-h-[28rem] space-y-3 overflow-y-auto text-[12px]">
           {(hits.length && tab === "messages" ? hits : s.bus).map((m) => (
-            <li key={m.id} className="border-b border-white/5 pb-2">
-              <p className="text-stone-100">
-                FROM <span className="text-amber-200">{m.from}</span> TO{" "}
-                <span className="text-sky-200">{m.to}</span> TYPE{" "}
-                <span className="text-emerald-200">{m.type}</span>
+            <li key={m.id} className="border-b border-[#0b152a]/5 pb-2">
+              <p className="text-stone-900">
+                FROM <span className="text-amber-800">{m.from}</span> TO{" "}
+                <span className="text-sky-800">{m.to}</span> TYPE{" "}
+                <span className="text-emerald-800">{m.type}</span>
               </p>
-              <p className="text-stone-400">{m.payload}</p>
+              <p className="text-stone-600">{m.payload}</p>
             </li>
           ))}
         </ul>
@@ -354,7 +354,7 @@ function TabBody({
         <ul className="space-y-3 text-[12px]">
           {s.delegations.map((d) => (
             <li key={d.id}>
-              <p className="text-stone-100">
+              <p className="text-stone-900">
                 {d.reason} → {d.toWorker}
               </p>
               <p className="text-stone-500">
@@ -376,14 +376,14 @@ function TabBody({
         <ul className="space-y-4 text-[12px]">
           {s.negotiations.map((n) => (
             <li key={n.id}>
-              <p className="text-stone-100">
+              <p className="text-stone-900">
                 {n.topic}{" "}
                 <span className="text-stone-500">
                   [{n.status}] · {n.scope}
                 </span>
               </p>
-              <p className="text-rose-300/80">{n.issue}</p>
-              <p className="text-emerald-300/80">{n.supervisorRuling}</p>
+              <p className="text-rose-700/80">{n.issue}</p>
+              <p className="text-emerald-700/80">{n.supervisorRuling}</p>
               <ul className="mt-1 text-stone-500">
                 {n.messages.map((m) => (
                   <li key={m}>{m}</li>
@@ -406,12 +406,12 @@ function TabBody({
           <ul className="mt-3 space-y-3 text-[12px]">
             {s.recovery.checkpoints.map((c) => (
               <li key={c.id}>
-                <p className="text-stone-100">{c.workerId}</p>
-                <p className="text-stone-400">
+                <p className="text-stone-900">{c.workerId}</p>
+                <p className="text-stone-600">
                   file={c.lastFile ?? "—"} · artifact={c.lastArtifact ?? "—"} ·
                   package={c.lastPackage ?? "—"} · test={c.lastTest ?? "—"}
                 </p>
-                <p className="text-emerald-300/70">
+                <p className="text-emerald-700/70">
                   resume without full restart:{" "}
                   {String(c.canResumeWithoutFullRestart)}
                 </p>
@@ -424,7 +424,7 @@ function TabBody({
             Active checkpoint
           </p>
           {s.recovery.active ? (
-            <ul className="mt-3 list-disc pl-5 text-[12px] text-stone-300">
+            <ul className="mt-3 list-disc pl-5 text-[12px] text-stone-700">
               {s.recovery.active.resumeInstructions.map((r) => (
                 <li key={r}>{r}</li>
               ))}
@@ -440,7 +440,7 @@ function TabBody({
   if (tab === "graph") {
     return (
       <StudioCard>
-        <pre className="max-h-96 overflow-auto text-[11px] text-stone-400">
+        <pre className="max-h-96 overflow-auto text-[11px] text-stone-600">
           {s.executionGraph.mermaid}
         </pre>
       </StudioCard>
@@ -453,11 +453,11 @@ function TabBody({
         <ul className="space-y-3 text-[12px]">
           {s.timeline.map((t) => (
             <li key={t.id} className="flex gap-3">
-              <span className="w-12 shrink-0 font-mono text-amber-200/90">
+              <span className="w-12 shrink-0 font-mono text-amber-800/90">
                 {t.clockLabel}
               </span>
               <div>
-                <p className="text-stone-100">
+                <p className="text-stone-900">
                   {t.actor} · {t.action}
                 </p>
                 <p className="text-stone-500">{t.detail}</p>
@@ -473,7 +473,7 @@ function TabBody({
     return (
       <div className="grid gap-4 lg:grid-cols-2">
         <StudioCard>
-          <ul className="space-y-2 text-[12px] text-stone-300">
+          <ul className="space-y-2 text-[12px] text-stone-700">
             <li>Retries: {s.metrics.retries}</li>
             <li>Failures: {s.metrics.failures}</li>
             <li>Recoveries: {s.metrics.recoveries}</li>
@@ -484,7 +484,7 @@ function TabBody({
           </ul>
         </StudioCard>
         <StudioCard>
-          <ul className="space-y-2 text-[12px] text-stone-400">
+          <ul className="space-y-2 text-[12px] text-stone-600">
             {s.metrics.notes.map((n) => (
               <li key={n}>{n}</li>
             ))}
@@ -500,10 +500,10 @@ function TabBody({
         <ul className="space-y-3 text-[12px]">
           {s.insights.map((i) => (
             <li key={i.id}>
-              <p className="text-stone-100">{i.title}</p>
-              <p className="text-stone-400">{i.detail}</p>
+              <p className="text-stone-900">{i.title}</p>
+              <p className="text-stone-600">{i.detail}</p>
               {i.prevention ? (
-                <p className="text-emerald-300/80">Prevent: {i.prevention}</p>
+                <p className="text-emerald-700/80">Prevent: {i.prevention}</p>
               ) : null}
             </li>
           ))}
@@ -528,7 +528,7 @@ function TabBody({
             onClick={() =>
               run(() => exportExecutionOsSession(session.id, format))
             }
-            className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10"
+            className="rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10"
           >
             Export {format}
           </button>

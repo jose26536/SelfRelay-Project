@@ -81,7 +81,7 @@ export function createYoutubeProvider(opts?: {
           ok: false,
           code: "provider_unconfigured",
           message:
-            "YouTube Data API v3 is not configured on this NORO deployment. Customers authenticate with a noro_ key only.",
+            "YouTube Data API v3 is not configured on this SelfRelay deployment. Customers authenticate with a noro_ key only.",
           retryable: false,
           quotaUnits: 0,
         },

@@ -25,7 +25,7 @@ function Source({ url, label = 'Public source' }: { url: string | null; label?: 
   );
 }
 
-function Monogram({ name, accent = '#C77DFF' }: { name: string; accent?: string }) {
+function Monogram({ name, accent = '#9333ea' }: { name: string; accent?: string }) {
   return (
     <span className="grid h-8 w-8 flex-none place-items-center rounded-lg border text-[12px] font-semibold uppercase" style={{ borderColor: `${accent}40`, background: `${accent}14`, color: accent }}>
       {name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2) || '?'}
@@ -325,7 +325,7 @@ function CatalogView({ resource, id, commerce = false }: { resource: 'stores' | 
       {history.length ? (
         <section className="n-panel">
           <div className="n-panel__head"><p className="n-panel__title">Observation history</p><span className="n-chip n-chip--mono !h-5">{history.length} snapshots</span></div>
-          <ol className="n-timeline p-5" style={{ ['--accent' as string]: '#C77DFF' }}>
+          <ol className="n-timeline p-5" style={{ ['--accent' as string]: '#9333ea' }}>
             {history.map(h => (
               <li key={h.id} className="n-timeline__item">
                 <span className="n-timeline__dot" />

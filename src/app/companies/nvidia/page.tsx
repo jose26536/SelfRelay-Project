@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/n0ro/SiteHeader";
 import { SiteFooter } from "@/components/n0ro/SiteFooter";
 import { StatusBadge } from "@/components/n0ro/brand";
 
-export const metadata = { title: "NVIDIA Corporation — company identity evidence | N0RO", description: "NVIDIA legal identity snapshot from GLEIF with retrieval date and source links. Inspect evidence and limitations, then run a fresh check.", alternates: { canonical: "https://n0ro.com/companies/nvidia" } };
+export const metadata = { title: "NVIDIA Corporation — company identity evidence | SelfRelay", description: "NVIDIA legal identity snapshot from GLEIF with retrieval date and source links. Inspect evidence and limitations, then run a fresh check.", alternates: { canonical: "https://selfrelay.com/companies/nvidia" } };
 
 const FIELDS = [
   ["legalName", "Legal name"],

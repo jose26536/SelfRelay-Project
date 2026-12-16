@@ -5,7 +5,7 @@ import { NdCard } from "@/components/noro-data/ui";
 import { brandCopy } from "@/components/n0ro/brand";
 
 export const metadata = {
-  title: "N0RO sources",
+  title: "SelfRelay sources",
   description: "Evidence-based source status. API keys are not treated as live proof.",
 };
 

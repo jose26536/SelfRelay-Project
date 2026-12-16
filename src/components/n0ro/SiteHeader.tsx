@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, ChevronDown, CodeXml, Menu, X } from "lucide-react";
 import { PRODUCT_NAV } from "@/lib/noro-data/product-nav";
 import { useNoroSessionOptional } from "@/components/noro-data/session";
-import { N0roWordmark, ProductIcon } from "./brand";
+import { SelfRelayWordmark, ProductIcon } from "./brand";
 
 export function SiteHeader() {
   const session = useNoroSessionOptional();
@@ -48,7 +48,7 @@ export function SiteHeader() {
     >
       <div className="n-container flex h-16 items-center justify-between gap-6">
         <div className="flex items-center gap-10">
-          <N0roWordmark href="/" />
+          <SelfRelayWordmark href="/" />
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
             <button
               type="button"
@@ -129,7 +129,7 @@ export function SiteHeader() {
                       key={p.key}
                       href={p.href}
                       onClick={() => setMenu(null)}
-                      className="group flex gap-3.5 rounded-xl p-3.5 transition-colors hover:bg-white/[0.04]"
+                      className="group flex gap-3.5 rounded-xl p-3.5 transition-colors hover:bg-[#0b152a]/[0.04]"
                     >
                       <ProductIcon product={p.key} size="lg" />
                       <span className="min-w-0">
@@ -153,8 +153,8 @@ export function SiteHeader() {
               </div>
             ) : (
               <div className="grid max-w-3xl grid-cols-2 gap-2">
-                <Link href="/data/api" onClick={() => setMenu(null)} className="flex gap-3.5 rounded-xl p-3.5 hover:bg-white/[0.04]">
-                  <span className="n-product-icon n-product-icon--lg" style={{ ["--accent" as string]: "#2E7FFF" }}>
+                <Link href="/data/api" onClick={() => setMenu(null)} className="flex gap-3.5 rounded-xl p-3.5 hover:bg-[#0b152a]/[0.04]">
+                  <span className="n-product-icon n-product-icon--lg" style={{ ["--accent" as string]: "#2563eb" }}>
                     <CodeXml strokeWidth={1.8} />
                   </span>
                   <span>
@@ -162,8 +162,8 @@ export function SiteHeader() {
                     <span className="mt-1 block text-[13px] text-[var(--fg-3)]">Company endpoints with provenance on every response. Keys, playground and usage.</span>
                   </span>
                 </Link>
-                <Link href="/data/docs" onClick={() => setMenu(null)} className="flex gap-3.5 rounded-xl p-3.5 hover:bg-white/[0.04]">
-                  <span className="n-product-icon n-product-icon--lg" style={{ ["--accent" as string]: "#B9BCCC" }}>
+                <Link href="/data/docs" onClick={() => setMenu(null)} className="flex gap-3.5 rounded-xl p-3.5 hover:bg-[#0b152a]/[0.04]">
+                  <span className="n-product-icon n-product-icon--lg" style={{ ["--accent" as string]: "#3a4660" }}>
                     <BookOpen strokeWidth={1.8} />
                   </span>
                   <span>
@@ -182,7 +182,7 @@ export function SiteHeader() {
         <div className="n-container grid gap-1 pb-5 pt-2">
           <p className="n-eyebrow px-2 pb-1 pt-2">Products</p>
           {PRODUCT_NAV.map((p) => (
-            <Link key={p.key} href={p.href} onClick={() => setMobile(false)} className="flex items-center gap-3 rounded-lg px-2 py-2.5 hover:bg-white/[0.04]">
+            <Link key={p.key} href={p.href} onClick={() => setMobile(false)} className="flex items-center gap-3 rounded-lg px-2 py-2.5 hover:bg-[#0b152a]/[0.04]">
               <ProductIcon product={p.key} />
               <span>
                 <span className="block text-[14px] font-medium">{p.label}</span>

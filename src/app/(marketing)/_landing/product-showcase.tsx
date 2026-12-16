@@ -68,7 +68,7 @@ export function ProductShowcase() {
             aria-selected={active === p.key}
             onClick={() => setActive(p.key)}
             className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left transition-all ${
-              active === p.key ? "border-[var(--line-3)] bg-white/[0.05]" : "border-[var(--line-1)] hover:border-[var(--line-2)]"
+              active === p.key ? "border-[var(--line-3)] bg-[#0b152a]/[0.05]" : "border-[var(--line-1)] hover:border-[var(--line-2)]"
             }`}
             style={active === p.key ? ({ borderColor: `${p.accent}66` } as CSSProperties) : undefined}
           >
@@ -114,9 +114,9 @@ function Window({ title, accent, children, caption }: { title: string; accent: s
       <div className="n-frame overflow-hidden">
         <div className="flex items-center gap-3 border-b border-[var(--line-1)] px-4 py-3">
           <span className="flex gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#0b152a]/10" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#0b152a]/10" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#0b152a]/10" />
           </span>
           <span className="n-mono text-[12px] text-[var(--fg-3)]">{title}</span>
           <span className="ml-auto h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
@@ -129,14 +129,14 @@ function Window({ title, accent, children, caption }: { title: string; accent: s
 }
 
 function Bar({ w, className = "" }: { w: string; className?: string }) {
-  return <span className={`block h-2 rounded-full bg-white/[0.08] ${className}`} style={{ width: w }} />;
+  return <span className={`block h-2 rounded-full bg-[#0b152a]/[0.08] ${className}`} style={{ width: w }} />;
 }
 
 function LeadsPreview() {
   const filters = ["Country", "Industry", "People role"];
   const cols = ["Company", "Country", "Why it matched", "Confidence", "Sources"];
   return (
-    <Window title="n0ro.com/data/leads" accent="#00D9FF" caption="Interface preview · rows populate from your own ICP searches">
+    <Window title="selfrelay.com/data/leads" accent="#009c85" caption="Interface preview · rows populate from your own ICP searches">
       <div className="grid gap-4 sm:grid-cols-[170px_1fr]">
         <aside className="hidden rounded-xl border border-[var(--line-1)] bg-[var(--ink-1)] p-3 sm:block">
           <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[var(--fg-2)]">
@@ -149,7 +149,7 @@ function LeadsPreview() {
                 <span className="mt-1 block h-7 rounded-lg border border-[var(--line-2)] bg-[var(--ink-2)]" />
               </div>
             ))}
-            <p className="flex items-center gap-2 text-[12px] text-[var(--fg-2)]"><span className="h-3 w-3 rounded-[3px] bg-[#00D9FF]/80" /> Domain recorded</p>
+            <p className="flex items-center gap-2 text-[12px] text-[var(--fg-2)]"><span className="h-3 w-3 rounded-[3px] bg-[#009c85]/80" /> Domain recorded</p>
             <p className="flex items-center gap-2 text-[12px] text-[var(--fg-2)]"><span className="h-3 w-3 rounded-[3px] border border-[var(--line-3)]" /> Multiple sources</p>
           </div>
         </aside>
@@ -165,10 +165,10 @@ function LeadsPreview() {
             </div>
             {[0, 1, 2, 3, 4].map((i) => (
               <div key={i} className="grid grid-cols-[1.3fr_0.6fr_1.4fr_0.8fr_0.7fr] items-center gap-3 border-t border-[var(--line-1)] px-3 py-3">
-                <span className="flex items-center gap-2"><span className="h-5 w-5 rounded-lg bg-white/[0.07]" /><Bar w={`${70 - i * 6}%`} /></span>
+                <span className="flex items-center gap-2"><span className="h-5 w-5 rounded-lg bg-[#0b152a]/[0.07]" /><Bar w={`${70 - i * 6}%`} /></span>
                 <Bar w="60%" />
                 <span className="space-y-1.5"><Bar w={`${88 - i * 5}%`} /><Bar w="55%" /></span>
-                <span className="block h-1 rounded-full bg-white/[0.06]"><span className="block h-1 rounded-full bg-[var(--fg-3)] opacity-60" style={{ width: `${80 - i * 9}%` }} /></span>
+                <span className="block h-1 rounded-full bg-[#0b152a]/[0.06]"><span className="block h-1 rounded-full bg-[var(--fg-3)] opacity-60" style={{ width: `${80 - i * 9}%` }} /></span>
                 <Bar w="70%" />
               </div>
             ))}
@@ -181,7 +181,7 @@ function LeadsPreview() {
 
 function CommercePreview() {
   return (
-    <Window title="n0ro.com/commerce/products" accent="#C77DFF" caption="Interface preview · prices and history come only from stored public-catalog observations">
+    <Window title="selfrelay.com/commerce/products" accent="#9333ea" caption="Interface preview · prices and history come only from stored public-catalog observations">
       <div className="grid gap-3 sm:grid-cols-3">
         {["Observed stores", "Products in catalog", "Active signals"].map((k) => (
           <div key={k} className="rounded-xl border border-[var(--line-1)] bg-[var(--ink-1)] p-3">
@@ -197,11 +197,11 @@ function CommercePreview() {
         </div>
         <svg viewBox="0 0 400 110" className="mt-2 h-28 w-full" preserveAspectRatio="none">
           {[20, 50, 80].map((y) => (
-            <line key={y} x1="0" x2="400" y1={y} y2={y} stroke="rgba(255,255,255,0.05)" />
+            <line key={y} x1="0" x2="400" y1={y} y2={y} stroke="rgba(11,21,42,0.05)" />
           ))}
-          <path d="M0 70 H70 V55 H150 V55 H190 V82 H260 V82 H300 V48 H400" fill="none" stroke="#C77DFF" strokeOpacity="0.55" strokeWidth="2" strokeDasharray="5 5" />
+          <path d="M0 70 H70 V55 H150 V55 H190 V82 H260 V82 H300 V48 H400" fill="none" stroke="#9333ea" strokeOpacity="0.55" strokeWidth="2" strokeDasharray="5 5" />
           {[[70, 55], [190, 82], [300, 48]].map(([x, y]) => (
-            <circle key={x} cx={x} cy={y} r="3.5" fill="#07080f" stroke="#C77DFF" strokeOpacity="0.8" strokeWidth="1.5" />
+            <circle key={x} cx={x} cy={y} r="3.5" fill="#f6f7fb" stroke="#9333ea" strokeOpacity="0.8" strokeWidth="1.5" />
           ))}
         </svg>
         <p className="n-mono text-[12px] text-[var(--fg-4)]">Each step is a stored observation with source evidence</p>
@@ -209,7 +209,7 @@ function CommercePreview() {
       <div className="mt-3 space-y-2">
         {["Pricing activity", "Catalog expansion", "Technology change"].map((s, i) => (
           <div key={s} className="flex items-center gap-3 rounded-lg border border-[var(--line-1)] bg-[var(--ink-1)] px-3 py-2.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#C77DFF]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#9333ea]" />
             <span className="text-[12px] text-[var(--fg-2)]">{s}</span>
             <Bar w={`${30 - i * 4}%`} className="ml-auto" />
           </div>
@@ -230,7 +230,7 @@ function VerifyPreview() {
     ["SEC CIK", f.secCik],
   ];
   return (
-    <Window title="n0ro.com/verify" accent="#2BD982" caption={`Real registry snapshot · retrieved ${example.retrievedAt.slice(0, 10)} from ${example.sourcesUsed.join(" + ")} · not live monitoring`}>
+    <Window title="selfrelay.com/verify" accent="#15803d" caption={`Real registry snapshot · retrieved ${example.retrievedAt.slice(0, 10)} from ${example.sourcesUsed.join(" + ")} · not live monitoring`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="n-mono text-[12px] uppercase tracking-[0.1em] text-[var(--fg-3)]">Matched by {example.matchedBy.toLowerCase()}</p>
@@ -256,15 +256,15 @@ function VerifyPreview() {
 
 function IntelPreview() {
   return (
-    <Window title="n0ro.com/data/intelligence" accent="#9A82FF" caption="Interface preview · answer layers are filled by your own questions">
+    <Window title="selfrelay.com/data/intelligence" accent="#3f3bc8" caption="Interface preview · answer layers are filled by your own questions">
       <div className="flex h-10 items-center gap-2 rounded-lg border border-[var(--line-2)] bg-[var(--ink-1)] px-3 text-[13px] text-[var(--fg-2)]">
         <Search className="h-3.5 w-3.5 text-[var(--fg-3)]" /> What evidence do you have about Microsoft?
       </div>
       <div className="mt-3 space-y-2.5">
         {[
-          { k: "Stored evidence · not AI-written", c: "#2BD982", w: ["92%", "80%", "64%"] },
-          { k: "AI analysis · cites evidence IDs", c: "#9A82FF", w: ["86%", "58%"] },
-          { k: "Unknown / uncertainty", c: "#F5B942", w: ["70%"] },
+          { k: "Stored evidence · not AI-written", c: "#15803d", w: ["92%", "80%", "64%"] },
+          { k: "AI analysis · cites evidence IDs", c: "#3f3bc8", w: ["86%", "58%"] },
+          { k: "Unknown / uncertainty", c: "#b7791f", w: ["70%"] },
         ].map((layer) => (
           <div key={layer.k} className="rounded-xl border border-[var(--line-1)] bg-[var(--ink-1)] p-3.5" style={{ borderLeft: `2px solid ${layer.c}` }}>
             <p className="n-mono text-[12px] uppercase tracking-[0.1em]" style={{ color: layer.c }}>{layer.k}</p>

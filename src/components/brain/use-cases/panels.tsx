@@ -43,10 +43,10 @@ export function OverviewPanel({ data }: { data: UseCasesOverview }) {
         />
       </div>
       <StudioCard>
-        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
           Diff
         </p>
-        <p className="mt-2 text-[14px] text-stone-300">{current.diff.summary}</p>
+        <p className="mt-2 text-[14px] text-stone-700">{current.diff.summary}</p>
       </StudioCard>
     </div>
   );
@@ -73,8 +73,8 @@ export function UseCasesPanel({
               <Pill>{uc.priority}</Pill>
               <Pill>{uc.complexity}</Pill>
             </div>
-            <p className="mt-3 text-[15px] text-stone-50">{uc.name}</p>
-            <p className="mt-2 text-[13px] text-stone-400">{uc.description}</p>
+            <p className="mt-3 text-[15px] text-stone-950">{uc.name}</p>
+            <p className="mt-2 text-[13px] text-stone-600">{uc.description}</p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <Field label="Primary actor" value={uc.primaryActor} />
               <Field
@@ -132,7 +132,7 @@ export function FlowsPanel({
         <div className="space-y-4">
           {current.systemFlows.map((flow) => (
             <StudioCard key={flow.id}>
-              <p className="text-[15px] text-stone-50">{flow.name}</p>
+              <p className="text-[15px] text-stone-950">{flow.name}</p>
               <p className="mt-1 text-[12px] text-stone-500">
                 Requirements: {flow.relatedRequirementIds.join(", ") || "—"} ·
                 Use cases: {flow.relatedUseCaseIds.join(", ") || "—"}
@@ -140,11 +140,11 @@ export function FlowsPanel({
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 {flow.steps.map((step, index) => (
                   <div key={step.id} className="flex items-center gap-2">
-                    <span className="rounded-xl bg-white/[0.04] px-3 py-2 text-[12px] text-stone-200 ring-1 ring-white/10">
+                    <span className="rounded-xl bg-[#0b152a]/[0.04] px-3 py-2 text-[12px] text-stone-800 ring-1 ring-[#0b152a]/10">
                       {step.label}
                     </span>
                     {index < flow.steps.length - 1 ? (
-                      <span className="text-stone-600">→</span>
+                      <span className="text-stone-400">→</span>
                     ) : null}
                   </div>
                 ))}
@@ -231,13 +231,13 @@ export function JourneyPanel({
               >
                 <motion.circle
                   r={active === node.id ? 16 : 12}
-                  fill={active === node.id ? "#e7e5e4" : "#1c1917"}
-                  stroke="rgba(255,255,255,0.18)"
+                  fill={active === node.id ? "#0b152a" : "#f1f3f8"}
+                  stroke="rgba(11,21,42,0.18)"
                 />
                 <text
                   y={28}
                   textAnchor="middle"
-                  className="fill-stone-400"
+                  className="fill-stone-600"
                   style={{ fontSize: 10 }}
                 >
                   {node.useCaseId}
@@ -247,7 +247,7 @@ export function JourneyPanel({
           </svg>
         </div>
         {active ? (
-          <div className="border-t border-white/[0.05] px-5 py-4 text-[13px] text-stone-300">
+          <div className="border-t border-[#0b152a]/[0.05] px-5 py-4 text-[13px] text-stone-700">
             {positioned.get(active)?.node.role} —{" "}
             {positioned.get(active)?.node.label}
           </div>
@@ -257,7 +257,7 @@ export function JourneyPanel({
       <div className="space-y-3">
         {current.stateMachines.map((sm) => (
           <StudioCard key={sm.id}>
-            <p className="text-[15px] text-stone-50">{sm.entity}</p>
+            <p className="text-[15px] text-stone-950">{sm.entity}</p>
             <p className="mt-1 text-[12px] text-stone-500">
               States: {sm.states.join(" · ")}
             </p>
@@ -265,10 +265,10 @@ export function JourneyPanel({
               {sm.transitions.map((t) => (
                 <li
                   key={`${t.from}-${t.to}-${t.on}`}
-                  className="text-[13px] text-stone-400"
+                  className="text-[13px] text-stone-600"
                 >
                   {t.from} → {t.to}{" "}
-                  <span className="text-stone-600">on {t.on}</span>
+                  <span className="text-stone-400">on {t.on}</span>
                 </li>
               ))}
             </ul>
@@ -292,9 +292,9 @@ export function PermissionsPanel({
         title="Permissions matrix"
         description="Role → Allowed Actions → Protected Resources → Business Rules."
       />
-      <div className="overflow-x-auto rounded-2xl ring-1 ring-white/[0.06]">
+      <div className="overflow-x-auto rounded-2xl ring-1 ring-[#0b152a]/[0.06]">
         <table className="min-w-full text-left text-[13px]">
-          <thead className="bg-white/[0.03] text-stone-500">
+          <thead className="bg-[#0b152a]/[0.03] text-stone-500">
             <tr>
               <th className="px-4 py-3 font-medium">Role</th>
               <th className="px-4 py-3 font-medium">Action</th>
@@ -306,11 +306,11 @@ export function PermissionsPanel({
             {current.permissions.map((row, index) => (
               <tr
                 key={`${row.role}-${row.action}-${index}`}
-                className="border-t border-white/[0.04]"
+                className="border-t border-[#0b152a]/[0.04]"
               >
-                <td className="px-4 py-3 text-stone-100">{row.role}</td>
-                <td className="px-4 py-3 text-stone-300">{row.action}</td>
-                <td className="px-4 py-3 text-stone-300">{row.resource}</td>
+                <td className="px-4 py-3 text-stone-900">{row.role}</td>
+                <td className="px-4 py-3 text-stone-700">{row.action}</td>
+                <td className="px-4 py-3 text-stone-700">{row.resource}</td>
                 <td className="px-4 py-3 text-stone-500">{row.businessRule}</td>
               </tr>
             ))}
@@ -341,11 +341,11 @@ export function SequencesPanel({
       ) : (
         current.sequences.map((seq) => (
           <StudioCard key={seq.id}>
-            <p className="text-[15px] text-stone-50">{seq.name}</p>
+            <p className="text-[15px] text-stone-950">{seq.name}</p>
             <p className="mt-1 text-[12px] text-stone-500">
               {seq.relatedRequirementIds.join(", ")}
             </p>
-            <pre className="mt-4 overflow-x-auto rounded-xl bg-black/40 p-4 text-[12px] leading-relaxed text-stone-300">
+            <pre className="mt-4 overflow-x-auto rounded-xl bg-[#0b152a]/[0.04] p-4 text-[12px] leading-relaxed text-stone-700">
               {seq.mermaid}
             </pre>
           </StudioCard>
@@ -383,15 +383,15 @@ export function CoveragePanel({
         />
       </div>
       <StudioCard>
-        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
           Uncovered requirements
         </p>
         {current.coverage.uncoveredRequirementIds.length === 0 ? (
-          <p className="mt-2 text-[13px] text-stone-400">None — full coverage.</p>
+          <p className="mt-2 text-[13px] text-stone-600">None — full coverage.</p>
         ) : (
           <ul className="mt-2 space-y-1">
             {current.coverage.uncoveredRequirementIds.map((id) => (
-              <li key={id} className="text-[13px] text-amber-200">
+              <li key={id} className="text-[13px] text-amber-800">
                 — {id}
               </li>
             ))}
@@ -422,7 +422,7 @@ export function ValidationPanel({
               <Pill>{issue.type.replace(/_/g, " ")}</Pill>
               <Pill>{issue.severity}</Pill>
             </div>
-            <p className="mt-3 text-[14px] text-stone-100">{issue.summary}</p>
+            <p className="mt-3 text-[14px] text-stone-900">{issue.summary}</p>
             <p className="mt-2 text-[12px] text-stone-500">
               {issue.useCaseIds.join(" · ") || "—"}
             </p>
@@ -463,7 +463,7 @@ export function HistoryPanel({
             className="flex flex-wrap items-center justify-between gap-3"
           >
             <div>
-              <p className="text-[15px] text-stone-50">v{item.version}</p>
+              <p className="text-[15px] text-stone-950">v{item.version}</p>
               <p className="mt-1 text-[12px] text-stone-500">
                 {new Date(item.createdAt).toLocaleString()}
               </p>
@@ -473,7 +473,7 @@ export function HistoryPanel({
         ))}
       </div>
       <StudioCard>
-        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
           Comments
         </p>
         <div className="mt-3 flex gap-2">
@@ -481,13 +481,13 @@ export function HistoryPanel({
             value={comment}
             onChange={(e) => onCommentChange(e.target.value)}
             placeholder="Add a comment…"
-            className="flex-1 rounded-xl border border-white/10 bg-transparent px-3 py-2 text-[13px] outline-none"
+            className="flex-1 rounded-xl border border-[#0b152a]/10 bg-transparent px-3 py-2 text-[13px] outline-none"
           />
           <button
             type="button"
             disabled={busy || !data.current}
             onClick={onPostComment}
-            className="rounded-full bg-stone-100 px-4 py-2 text-[13px] font-medium text-stone-950 disabled:opacity-40"
+            className="rounded-full bg-stone-900 px-4 py-2 text-[13px] font-medium text-stone-50 disabled:opacity-40"
           >
             Post
           </button>
@@ -495,8 +495,8 @@ export function HistoryPanel({
         <div className="mt-4 space-y-2">
           {(data.current?.comments ?? []).map((c) => (
             <div key={c.id} className="text-[13px]">
-              <p className="text-stone-200">{c.body}</p>
-              <p className="mt-1 text-stone-600">
+              <p className="text-stone-800">{c.body}</p>
+              <p className="mt-1 text-stone-400">
                 {new Date(c.createdAt).toLocaleString()}
               </p>
             </div>
@@ -548,21 +548,21 @@ export function ExportPanel({
         <button
           type="button"
           onClick={download}
-          className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+          className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
         >
           Export JSON
         </button>
         <button
           type="button"
           onClick={downloadMermaid}
-          className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+          className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
         >
           Export sequences (Markdown)
         </button>
         <button
           type="button"
           onClick={() => window.print()}
-          className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+          className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
         >
           Print
         </button>
@@ -582,10 +582,10 @@ function Empty() {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
         {label}
       </p>
-      <p className="mt-1 text-[13px] text-stone-300">{value}</p>
+      <p className="mt-1 text-[13px] text-stone-700">{value}</p>
     </div>
   );
 }
@@ -593,12 +593,12 @@ function Field({ label, value }: { label: string; value: string }) {
 function List({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="mt-4">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
         {title}
       </p>
       <ul className="mt-2 space-y-1">
         {items.map((item) => (
-          <li key={item} className="text-[13px] text-stone-400">
+          <li key={item} className="text-[13px] text-stone-600">
             — {item}
           </li>
         ))}
@@ -609,7 +609,7 @@ function List({ title, items }: { title: string; items: string[] }) {
 
 function Pill({ children }: { children: string }) {
   return (
-    <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-300 ring-1 ring-white/10">
+    <span className="rounded-full bg-[#0b152a]/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-700 ring-1 ring-[#0b152a]/10">
       {children}
     </span>
   );

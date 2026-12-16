@@ -44,7 +44,7 @@ export function BillingControls({ product }: { product: LaunchProduct }) {
     finally { setBusy(false); }
   }
   return <div className="mt-4">
-    {state ? <p className="text-xs text-[#A8AABC]">{state.status} · {state.remaining}/{state.limit} remaining{state.trialEnds ? ` · Trial ends ${new Date(state.trialEnds).toLocaleString()}` : ""}{state.nextCharge ? ` · Next charge ${new Date(state.nextCharge).toLocaleString()}` : ""}</p> : null}
+    {state ? <p className="text-xs text-[#5a6479]">{state.status} · {state.remaining}/{state.limit} remaining{state.trialEnds ? ` · Trial ends ${new Date(state.trialEnds).toLocaleString()}` : ""}{state.nextCharge ? ` · Next charge ${new Date(state.nextCharge).toLocaleString()}` : ""}</p> : null}
     <button data-noro-product={product} data-noro-trial={!state?.canManage ? "true" : undefined} disabled={!enabled || busy || Boolean(!state?.canManage && state?.trialUsed)} onClick={() => void start()} className="noro-btn noro-btn-primary mt-3 w-full">{busy ? "Opening billing…" : state?.canManage ? "Cancel / Manage billing" : "Start Free Trial"}</button>
     {message ? <p className="mt-2 text-xs" role="status">{message}</p> : null}
   </div>;

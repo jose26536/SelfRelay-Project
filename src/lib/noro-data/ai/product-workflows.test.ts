@@ -21,7 +21,7 @@ test("runtime status never exposes secrets and caches by env fingerprint", () =>
   assert.equal(off.provider, null);
 });
 
-test("operating briefs use N0RO modes and expose next action without third-party names", () => {
+test("operating briefs use SelfRelay modes and expose next action without third-party names", () => {
   const guest = productOperatingBrief("intelligence", null);
   assert.equal(guest.mode, "activation");
   assert.equal(guest.readiness.complete, false);

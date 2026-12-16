@@ -42,11 +42,11 @@ export function RequirementDependencyGraphView({
 
   return (
     <StudioCard className="overflow-hidden p-0">
-      <div className="border-b border-white/[0.05] px-5 py-4">
+      <div className="border-b border-[#0b152a]/[0.05] px-5 py-4">
         <p className="text-[11px] uppercase tracking-[0.16em] text-stone-500">
           Interactive dependency graph
         </p>
-        <p className="mt-1 text-[13px] text-stone-400">
+        <p className="mt-1 text-[13px] text-stone-600">
           Edges follow `dependencies` on functional requirements. Cycles:{" "}
           {graph.cycles.length}.
         </p>
@@ -106,8 +106,8 @@ export function RequirementDependencyGraphView({
               >
                 <motion.circle
                   r={isActive ? 18 : 14}
-                  fill={isActive ? "#e7e5e4" : "#1c1917"}
-                  stroke="rgba(255,255,255,0.18)"
+                  fill={isActive ? "#0b152a" : "#f1f3f8"}
+                  stroke="rgba(11,21,42,0.18)"
                   strokeWidth={1}
                   initial={false}
                   animate={{ r: isActive ? 18 : 14 }}
@@ -115,7 +115,7 @@ export function RequirementDependencyGraphView({
                 <text
                   y={36}
                   textAnchor="middle"
-                  className="fill-stone-400"
+                  className="fill-stone-600"
                   style={{ fontSize: 10 }}
                 >
                   {node.id}
@@ -126,11 +126,11 @@ export function RequirementDependencyGraphView({
         </svg>
       </div>
       {activeNode ? (
-        <div className="border-t border-white/[0.05] px-5 py-4">
+        <div className="border-t border-[#0b152a]/[0.05] px-5 py-4">
           <p className="text-[12px] uppercase tracking-[0.14em] text-stone-500">
             {activeNode.node.kind} · {activeNode.node.priority}
           </p>
-          <p className="mt-1 text-[15px] text-stone-100">
+          <p className="mt-1 text-[15px] text-stone-900">
             {activeNode.node.id} — {activeNode.node.label}
           </p>
           <p className="mt-2 text-[12px] text-stone-500">

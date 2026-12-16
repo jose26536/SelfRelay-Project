@@ -94,7 +94,7 @@ export const ApiPackageView = memo(function ApiPackageView({
 
   if (!data) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-400">
+      <div className="flex min-h-[50vh] items-center justify-center px-6 text-stone-600">
         {error ?? "API Package unavailable."}
       </div>
     );
@@ -112,15 +112,15 @@ export const ApiPackageView = memo(function ApiPackageView({
       />
 
       {error ? (
-        <p className="mt-4 text-[13px] text-rose-400">{error}</p>
+        <p className="mt-4 text-[13px] text-rose-600">{error}</p>
       ) : null}
 
       {blocked ? (
         <StudioCard className="mt-4">
-          <p className="text-[13px] text-amber-200">
+          <p className="text-[13px] text-amber-800">
             Generation blocked until prerequisites are approved:
           </p>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-400">
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-600">
             {data.blockingIssues.map((issue) => (
               <li key={issue}>{issue}</li>
             ))}
@@ -133,7 +133,7 @@ export const ApiPackageView = memo(function ApiPackageView({
           type="button"
           disabled={busy || blocked}
           onClick={() => run(() => runApiPackageGenerator(projectId))}
-          className="rounded-full bg-stone-100 px-4 py-2 text-[12px] font-medium text-stone-950 disabled:opacity-50"
+          className="rounded-full bg-stone-900 px-4 py-2 text-[12px] font-medium text-stone-50 disabled:opacity-50"
         >
           Generate API Package
         </button>
@@ -155,7 +155,7 @@ export const ApiPackageView = memo(function ApiPackageView({
         <MetricTile label="Status" value={session?.status ?? "none"} />
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-white/[0.04] p-1 ring-1 ring-white/10">
+      <div className="mt-8 flex flex-wrap gap-1 rounded-full bg-[#0b152a]/[0.04] p-1 ring-1 ring-[#0b152a]/10">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -163,8 +163,8 @@ export const ApiPackageView = memo(function ApiPackageView({
             onClick={() => setTab(t.id)}
             className={`rounded-full px-3 py-1.5 text-[11px] transition ${
               tab === t.id
-                ? "bg-stone-100 text-stone-950"
-                : "text-stone-400 hover:text-stone-200"
+                ? "bg-stone-900 text-stone-50"
+                : "text-stone-600 hover:text-stone-800"
             }`}
           >
             {t.label}
@@ -213,7 +213,7 @@ function TabBody({
   if (!session) {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-400">
+        <p className="text-[13px] text-stone-600">
           Generate an API Package once Backend and Database packages are ready.
         </p>
       </StudioCard>
@@ -224,38 +224,38 @@ function TabBody({
     return (
       <div className="grid gap-4 lg:grid-cols-2">
         <StudioCard>
-          <h3 className="text-[13px] font-medium text-stone-200">Package</h3>
-          <dl className="mt-3 space-y-2 text-[12px] text-stone-400">
+          <h3 className="text-[13px] font-medium text-stone-800">Package</h3>
+          <dl className="mt-3 space-y-2 text-[12px] text-stone-600">
             <div className="flex justify-between gap-4">
               <dt>Version</dt>
-              <dd className="text-stone-200">{session.version}</dd>
+              <dd className="text-stone-800">{session.version}</dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt>Pagination</dt>
-              <dd className="text-stone-200">
+              <dd className="text-stone-800">
                 {session.architecture.pagination.primary}
               </dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt>Contracts</dt>
-              <dd className="text-stone-200">{session.contracts.length}</dd>
+              <dd className="text-stone-800">{session.contracts.length}</dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt>Artifacts</dt>
-              <dd className="text-stone-200">{session.artifacts.length}</dd>
+              <dd className="text-stone-800">{session.artifacts.length}</dd>
             </div>
           </dl>
         </StudioCard>
         <StudioCard>
-          <h3 className="text-[13px] font-medium text-stone-200">Readiness</h3>
+          <h3 className="text-[13px] font-medium text-stone-800">Readiness</h3>
           <ul className="mt-3 space-y-2 text-[12px]">
             {session.readiness.dimensions.map((d) => (
               <li
                 key={d.id}
-                className="flex justify-between gap-3 text-stone-400"
+                className="flex justify-between gap-3 text-stone-600"
               >
                 <span>{d.label}</span>
-                <span className="text-stone-200">{d.score}</span>
+                <span className="text-stone-800">{d.score}</span>
               </li>
             ))}
           </ul>
@@ -264,7 +264,7 @@ function TabBody({
           <textarea
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            className="w-full rounded-xl bg-black/40 p-3 text-[12px] text-stone-200 ring-1 ring-white/10"
+            className="w-full rounded-xl bg-[#0b152a]/[0.04] p-3 text-[12px] text-stone-800 ring-1 ring-[#0b152a]/10"
             rows={3}
             placeholder="Review comment…"
           />
@@ -277,7 +277,7 @@ function TabBody({
                 setComment("");
               })
             }
-            className="mt-3 rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10 disabled:opacity-50"
+            className="mt-3 rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
           >
             Add comment
           </button>
@@ -293,9 +293,9 @@ function TabBody({
           {session.resources.map((r) => (
             <li
               key={r.id}
-              className="border-b border-white/[0.04] pb-3 text-[12px]"
+              className="border-b border-[#0b152a]/[0.04] pb-3 text-[12px]"
             >
-              <p className="text-stone-200">
+              <p className="text-stone-800">
                 {r.name}{" "}
                 <span className="text-stone-500">({r.ownerContextName})</span>
               </p>
@@ -313,10 +313,10 @@ function TabBody({
   if (tab === "operations") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-400">
+        <ul className="space-y-2 text-[12px] text-stone-600">
           {session.operations.map((o) => (
             <li key={o.id}>
-              <span className="text-stone-200">{o.name}</span> ({o.kind})
+              <span className="text-stone-800">{o.name}</span> ({o.kind})
             </li>
           ))}
         </ul>
@@ -327,10 +327,10 @@ function TabBody({
   if (tab === "contracts") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-400">
+        <ul className="space-y-2 text-[12px] text-stone-600">
           {session.contracts.map((c) => (
             <li key={c.id}>
-              <span className="text-stone-200">{c.name}</span> — {c.kind}
+              <span className="text-stone-800">{c.name}</span> — {c.kind}
             </li>
           ))}
         </ul>
@@ -342,8 +342,8 @@ function TabBody({
     const s = session.architecture.security;
     return (
       <StudioCard>
-        <p className="text-[12px] text-stone-300">{s.authenticationFlow}</p>
-        <p className="mt-2 text-[12px] text-stone-400">{s.authorizationSurface}</p>
+        <p className="text-[12px] text-stone-700">{s.authenticationFlow}</p>
+        <p className="mt-2 text-[12px] text-stone-600">{s.authorizationSurface}</p>
         <p className="mt-3 text-[12px] text-stone-500">
           Scopes: {s.scopes.join(", ")}
         </p>
@@ -358,8 +358,8 @@ function TabBody({
     const v = session.architecture.versioning;
     return (
       <StudioCard>
-        <p className="text-[12px] text-stone-200">{v.policy}</p>
-        <ul className="mt-3 space-y-1 text-[12px] text-stone-400">
+        <p className="text-[12px] text-stone-800">{v.policy}</p>
+        <ul className="mt-3 space-y-1 text-[12px] text-stone-600">
           {v.compatibilityRules.map((r) => (
             <li key={r}>{r}</li>
           ))}
@@ -372,10 +372,10 @@ function TabBody({
   if (tab === "events") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-400">
+        <ul className="space-y-2 text-[12px] text-stone-600">
           {session.events.map((e) => (
             <li key={e.id}>
-              <span className="text-stone-200">{e.name}</span> ({e.role})
+              <span className="text-stone-800">{e.name}</span> ({e.role})
             </li>
           ))}
           {session.events.length === 0 ? (
@@ -394,7 +394,7 @@ function TabBody({
             <li
               key={v.id}
               className={
-                v.severity === "error" ? "text-rose-400" : "text-amber-300"
+                v.severity === "error" ? "text-rose-600" : "text-amber-700"
               }
             >
               [{v.type}] {v.message}
@@ -411,11 +411,11 @@ function TabBody({
   if (tab === "roadmap") {
     return (
       <StudioCard>
-        <ol className="space-y-2 text-[12px] text-stone-400">
+        <ol className="space-y-2 text-[12px] text-stone-600">
           {session.roadmap.map((r) => (
             <li key={`${r.order}-${r.title}`}>
               {r.order}.{" "}
-              <span className="text-stone-200">{r.title}</span> — {r.focus}
+              <span className="text-stone-800">{r.title}</span> — {r.focus}
             </li>
           ))}
         </ol>
@@ -426,18 +426,18 @@ function TabBody({
   if (tab === "history") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-400">
+        <ul className="space-y-2 text-[12px] text-stone-600">
           {session.history
             .slice()
             .reverse()
             .map((h) => (
               <li key={h.id}>
-                <span className="text-stone-200">{h.action}</span> — {h.note}
+                <span className="text-stone-800">{h.action}</span> — {h.note}
               </li>
             ))}
           {session.comments.map((c) => (
             <li key={c.id}>
-              <span className="text-stone-200">comment</span> — {c.body}
+              <span className="text-stone-800">comment</span> — {c.body}
             </li>
           ))}
         </ul>
@@ -463,7 +463,7 @@ function TabBody({
               onClick={() =>
                 run(() => exportApiPackageSession(session.id, format))
               }
-              className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10 disabled:opacity-50"
+              className="rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
             >
               {format}
             </button>
@@ -471,7 +471,7 @@ function TabBody({
         </div>
       </StudioCard>
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-400">
+        <ul className="space-y-2 text-[12px] text-stone-600">
           {session.exports
             .slice()
             .reverse()

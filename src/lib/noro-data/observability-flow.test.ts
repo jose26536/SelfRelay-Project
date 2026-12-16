@@ -124,15 +124,15 @@ test("HTTP 200 with explicitly blocked product availability is not a successful 
   assert.equal(r.rows.at(-1)?.event, "PRODUCT_ACTION_FAILED");
 });
 test("OAuth callback and final redirect stay on the host owning PKCE/session cookies", () => {
-  const configured = "https://www.n0ro.com";
-  const origin = authOrigin("https://n0ro.com/auth/google?next=/verify", configured);
-  assert.equal(new URL("/auth/callback", origin).origin, "https://n0ro.com");
-  assert.equal(new URL("/verify", origin).origin, "https://n0ro.com");
-  assert.equal(authOrigin("https://www.n0ro.com/auth/callback", configured), configured);
+  const configured = "https://www.selfrelay.com";
+  const origin = authOrigin("https://selfrelay.com/auth/google?next=/verify", configured);
+  assert.equal(new URL("/auth/callback", origin).origin, "https://selfrelay.com");
+  assert.equal(new URL("/verify", origin).origin, "https://selfrelay.com");
+  assert.equal(authOrigin("https://www.selfrelay.com/auth/callback", configured), configured);
 });
 test("untrusted OAuth origins and nonstandard ports cannot become redirect destinations", () => {
-  const configured = "https://www.n0ro.com";
-  for (const incoming of ["https://evil.invalid/auth/google", "https://n0ro.com.evil.invalid", "https://n0ro.com:8443", "http://n0ro.com/auth/google"]) assert.equal(authOrigin(incoming, configured), configured);
+  const configured = "https://www.selfrelay.com";
+  for (const incoming of ["https://evil.invalid/auth/google", "https://selfrelay.com.evil.invalid", "https://selfrelay.com:8443", "http://selfrelay.com/auth/google"]) assert.equal(authOrigin(incoming, configured), configured);
 });
 
 test("persisted account creation remains measurable if a later registration/session step fails", () => {

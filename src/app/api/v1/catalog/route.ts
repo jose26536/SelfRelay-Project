@@ -10,7 +10,7 @@ export async function GET() {
   const registry = buildSourceRegistry();
   return NextResponse.json({
     ok: true,
-    product: "NORO Data",
+    product: "SelfRelay Data",
     positioning: "One key. Multiple sources. Normalized data.",
     auth: "Authorization: Bearer noro_…",
     pricing: {

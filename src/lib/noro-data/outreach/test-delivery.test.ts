@@ -16,7 +16,7 @@ afterEach(async () => { mock.restoreAll(); await rm(root, { recursive: true, for
 
 const passed = (): SenderCheck => ({ checkedAt: new Date().toISOString(), domain: "test-only.invalid", method: "resend_domains_api", resendDomainStatus: "verified", spf: true, dkim: true, dmarc: true, passed: true, blockers: [], warnings: [] });
 function fixture(over: { env?: Record<string, string>; transport?: TestDeliveryTransport; sender?: () => SenderCheck; suppressed?: boolean } = {}) {
-  const env = { NORO_OUTREACH_TEST_DELIVERY_ENABLED: "true", NORO_OUTREACH_TEST_RECIPIENT: RECIPIENT, NORO_OUTREACH_TEST_OPERATOR_EMAIL: OPERATOR, RESEND_API_KEY: "re_test_only_not_a_key", RESEND_FROM: "N0RO <hello@test-only.invalid>", NORO_OUTREACH_POSTAL_ADDRESS: "Test only street 1, 00000 Nowhere", ...over.env } as NodeJS.ProcessEnv;
+  const env = { NORO_OUTREACH_TEST_DELIVERY_ENABLED: "true", NORO_OUTREACH_TEST_RECIPIENT: RECIPIENT, NORO_OUTREACH_TEST_OPERATOR_EMAIL: OPERATOR, RESEND_API_KEY: "re_test_only_not_a_key", RESEND_FROM: "SelfRelay <hello@test-only.invalid>", NORO_OUTREACH_POSTAL_ADDRESS: "Test only street 1, 00000 Nowhere", ...over.env } as NodeJS.ProcessEnv;
   const calls: Parameters<TestDeliveryTransport>[0][] = [];
   const ledger = new OutreachRepository(path.join(root, "test-delivery")), outreach = new OutreachRepository(path.join(root, "outreach"));
   const service = new TestDeliveryService({ env, clock: Date.now, ledger, outreach, transport: async m => { calls.push(m); return over.transport ? over.transport(m) : { ok: true, id: "provider-test-only-1" }; }, senderCheck: async () => (over.sender ?? passed)(), emailStatus: async () => ({ lastEvent: "delivered", error: null }), suppressed: async () => over.suppressed === true });
@@ -33,8 +33,8 @@ it("refuses to prepare until the owner-configured recipient, operator, sender an
 
 it("preview shows truthful identity and postal address; approval is explicit and bound to the exact digest", async () => {
   const f = fixture(), p = (await f.service.prepare("acct-op"))!;
-  assert.equal(p.recipient, RECIPIENT); assert.equal(p.from, "N0RO <hello@test-only.invalid>");
-  assert.match(p.body, /one-time delivery test from N0RO/); assert.match(p.body, /Postal address: Test only street 1/); assert.doesNotMatch(p.body, /https?:\/\/(?!n0ro\.com)/);
+  assert.equal(p.recipient, RECIPIENT); assert.equal(p.from, "SelfRelay <hello@test-only.invalid>");
+  assert.match(p.body, /one-time delivery test from SelfRelay/); assert.match(p.body, /Postal address: Test only street 1/); assert.doesNotMatch(p.body, /https?:\/\/(?!selfrelay\.com)/);
   assert.equal((p as Record<string, unknown>).idempotencyKey, undefined, "idempotency key is not exposed");
   await assert.rejects(f.service.approve("acct-op", p.id, p.digest, false), /explicit_approval_required/);
   await assert.rejects(f.service.approve("acct-op", p.id, "0".repeat(64), true), /approval_digest_mismatch/);
@@ -127,13 +127,13 @@ it("HTTP: session account must be the configured operator; kill switch pauses it
   assert.equal(prepared.status, 200);
   mock.method(store, "isKilled", async (t: string) => t === "outreach");
   assert.equal((await handleTestDelivery(f.service, store, { accountId: op.id, method: "POST", input: { action: "send", id: "x", execute: true } })).status, 423);
-  assert.equal(sameHostOrigin("https://n0ro.com", "n0ro.com"), true);
+  assert.equal(sameHostOrigin("https://selfrelay.com", "selfrelay.com"), true);
   assert.equal(sameHostOrigin("http://127.0.0.1:3252", "127.0.0.1:3252"), true);
-  for (const [origin, host] of [["https://evil.example", "n0ro.com"], [null, "n0ro.com"], ["null", "n0ro.com"], ["https://n0ro.com.evil.example", "n0ro.com"]] as const) assert.equal(sameHostOrigin(origin, host), false);
+  for (const [origin, host] of [["https://evil.example", "selfrelay.com"], [null, "selfrelay.com"], ["null", "selfrelay.com"], ["https://selfrelay.com.evil.example", "selfrelay.com"]] as const) assert.equal(sameHostOrigin(origin, host), false);
 });
 
 it("sender check: verified domain via API, DNS-only fallback for sending-only keys, missing DMARC blocks", async () => {
-  const env = { RESEND_API_KEY: "re_test_only_not_a_key", RESEND_FROM: "N0RO <hello@test-only.invalid>" } as NodeJS.ProcessEnv;
+  const env = { RESEND_API_KEY: "re_test_only_not_a_key", RESEND_FROM: "SelfRelay <hello@test-only.invalid>" } as NodeJS.ProcessEnv;
   const dns = (records: Record<string, string>) => async (name: string) => records[name] ? [[records[name]]] : Promise.reject(Object.assign(Error("ENOTFOUND"), { code: "ENOTFOUND" }));
   const all = { "resend._domainkey.test-only.invalid": "p=MIGf", "send.test-only.invalid": "v=spf1 include:amazonses.com ~all", "_dmarc.test-only.invalid": "v=DMARC1; p=none;" };
   const api = (async (url: string) => String(url).endsWith("/domains") ? Response.json({ data: [{ id: "d1", name: "test-only.invalid" }] }) : Response.json({ status: "verified", records: [{ record: "SPF", type: "TXT", name: "send", status: "verified" }, { record: "DKIM", type: "TXT", name: "resend._domainkey", status: "verified" }] })) as typeof fetch;

@@ -20,12 +20,12 @@ function money(amount: number, currency: string) {
 function SeverityPill({ value }: { value: string }) {
   const tone =
     value === "critical"
-      ? "bg-red-500/15 text-red-200 ring-red-500/20"
+      ? "bg-red-500/15 text-red-800 ring-red-500/20"
       : value === "high"
-        ? "bg-amber-500/15 text-amber-200 ring-amber-500/20"
+        ? "bg-amber-500/15 text-amber-800 ring-amber-500/20"
         : value === "medium"
-          ? "bg-stone-500/15 text-stone-300 ring-stone-500/20"
-          : "bg-white/[0.04] text-stone-400 ring-white/10";
+          ? "bg-stone-500/15 text-stone-700 ring-stone-500/20"
+          : "bg-[#0b152a]/[0.04] text-stone-600 ring-[#0b152a]/10";
   return (
     <span
       className={`inline-flex rounded-full px-2.5 py-1 text-[11px] capitalize ring-1 ${tone}`}
@@ -78,7 +78,7 @@ export function OverviewWorkspace({ report }: { report: IntelligencePayload }) {
             {failed.slice(0, 5).map((issue) => (
               <div key={issue.id} className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-[14px] text-stone-100">{issue.title}</p>
+                  <p className="text-[14px] text-stone-900">{issue.title}</p>
                   <p className="mt-1 text-[12px] text-stone-500">
                     {issue.sections.join(" · ")}
                   </p>
@@ -100,7 +100,7 @@ export function OverviewWorkspace({ report }: { report: IntelligencePayload }) {
           <div className="mt-4 space-y-3">
             {report.missingFeatures.slice(0, 5).map((item) => (
               <div key={item.id}>
-                <p className="text-[14px] text-stone-100">{item.name}</p>
+                <p className="text-[14px] text-stone-900">{item.name}</p>
                 <p className="mt-1 text-[12px] text-stone-500">{item.reason}</p>
               </div>
             ))}
@@ -143,21 +143,21 @@ export function ValidationWorkspace({ report }: { report: IntelligencePayload })
                   <span
                     className={`rounded-full px-2.5 py-1 text-[11px] ring-1 ${
                       issue.passed
-                        ? "bg-emerald-500/10 text-emerald-300 ring-emerald-500/20"
-                        : "bg-red-500/10 text-red-200 ring-red-500/20"
+                        ? "bg-emerald-500/10 text-emerald-700 ring-emerald-500/20"
+                        : "bg-red-500/10 text-red-800 ring-red-500/20"
                     }`}
                   >
                     {issue.passed ? "Passed" : "Failed"}
                   </span>
                 </div>
-                <p className="text-[15px] text-stone-50">{issue.title}</p>
-                <p className="mt-2 text-[13px] leading-relaxed text-stone-400">
+                <p className="text-[15px] text-stone-950">{issue.title}</p>
+                <p className="mt-2 text-[13px] leading-relaxed text-stone-600">
                   {issue.description}
                 </p>
-                <p className="mt-3 text-[13px] text-stone-300">
+                <p className="mt-3 text-[13px] text-stone-700">
                   {issue.recommendation}
                 </p>
-                <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-stone-600">
+                <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-stone-400">
                   {issue.sections.join(" → ")}
                 </p>
               </div>
@@ -205,11 +205,11 @@ export function CtoWorkspace({ report }: { report: IntelligencePayload }) {
                 <StudioCard key={rec.id}>
                   <div className="flex flex-wrap items-center gap-2">
                     <SeverityPill value={rec.priority} />
-                    <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-400 ring-1 ring-white/10">
+                    <span className="rounded-full bg-[#0b152a]/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-600 ring-1 ring-[#0b152a]/10">
                       {rec.difficulty}
                     </span>
                   </div>
-                  <p className="mt-3 text-[15px] text-stone-50">{rec.title}</p>
+                  <p className="mt-3 text-[15px] text-stone-950">{rec.title}</p>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     <Field label="Reason" value={rec.reason} />
                     <Field label="Impact" value={rec.impact} />
@@ -242,14 +242,14 @@ export function RisksWorkspace({ report }: { report: IntelligencePayload }) {
           <StudioCard key={risk.id}>
             <div className="flex flex-wrap items-center gap-2">
               <SeverityPill value={risk.severity} />
-              <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-400 ring-1 ring-white/10">
+              <span className="rounded-full bg-[#0b152a]/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-600 ring-1 ring-[#0b152a]/10">
                 {risk.probability.replace("_", " ")}
               </span>
-              <span className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+              <span className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
                 {risk.category.replace("_", " ")}
               </span>
             </div>
-            <p className="mt-3 text-[15px] text-stone-50">{risk.title}</p>
+            <p className="mt-3 text-[15px] text-stone-950">{risk.title}</p>
             <Field label="Impact" value={risk.impact} />
             <Field label="Mitigation" value={risk.mitigation} />
           </StudioCard>
@@ -313,12 +313,12 @@ export function ReadinessWorkspace({ report }: { report: IntelligencePayload }) 
             {report.missingFeatures.map((item) => (
               <StudioCard key={item.id}>
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-[14px] text-stone-50">{item.name}</p>
+                  <p className="text-[14px] text-stone-950">{item.name}</p>
                   <SeverityPill value={item.priority} />
                 </div>
                 <p className="mt-2 text-[12px] text-stone-500">{item.category}</p>
-                <p className="mt-3 text-[13px] text-stone-400">{item.reason}</p>
-                <p className="mt-2 text-[13px] text-stone-200">
+                <p className="mt-3 text-[13px] text-stone-600">{item.reason}</p>
+                <p className="mt-2 text-[13px] text-stone-800">
                   {item.recommendation}
                 </p>
               </StudioCard>
@@ -346,10 +346,10 @@ export function DependenciesWorkspace({
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {report.dependencies.nodes.slice(0, 9).map((node) => (
           <StudioCard key={node.id} className="p-4">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+            <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
               {node.layer}
             </p>
-            <p className="mt-2 text-[14px] text-stone-100">{node.label}</p>
+            <p className="mt-2 text-[14px] text-stone-900">{node.label}</p>
           </StudioCard>
         ))}
       </div>
@@ -371,13 +371,13 @@ export function ArchitectureWorkspace({
         description="Bottlenecks and scored comparison across scalability, maintainability, performance, security, reliability, availability, and cost."
       />
       <StudioCard>
-        <p className="text-[14px] leading-relaxed text-stone-300">
+        <p className="text-[14px] leading-relaxed text-stone-700">
           {review.summary}
         </p>
         {review.bottlenecks.length > 0 ? (
           <ul className="mt-4 space-y-2">
             {review.bottlenecks.map((item) => (
-              <li key={item} className="text-[13px] text-stone-400">
+              <li key={item} className="text-[13px] text-stone-600">
                 — {item}
               </li>
             ))}
@@ -388,8 +388,8 @@ export function ArchitectureWorkspace({
         {review.dimensions.map((dim) => (
           <StudioCard key={dim.key}>
             <div className="flex items-center justify-between gap-3">
-              <p className="text-[14px] capitalize text-stone-100">{dim.key}</p>
-              <p className="font-display text-[1.4rem] text-stone-50">
+              <p className="text-[14px] capitalize text-stone-900">{dim.key}</p>
+              <p className="font-display text-[1.4rem] text-stone-950">
                 {dim.score}
               </p>
             </div>
@@ -435,8 +435,8 @@ export function CostWorkspace({ report }: { report: IntelligencePayload }) {
           {cost.lines.map((line) => (
             <div key={line.id}>
               <div className="mb-1 flex items-center justify-between gap-3 text-[13px]">
-                <span className="text-stone-200">{line.item}</span>
-                <span className="text-stone-100">
+                <span className="text-stone-800">{line.item}</span>
+                <span className="text-stone-900">
                   {money(line.amount, line.currency)}
                 </span>
               </div>
@@ -449,9 +449,9 @@ export function CostWorkspace({ report }: { report: IntelligencePayload }) {
           ))}
         </div>
       </StudioCard>
-      <div className="overflow-x-auto rounded-2xl ring-1 ring-white/[0.06]">
+      <div className="overflow-x-auto rounded-2xl ring-1 ring-[#0b152a]/[0.06]">
         <table className="min-w-full text-left text-[13px]">
-          <thead className="bg-white/[0.03] text-stone-500">
+          <thead className="bg-[#0b152a]/[0.03] text-stone-500">
             <tr>
               <th className="px-4 py-3 font-medium">Item</th>
               <th className="px-4 py-3 font-medium">Category</th>
@@ -461,10 +461,10 @@ export function CostWorkspace({ report }: { report: IntelligencePayload }) {
           </thead>
           <tbody>
             {cost.lines.map((line) => (
-              <tr key={line.id} className="border-t border-white/[0.04]">
-                <td className="px-4 py-3 text-stone-100">{line.item}</td>
-                <td className="px-4 py-3 text-stone-400">{line.category}</td>
-                <td className="px-4 py-3 text-stone-100">
+              <tr key={line.id} className="border-t border-[#0b152a]/[0.04]">
+                <td className="px-4 py-3 text-stone-900">{line.item}</td>
+                <td className="px-4 py-3 text-stone-600">{line.category}</td>
+                <td className="px-4 py-3 text-stone-900">
                   {money(line.amount, line.currency)}
                 </td>
                 <td className="px-4 py-3 text-stone-500">{line.reason}</td>
@@ -514,7 +514,7 @@ export function HealthWorkspace({ report }: { report: IntelligencePayload }) {
               health.approvedSections.map((s) => (
                 <span
                   key={s}
-                  className="rounded-full bg-emerald-500/10 px-3 py-1 text-[12px] capitalize text-emerald-300 ring-1 ring-emerald-500/20"
+                  className="rounded-full bg-emerald-500/10 px-3 py-1 text-[12px] capitalize text-emerald-700 ring-1 ring-emerald-500/20"
                 >
                   {s}
                 </span>
@@ -530,7 +530,7 @@ export function HealthWorkspace({ report }: { report: IntelligencePayload }) {
             {health.pendingSections.map((s) => (
               <span
                 key={s}
-                className="rounded-full bg-white/[0.04] px-3 py-1 text-[12px] capitalize text-stone-300 ring-1 ring-white/10"
+                className="rounded-full bg-[#0b152a]/[0.04] px-3 py-1 text-[12px] capitalize text-stone-700 ring-1 ring-[#0b152a]/10"
               >
                 {s}
               </span>
@@ -542,7 +542,7 @@ export function HealthWorkspace({ report }: { report: IntelligencePayload }) {
         <p className="text-[11px] uppercase tracking-[0.16em] text-stone-500">
           Last validation
         </p>
-        <p className="mt-3 text-[15px] text-stone-100">
+        <p className="mt-3 text-[15px] text-stone-900">
           {new Date(health.lastValidation).toLocaleString()}
         </p>
         <p className="mt-2 text-[13px] text-stone-500">
@@ -556,10 +556,10 @@ export function HealthWorkspace({ report }: { report: IntelligencePayload }) {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="mt-3">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
         {label}
       </p>
-      <p className="mt-1 text-[13px] leading-relaxed text-stone-300">{value}</p>
+      <p className="mt-1 text-[13px] leading-relaxed text-stone-700">{value}</p>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 /*
- * Mission Control on the N0RO design system (src/styles/n0ro.css tokens).
+ * Mission Control on the SelfRelay design system (src/styles/n0ro.css tokens).
  * Neutrals carry the screen; the Leads accent marks the active tab only; form submits
  * are the single primary action. Selectors are unchanged so the component logic is untouched.
  */
@@ -20,7 +20,7 @@
 .mc h3 { margin: 12px 0 4px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
 .mc p { margin: 8px 0; max-width: 72ch; color: var(--fg-2); }
 .mc a { color: var(--brand-violet-hi); text-decoration: underline; text-underline-offset: 3px; }
-.mc a:hover { color: #c3b6ff; }
+.mc a:hover { color: #2a27a0; }
 .mc small { display: block; font-size: 12px; line-height: 1.6; color: var(--fg-3); }
 
 /* Buttons: secondary by default; form submits are the one primary action. */
@@ -28,18 +28,18 @@
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 40px; padding: 0 16px;
   border: 1px solid var(--line-2); border-radius: var(--r-sm);
-  background: rgba(255, 255, 255, 0.04); color: var(--fg-1);
+  background: rgba(11, 21, 42, 0.04); color: var(--fg-1);
   font: inherit; font-size: 13px; font-weight: 500;
   cursor: pointer; transition: background 150ms ease-out, border-color 150ms ease-out;
 }
-.mc button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.07); border-color: var(--line-3); }
+.mc button:hover:not(:disabled) { background: rgba(11, 21, 42, 0.07); border-color: var(--line-3); }
 .mc button:disabled { opacity: 0.45; cursor: not-allowed; }
 .mc .mc-form > button, .mc-form button[type="submit"] { background: var(--fg-1); border-color: var(--fg-1); color: var(--ink-1); }
 .mc .mc-form > button:hover:not(:disabled), .mc-form button[type="submit"]:hover:not(:disabled) { background: #fff; }
 .mc :focus-visible { outline: 2px solid var(--brand-violet-hi); outline-offset: 2px; }
 .mc .mc-secondary { background: transparent; }
 .mc .mc-text { min-height: 32px; padding: 0; border: 0; background: none; color: var(--brand-violet-hi); font-size: 13px; }
-.mc .mc-text:hover:not(:disabled) { background: none; color: #c3b6ff; }
+.mc .mc-text:hover:not(:disabled) { background: none; color: #2a27a0; }
 
 /* Header */
 .mc-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; }
@@ -56,7 +56,7 @@
 .mc .mc-tabs button:hover:not(:disabled) { background: none; color: var(--fg-1); }
 .mc .mc-tabs button[aria-current="page"] { color: var(--fg-1); }
 .mc .mc-tabs button[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--p-leads); }
-.mc-tabs button span { padding: 0 6px; border-radius: var(--r-sm); background: rgba(255, 255, 255, 0.06); font-family: var(--font-mono); font-size: 11px; color: var(--fg-2); }
+.mc-tabs button span { padding: 0 6px; border-radius: var(--r-sm); background: rgba(11, 21, 42, 0.06); font-family: var(--font-mono); font-size: 11px; color: var(--fg-2); }
 
 /* Layout */
 .mc-grid { display: grid; gap: 16px; }
@@ -73,9 +73,9 @@
 .mc-panel-heading h2 { margin: 0 0 8px; }
 
 /* Badges follow the evidence status palette */
-.mc-badge { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: rgba(255, 255, 255, 0.03); font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-2); white-space: nowrap; }
-.mc-badge.good { color: #4ee59a; border-color: rgba(0, 200, 83, 0.3); background: rgba(0, 200, 83, 0.1); }
-.mc-badge.warn { color: #f5c96a; border-color: rgba(245, 185, 66, 0.28); background: rgba(245, 185, 66, 0.1); }
+.mc-badge { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: rgba(11, 21, 42, 0.03); font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-2); white-space: nowrap; }
+.mc-badge.good { color: #087a48; border-color: rgba(10, 154, 92, 0.3); background: rgba(10, 154, 92, 0.1); }
+.mc-badge.warn { color: #92600e; border-color: rgba(183, 121, 31, 0.28); background: rgba(183, 121, 31, 0.1); }
 
 .mc-empty { display: flex; min-height: 160px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 32px; border: 1px dashed var(--line-2); border-radius: var(--r-lg); text-align: center; color: var(--fg-3); }
 .mc-empty h3 { color: var(--fg-1); }
@@ -85,7 +85,7 @@
 .mc-form { display: flex; flex-direction: column; gap: 16px; }
 .mc label { display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 500; color: var(--fg-3); }
 .mc input, .mc textarea, .mc select { width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--ink-1); color: var(--fg-1); font: inherit; font-size: 14px; line-height: 1.5; transition: border-color 150ms ease-out, box-shadow 150ms ease-out; }
-.mc input:focus, .mc textarea:focus, .mc select:focus { outline: none; border-color: rgba(154, 130, 255, 0.7); box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.18); }
+.mc input:focus, .mc textarea:focus, .mc select:focus { outline: none; border-color: rgba(63, 59, 200, 0.7); box-shadow: 0 0 0 3px rgba(51, 48, 185, 0.18); }
 .mc input[type="checkbox"], .mc input[type="radio"] { width: 16px; min-height: 16px; height: 16px; padding: 0; accent-color: var(--brand-violet); }
 .mc textarea { min-height: 88px; resize: vertical; }
 .mc input::placeholder, .mc textarea::placeholder { color: var(--fg-4); }
@@ -95,10 +95,10 @@
 
 /* Cases */
 .mc .mc-case-row { width: 100%; min-height: 0; justify-content: flex-start; gap: 16px; padding: 16px 0; border: 0; border-top: 1px solid var(--line-1); border-radius: 0; background: transparent; color: var(--fg-1); text-align: left; }
-.mc .mc-case-row:hover:not(:disabled) { background: rgba(255, 255, 255, 0.02); border-color: var(--line-1); }
+.mc .mc-case-row:hover:not(:disabled) { background: rgba(11, 21, 42, 0.02); border-color: var(--line-1); }
 .mc-case-row > span:first-child { flex: 1; }
 .mc-case-row strong { font-size: 14px; font-weight: 600; }
-.mc-case-row em { display: block; margin-top: 4px; font-size: 12px; font-style: normal; color: #f5c96a; }
+.mc-case-row em { display: block; margin-top: 4px; font-size: 12px; font-style: normal; color: #92600e; }
 .mc-case-select { max-width: 640px; margin-bottom: 16px; }
 .mc-contract { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
 .mc-contract > span { padding: 4px 8px; border: 1px solid var(--line-2); border-radius: var(--r-sm); font-size: 12px; color: var(--fg-2); }
@@ -111,13 +111,13 @@
 .mc-plan h3 { margin-top: 0; }
 .mc-plan .mc-badge { margin-top: 8px; }
 .mc-step-icon { display: flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; margin-top: 2px; border: 1px solid var(--line-3); border-radius: 999px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--fg-2); }
-.mc-step-icon.done { border-color: rgba(0, 200, 83, 0.4); background: rgba(0, 200, 83, 0.12); color: #4ee59a; }
+.mc-step-icon.done { border-color: rgba(10, 154, 92, 0.4); background: rgba(10, 154, 92, 0.12); color: #087a48; }
 
 /* States */
-.mc-error { margin: 0 0 24px; padding: 12px 16px; border: 1px solid rgba(255, 92, 122, 0.3); border-radius: var(--r-lg); background: rgba(255, 92, 122, 0.06); font-size: 13px; color: #ffb3c1; }
-.mc-error a { color: #ffd0d9; }
-.mc-error p { color: #ffb3c1; }
-.mc-warning { color: #f5c96a !important; }
+.mc-error { margin: 0 0 24px; padding: 12px 16px; border: 1px solid rgba(214, 55, 90, 0.3); border-radius: var(--r-lg); background: rgba(214, 55, 90, 0.06); font-size: 13px; color: #9f1239; }
+.mc-error a { color: #9f1239; }
+.mc-error p { color: #9f1239; }
+.mc-warning { color: #92600e !important; }
 
 .mc-evidence, .mc-decision, .mc-evaluation { padding: 16px 0; border-top: 1px solid var(--line-1); }
 .mc-evidence a { display: block; margin: 8px 0; font-family: var(--font-mono); font-size: 12px; overflow-wrap: anywhere; }

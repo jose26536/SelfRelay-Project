@@ -1,4 +1,4 @@
-/** Authenticated local browser/MCP acceptance. Requires an already-running loopback N0RO app. */
+/** Authenticated local browser/MCP acceptance. Requires an already-running loopback SelfRelay app. */
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
@@ -97,7 +97,7 @@ try {
 
     const cookies = await context.cookies(base);
     const session = cookies.find(cookie => cookie.name === 'noro_data_sid');
-    assert.ok(session?.value, 'N0RO session cookie missing after supported signup');
+    assert.ok(session?.value, 'SelfRelay session cookie missing after supported signup');
     const cookieHeader = `noro_data_sid=${session.value}`;
     const mcp = await createMcpClient(cookieHeader, apiKeyA);
     console.log('CHECK mcp-process-started');
@@ -218,7 +218,7 @@ try {
     console.log('CHECK mission-workspace-text', (await page.locator('body').innerText()).replace(/[\w.+-]+@journey\.invalid/g, 'LOCAL_TEST_ACCOUNT').slice(0, 900));
     console.log('CHECK mission-page-errors', JSON.stringify(pageErrors));
     await page.getByRole('navigation', { name: 'Mission Control screens' }).getByRole('button', { name: /^Business twin/ }).click();
-    await page.getByLabel('Company / business identity').fill('N0RO local acceptance account');
+    await page.getByLabel('Company / business identity').fill('SelfRelay local acceptance account');
     await page.getByLabel('Product or offer').fill('Local test context; not market evidence.');
     await page.getByLabel('Business objectives · one per line').fill('Inspect persisted local workflow state');
     await page.getByLabel('Policies and constraints · one per line').fill('No email, provider calls, or payment.');
@@ -267,7 +267,7 @@ try {
     assert.ok(persistedCampaigns.result.campaigns.some(row => row.id === prior.results.mcpCampaignId));
     checks.push('MCP-created campaign draft also survived the app restart in PostgreSQL and remained visible in the existing Leads website.');
     await page.goto(`${base}/data/intelligence`);
-    await page.getByText('N0RO Command · Local', { exact: true }).last().waitFor();
+    await page.getByText('SelfRelay Command · Local', { exact: true }).last().waitFor();
     await page.getByRole('link', { name: 'Open Mission Control', exact: true }).click();
     await page.waitForURL(/\/data\/missions/);
     await page.getByRole('heading', { name: 'Mission Control', exact: false }).waitFor();

@@ -12,7 +12,7 @@ import {
   type DemoCompany,
 } from "@/lib/noro-data/demo-story";
 import { NdButton } from "@/components/noro-data/ui";
-import { N0roWordmark } from "@/components/n0ro/brand";
+import { SelfRelayWordmark } from "@/components/n0ro/brand";
 
 const STEPS = [
   "Ask",
@@ -35,7 +35,7 @@ export function InteractiveDemo() {
     <div className="min-h-dvh bg-[var(--ink-1)] text-[var(--fg-1)]">
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[var(--line-1)] bg-[var(--ink-1)]/85 px-4 backdrop-blur sm:px-8">
         <span className="flex items-center gap-3">
-          <N0roWordmark href="/" size={24} />
+          <SelfRelayWordmark href="/" size={24} />
           <span className="n-status n-status--reported">{DEMO_LABEL}<span className="hidden sm:inline"> · not production data</span></span>
         </span>
         <Link href="/data" className="n-btn n-btn--light n-btn--sm flex-none">
@@ -49,27 +49,27 @@ export function InteractiveDemo() {
               <button
                 type="button"
                 onClick={() => setStep(i)}
-                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors ${i === step ? "bg-white/[0.06] text-[var(--fg-1)]" : "text-[var(--fg-3)] hover:text-[var(--fg-1)]"}`}
+                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors ${i === step ? "bg-[#0b152a]/[0.06] text-[var(--fg-1)]" : "text-[var(--fg-3)] hover:text-[var(--fg-1)]"}`}
               >
                 <span className="n-mono text-[12px] text-[var(--fg-4)]">{String(i + 1).padStart(2, "0")}</span> {label}
               </button>
             </li>
           ))}
         </ol>
-        <section className="overflow-hidden rounded-xl border border-white/10 bg-[#0b0d14]">
-          <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2 text-[12px] text-[var(--fg-4)]">
+        <section className="overflow-hidden rounded-xl border border-[#0b152a]/10 bg-[var(--ink-2)]">
+          <div className="flex items-center gap-2 border-b border-[#0b152a]/10 px-4 py-2 text-[12px] text-[var(--fg-4)]">
             <span className="h-2.5 w-2.5 rounded-full bg-[#fb7185]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#fbbf24]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#34d399]" />
-            <span className="ml-3 font-mono">noro.demo / {STEPS[step]}</span>
-            <span className="ml-auto text-amber-200">{DEMO_LABEL} content — not production metrics</span>
+            <span className="ml-3 font-mono">selfrelay.demo / {STEPS[step]}</span>
+            <span className="ml-auto text-amber-800">{DEMO_LABEL} content — not production metrics</span>
           </div>
           <div className="p-5 sm:p-8">
             {step === 0 ? (
               <div>
-                <p className="noro-ai-chip">N0RO AI · DEMO</p>
+                <p className="noro-ai-chip">SelfRelay AI · DEMO</p>
                 <h1 className="mt-4 text-[32px] font-semibold">Ask across API, Leads and Intelligence</h1>
-                <p className="mt-4 rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-[16px]">{DEMO_QUERY}</p>
+                <p className="mt-4 rounded-xl border border-[#0b152a]/10 bg-[#0b152a]/[0.04] px-4 py-3 text-[16px]">{DEMO_QUERY}</p>
                 <NdButton className="mt-4" onClick={() => setStep(1)}>
                   Run DEMO question
                 </NdButton>
@@ -82,7 +82,7 @@ export function InteractiveDemo() {
                   <button
                     key={c.id}
                     type="button"
-                    className="w-full rounded-xl border border-white/10 px-4 py-3 text-left"
+                    className="w-full rounded-xl border border-[#0b152a]/10 px-4 py-3 text-left"
                     onClick={() => {
                       setCompany(c);
                       setStep(2);
@@ -98,7 +98,7 @@ export function InteractiveDemo() {
             ) : null}
             {step === 2 ? (
               <div>
-                <p className="text-[12px] uppercase tracking-[0.16em] text-amber-200">{DEMO_LABEL} company</p>
+                <p className="text-[12px] uppercase tracking-[0.16em] text-amber-800">{DEMO_LABEL} company</p>
                 <h2 className="mt-2 text-[24px] font-semibold">{company.name}</h2>
                 <p className="mt-2 text-[14px] text-[var(--fg-3)]">{company.summary}</p>
                 <p className="mt-4 text-[13px] text-[var(--fg-2)]">Sources: {company.sources.join(", ")}</p>
@@ -119,7 +119,7 @@ export function InteractiveDemo() {
                 <p className="text-[13px] text-[var(--fg-3)]">DEMO people. verified: false. No emails invented.</p>
                 <ul className="mt-3 space-y-2">
                   {company.people.map((p) => (
-                    <li key={p.name} className="rounded-lg border border-white/10 px-3 py-2 text-[14px]">
+                    <li key={p.name} className="rounded-lg border border-[#0b152a]/10 px-3 py-2 text-[14px]">
                       {p.name} · {p.role} · not verified
                     </li>
                   ))}
@@ -131,7 +131,7 @@ export function InteractiveDemo() {
             ) : null}
             {step === 4 ? (
               <div>
-                <p className="text-[16px] text-white">Save {company.name} to DEMO list “London cyber ICP”.</p>
+                <p className="text-[16px] text-[var(--fg-1)]">Save {company.name} to DEMO list “London cyber ICP”.</p>
                 <NdButton
                   className="mt-4"
                   onClick={() => {
@@ -156,7 +156,7 @@ export function InteractiveDemo() {
                 <h2 className="text-[20px] font-semibold">{DEMO_SEQUENCE.name}</h2>
                 <ol className="mt-4 space-y-3">
                   {DEMO_SEQUENCE.steps.map((s, i) => (
-                    <li key={i} className="rounded-xl border border-white/10 p-3 text-[13px]">
+                    <li key={i} className="rounded-xl border border-[#0b152a]/10 p-3 text-[13px]">
                       {s.type === "wait" ? `Wait ${s.waitHours}h` : s.subject}
                       {s.body ? <p className="mt-2 text-[var(--fg-3)]">{s.body}</p> : null}
                     </li>
@@ -171,14 +171,14 @@ export function InteractiveDemo() {
             {step === 7 ? (
               <div>
                 {DEMO_INBOX.map((t) => (
-                  <div key={t.id} className="rounded-xl border border-white/10 p-4">
-                    <p className="text-[12px] text-amber-200">{DEMO_LABEL} thread</p>
+                  <div key={t.id} className="rounded-xl border border-[#0b152a]/10 p-4">
+                    <p className="text-[12px] text-amber-800">{DEMO_LABEL} thread</p>
                     <p className="mt-1 font-semibold">{t.subject}</p>
                     <p className="mt-2 text-[13px] text-[var(--fg-3)]">{t.preview}</p>
                   </div>
                 ))}
                 <NdButton className="mt-4" onClick={() => setStep(8)}>
-                  Same company via N0RO API
+                  Same company via SelfRelay API
                 </NdButton>
               </div>
             ) : null}
@@ -187,13 +187,13 @@ export function InteractiveDemo() {
                 <p className="font-mono text-[12px] text-[var(--fg-3)]">
                   {DEMO_API_EXAMPLE.method} {DEMO_API_EXAMPLE.path}
                 </p>
-                <pre className="mt-3 overflow-auto rounded-xl bg-black/40 p-4 text-[12px] text-[var(--fg-2)]">
+                <pre className="mt-3 overflow-auto rounded-xl bg-[#0b152a]/[0.04] p-4 text-[12px] text-[var(--fg-2)]">
                   {JSON.stringify(DEMO_API_EXAMPLE.request, null, 2)}
                 </pre>
-                <pre className="mt-3 overflow-auto rounded-xl bg-black/40 p-4 text-[12px] text-[var(--fg-2)]">
+                <pre className="mt-3 overflow-auto rounded-xl bg-[#0b152a]/[0.04] p-4 text-[12px] text-[var(--fg-2)]">
                   {JSON.stringify(DEMO_API_EXAMPLE.response, null, 2)}
                 </pre>
-                <Link href="/data/api" className="mt-4 inline-block text-[13px] text-[#c4b5fd]">
+                <Link href="/data/api" className="mt-4 inline-block text-[13px] text-[#4f46e5]">
                   Start with a real API key →
                 </Link>
               </div>

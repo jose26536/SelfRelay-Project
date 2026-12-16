@@ -24,7 +24,7 @@ export function ThankYouScreen() {
         </motion.div>
 
         <motion.h1
-          className="font-display text-[clamp(2rem,6vw,3.25rem)] leading-[1.1] tracking-[-0.03em] text-stone-50"
+          className="font-display text-[clamp(2rem,6vw,3.25rem)] leading-[1.1] tracking-[-0.03em] text-stone-950"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25, duration: 0.75 }}
@@ -33,12 +33,12 @@ export function ThankYouScreen() {
         </motion.h1>
 
         <motion.p
-          className="mt-5 text-[17px] leading-relaxed text-stone-400 sm:text-[18px]"
+          className="mt-5 text-[17px] leading-relaxed text-stone-600 sm:text-[18px]"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.45, duration: 0.7 }}
         >
-          N0RO is now analysing your startup.
+          SelfRelay is now analysing your startup.
         </motion.p>
 
         <motion.div

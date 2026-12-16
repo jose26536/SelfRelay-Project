@@ -27,7 +27,7 @@ export const PRICING_POLICY = {
     WATCHLIST_REFRESH: 1,
   },
   layerNote:
-    "Configurable ASSUMPTIONS. Intelligence is billed separately from raw retrieval. STORE_HIT is not free — NORO created value via storage, joins, history, and ranking. Not market-validated WTP.",
+    "Configurable ASSUMPTIONS. Intelligence is billed separately from raw retrieval. STORE_HIT is not free — SelfRelay created value via storage, joins, history, and ranking. Not market-validated WTP.",
 } as const;
 
 export type CostQuote = {

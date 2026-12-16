@@ -21,13 +21,13 @@ export function buildCursorRules(input: {
   return {
     neverTouch: [
       ...authModules.map((n) => `Never touch ${n} unless current sprint owns it`),
-      "Never touch N0RO protected engines",
+      "Never touch SelfRelay protected engines",
     ],
     neverModify: [
       "Never modify Domain Model packages",
       "Never modify Engineering Brain decisions",
       "Never modify Project Specification",
-      "Never regenerate upstream N0RO packages",
+      "Never regenerate upstream SelfRelay packages",
     ],
     onlyWorkInsideSprint: current?.id ?? null,
     runTestsBeforeFinishing: true,

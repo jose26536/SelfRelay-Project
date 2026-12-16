@@ -13,7 +13,7 @@ import { AI_LIMITS, analyzeEvidence, analystModelFromEnv, groundAnalysis, type A
 
 const facts: EvidenceFact[] = [
   { id: "verify:legalName", kind: "VERIFIED_REGISTRY", text: "Legal name: Fixture Robotics Ltd (OFFICIAL_SOURCE, GLEIF)", source: "https://fixture.invalid/lei" },
-  { id: "change:c1:0", kind: "OBSERVED_CHANGE", text: "Fixture Robotics: products INCREASED from 12 to 18 (observed 2026-10-01)", source: "NORO observed history" },
+  { id: "change:c1:0", kind: "OBSERVED_CHANGE", text: "Fixture Robotics: products INCREASED from 12 to 18 (observed 2026-10-01)", source: "SelfRelay observed history" },
 ];
 
 function fakeModel(raw: string | (() => Promise<string>)): AnalystModel & { calls: number } {

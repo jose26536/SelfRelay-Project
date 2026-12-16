@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import crypto from "node:crypto";
 import { prisma } from "../src/lib/db";
-const origin = "https://n0ro.com";
+const origin = "https://selfrelay.com";
 const statePath = `${process.env.NORO_DATA_ROOT || "/tmp"}/noro-launch-smoke.json`;
 async function main() {
  if (process.argv[2] === "metrics") {

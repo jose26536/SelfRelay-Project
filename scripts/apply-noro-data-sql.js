@@ -71,7 +71,7 @@ function shouldRequireMarketplaceSchema(presentColumns, env = process.env) {
 }
 
 function modelsForSchemaCheck(presentColumns, env = process.env) {
-  const all = Prisma.dmmf.datamodel.models.filter((m) => /^Noro(Data|Owned)/.test(m.name));
+  const all = Prisma.dmmf.datamodel.models.filter((m) => /^SelfRelay(Data|Owned)/.test(m.name));
   const requireMarketplace = shouldRequireMarketplaceSchema(presentColumns, env);
   return all.filter((m) => {
     if (!/^NoroDataMarketplace/.test(m.name)) return true;

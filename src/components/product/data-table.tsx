@@ -55,31 +55,31 @@ export function DataTable<T extends { id: string }>({
   }, [rows, query, sortKey, asc, columns]);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0e1118]/90">
+    <div className="overflow-hidden rounded-2xl border border-[#0b152a]/[0.08] bg-[#ffffff]/90">
       {searchable ? (
-        <div className="flex items-center gap-2 border-b border-white/[0.08] px-3 py-2.5">
+        <div className="flex items-center gap-2 border-b border-[#0b152a]/[0.08] px-3 py-2.5">
           <Search className="h-3.5 w-3.5 text-[#6b7280]" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={searchPlaceholder}
-            className="w-full bg-transparent text-[13px] text-white outline-none placeholder:text-[#6b7280]"
+            className="w-full bg-transparent text-[13px] text-[var(--fg-1)] outline-none placeholder:text-[#6b7280]"
           />
         </div>
       ) : null}
       <div className="max-h-[420px] overflow-auto">
         <table className="w-full min-w-[560px] border-collapse text-left text-[13px]">
-          <thead className="sticky top-0 z-10 bg-[#12161f]">
+          <thead className="sticky top-0 z-10 bg-[var(--ink-3)]">
             <tr>
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className="border-b border-white/[0.08] px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280]"
+                  className="border-b border-[#0b152a]/[0.08] px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280]"
                 >
                   {col.sortable ? (
                     <button
                       type="button"
-                      className="inline-flex items-center gap-1 hover:text-white"
+                      className="inline-flex items-center gap-1 hover:text-[var(--fg-1)]"
                       onClick={() => {
                         if (sortKey === col.key) setAsc((v) => !v);
                         else {
@@ -103,7 +103,7 @@ export function DataTable<T extends { id: string }>({
               <tr>
                 <td
                   colSpan={columns.length}
-                  className="px-3 py-8 text-center text-[#9b98a8]"
+                  className="px-3 py-8 text-center text-[#5a6479]"
                 >
                   {emptyLabel}
                 </td>
@@ -112,10 +112,10 @@ export function DataTable<T extends { id: string }>({
               filtered.map((row) => (
                 <tr
                   key={row.id}
-                  className="border-b border-white/[0.04] transition hover:bg-white/[0.03]"
+                  className="border-b border-[#0b152a]/[0.04] transition hover:bg-[#0b152a]/[0.03]"
                 >
                   {columns.map((col) => (
-                    <td key={col.key} className="px-3 py-3 text-[#c4c2d0]">
+                    <td key={col.key} className="px-3 py-3 text-[#3a4660]">
                       {col.render(row)}
                     </td>
                   ))}

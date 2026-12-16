@@ -92,14 +92,14 @@ describe("jobs and ceilings", () => {
   });
 });
 
-describe("owned corpus + Ask NORO", () => {
+describe("owned corpus + Ask SelfRelay", () => {
   beforeEach(() => {
     resetKnowledgeStore();
     resetOwnedCorpus();
     resetOrchestrator();
   });
 
-  it("canonicalizes fixture issuers and answers a multi-constraint Ask NORO query from the store", async () => {
+  it("canonicalizes fixture issuers and answers a multi-constraint Ask SelfRelay query from the store", async () => {
     const corpus = resetOwnedCorpus();
     const records = parseSecTickersFixture(
       {

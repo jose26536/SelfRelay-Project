@@ -30,7 +30,7 @@ afterEach(async () => {
   await rm(root, { recursive: true, force: true });
 });
 
-const ready = (): OutreachReadiness => ({ enabled: true, providerUseAllowed: true, from: "Fixture <sender@fixture.example>", origin: "https://n0ro.com", postalAddress: "Fixture business address, 123 Example Street", senderVerified: true, spf: true, dkim: true, dmarc: true, unsubscribeReady: true, suppressionReady: true, durable: true, checkedAt: new Date().toISOString(), blockers: [], replyDomain: "replies.fixture.example", openTracking: false, clickTracking: false });
+const ready = (): OutreachReadiness => ({ enabled: true, providerUseAllowed: true, from: "Fixture <sender@fixture.example>", origin: "https://selfrelay.com", postalAddress: "Fixture business address, 123 Example Street", senderVerified: true, spf: true, dkim: true, dmarc: true, unsubscribeReady: true, suppressionReady: true, durable: true, checkedAt: new Date().toISOString(), blockers: [], replyDomain: "replies.fixture.example", openTracking: false, clickTracking: false });
 
 it("freeze is compiled in, not configurable", () => {
   assert.equal(COLD_EMAIL_DISPATCH_FROZEN, true);
@@ -38,7 +38,7 @@ it("freeze is compiled in, not configurable", () => {
 
 it("the only cold-send transport refuses even with production env, credentials and complete readiness", async () => {
   const env = { NODE_ENV: "production", NORO_OUTREACH_SEND_ENABLED: "true", RESEND_API_KEY: "fixture-not-a-real-secret", RESEND_FROM: "Fixture <sender@fixture.example>" } as NodeJS.ProcessEnv;
-  const result = await sendWithConfiguredProvider({ to: "recipient@fixture.example", subject: "Fixture", body: "Fixture", outreachControl: { accountId: "fixture:a", campaignId: "fixture:c", messageId: "fixture:m", idempotencyKey: "fixture:k", unsubscribeUrl: "https://n0ro.com/unsubscribe/fixture", readiness: ready() } }, env);
+  const result = await sendWithConfiguredProvider({ to: "recipient@fixture.example", subject: "Fixture", body: "Fixture", outreachControl: { accountId: "fixture:a", campaignId: "fixture:c", messageId: "fixture:m", idempotencyKey: "fixture:k", unsubscribeUrl: "https://selfrelay.com/unsubscribe/fixture", readiness: ready() } }, env);
   assert.equal(result.ok, false);
   if (!result.ok) { assert.match(result.error, /frozen/); assert.equal(result.accepted, false); assert.equal(result.retryable, false); }
   assert.equal(fetchCalls, 0);
@@ -62,7 +62,7 @@ it("Leads pipeline and MCP provider actions are blocked for entitled, fully scop
   const store = createMemoryStore(), account = await store.createAccount("freeze-mcp@fixture.example"), key = await store.issueKey(account.id, "fixture", ["*"]);
   const pipeline = new LeadPipeline(new OutreachRepository(path.join(root, "queue")), { load: async () => null });
   for (const action of ["smartlead_create", "smartlead_import", "smartlead_start", "smartlead_pause", "people", "email_verify"]) {
-    const response = await phase3Http(new Request("https://n0ro.com/api/v1/noro-data/leads/pipeline", { method: "POST", headers: { Authorization: `Bearer ${key.plaintextOnce}`, "Content-Type": "application/json" }, body: JSON.stringify({ action, confirm: true }) }), { store, pipeline, entitled: async () => true });
+    const response = await phase3Http(new Request("https://selfrelay.com/api/v1/noro-data/leads/pipeline", { method: "POST", headers: { Authorization: `Bearer ${key.plaintextOnce}`, "Content-Type": "application/json" }, body: JSON.stringify({ action, confirm: true }) }), { store, pipeline, entitled: async () => true });
     assert.equal(response.status, 403, action);
     assert.equal((await response.json()).data.status, "BLOCKED", action);
   }

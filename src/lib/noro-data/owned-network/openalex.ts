@@ -9,7 +9,7 @@ function openAlexUrl(pathAndQuery: string, env: NodeJS.ProcessEnv = process.env)
   const url = new URL(`https://api.openalex.org${pathAndQuery.startsWith("/") ? pathAndQuery : `/${pathAndQuery}`}`);
   const key = env.OPENALEX_API_KEY?.trim();
   if (key) url.searchParams.set("api_key", key);
-  if (!url.searchParams.get("mailto")) url.searchParams.set("mailto", "data@n0ro.com");
+  if (!url.searchParams.get("mailto")) url.searchParams.set("mailto", "data@selfrelay.com");
   return url.toString();
 }
 

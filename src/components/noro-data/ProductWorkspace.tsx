@@ -24,7 +24,7 @@ import { DataPanel, EmptyState } from "./ds";
 import { OperatingBrief } from "./OperatingBrief";
 import { LaunchOffer } from "./LaunchOffer";
 import { ProductTabs } from "./ProductTabs";
-import { brandCopy, ConfidenceMeter, EmptyPanel, Kpi, N0roMark, PageHeader, ProductIcon } from "@/components/n0ro/brand";
+import { brandCopy, ConfidenceMeter, EmptyPanel, Kpi, SelfRelayMark, PageHeader, ProductIcon } from "@/components/n0ro/brand";
 import { PRODUCT_NAV } from "@/lib/noro-data/product-nav";
 import { ArrowRight, ArrowUpRight, Building2, Check, CodeXml, RotateCcw, Store, Telescope } from "lucide-react";
 import { NdButton, NdCode, NdInput } from "./ui";
@@ -81,7 +81,7 @@ const PRODUCT_HEAD: Record<NoroProductId, { eyebrow: string; title: string; desc
   },
   api: {
     eyebrow: "Platform · Developer API",
-    title: "N0RO API",
+    title: "SelfRelay API",
     description: "Company endpoints with provenance on every response. Issue a key, test in the playground and watch usage per call.",
   },
 };
@@ -277,7 +277,7 @@ function WorkspaceInner({ product }: { product: NoroProductId }) {
         <DataPanel title="Endpoint catalog" kicker="Live">
           <ul className="space-y-2 text-[13px] text-[var(--fg-2)]">
             {endpoints.map((c) => (
-              <li key={c.id} className="flex flex-wrap justify-between gap-2 border-b border-white/[0.04] py-2">
+              <li key={c.id} className="flex flex-wrap justify-between gap-2 border-b border-[#0b152a]/[0.04] py-2">
                 <span className="font-mono text-[12px]">/api/v1/noro-data/{c.category}/{c.action}</span>
                 <span className="text-[var(--fg-4)]">{c.credits} credits</span>
               </li>
@@ -304,7 +304,7 @@ function WorkspaceInner({ product }: { product: NoroProductId }) {
               onSave={(hit) => void saveHit(hit.id, hit.name)}
             />
             <Link href="/data/leads/shopify" className="n-card n-card--interactive flex items-center gap-4 p-4">
-              <span className="n-product-icon n-product-icon--lg" style={{ ["--accent" as string]: "#C77DFF" }}><Store strokeWidth={1.8} /></span>
+              <span className="n-product-icon n-product-icon--lg" style={{ ["--accent" as string]: "#9333ea" }}><Store strokeWidth={1.8} /></span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[14px] font-semibold">Shopify storefront discovery</span>
                 <span className="block text-[13px] text-[var(--fg-3)]">Prospect commerce brands from source-backed public storefront observations.</span>
@@ -316,7 +316,7 @@ function WorkspaceInner({ product }: { product: NoroProductId }) {
       ) : null}
 
       {product === "leads" && tab === "people" ? (
-        <EmptyState title="Contacts are not included" body="N0RO Leads qualifies companies from stored evidence. People and paid enrichment are not part of this workspace." />
+        <EmptyState title="Contacts are not included" body="SelfRelay Leads qualifies companies from stored evidence. People and paid enrichment are not part of this workspace." />
       ) : null}
 
       {product === "leads" && tab === "companies" ? (
@@ -389,7 +389,7 @@ function WorkspaceInner({ product }: { product: NoroProductId }) {
               <div key={col.id} className="min-w-[200px] rounded-xl border border-[var(--line-1)] bg-[var(--ink-2)] p-3">
                 <div className="flex items-center justify-between px-1">
                   <p className="text-[13px] font-semibold">{col.label}</p>
-                  <span className="n-mono rounded-lg bg-white/5 px-1.5 text-[12px] text-[var(--fg-3)]">{cards.length}</span>
+                  <span className="n-mono rounded-lg bg-[#0b152a]/5 px-1.5 text-[12px] text-[var(--fg-3)]">{cards.length}</span>
                 </div>
                 <div className="mt-3 min-h-[120px] space-y-2">
                   {cards.map((card) => (
@@ -480,7 +480,7 @@ function IntelExplore() {
         <p className="n-eyebrow">Explore the graph</p>
         <div className="mt-3 grid gap-1.5">
           {items.map((it) => (
-            <Link key={it.tab} href={`/data/intelligence?tab=${it.tab}`} className="group rounded-xl border border-transparent px-3 py-2.5 transition-colors hover:border-[var(--line-1)] hover:bg-white/[0.03]">
+            <Link key={it.tab} href={`/data/intelligence?tab=${it.tab}`} className="group rounded-xl border border-transparent px-3 py-2.5 transition-colors hover:border-[var(--line-1)] hover:bg-[#0b152a]/[0.03]">
               <span className="flex items-center justify-between text-[14px] font-medium">
                 {it.label}
                 <ArrowRight className="h-3.5 w-3.5 text-[var(--fg-4)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--fg-2)]" />
@@ -493,9 +493,9 @@ function IntelExplore() {
       <div className="n-panel p-4">
         <p className="n-eyebrow">How answers are built</p>
         <ol className="mt-3 space-y-2.5 text-[13px] text-[var(--fg-2)]">
-          <li className="flex gap-2.5"><span className="n-mono text-[12px] text-[#2BD982]">01</span> Stored evidence answers first — never AI-written.</li>
-          <li className="flex gap-2.5"><span className="n-mono text-[12px] text-[#9A82FF]">02</span> Optional AI analysis must cite evidence IDs.</li>
-          <li className="flex gap-2.5"><span className="n-mono text-[12px] text-[#F5B942]">03</span> Gaps and uncertainty are shown, not hidden.</li>
+          <li className="flex gap-2.5"><span className="n-mono text-[12px] text-[#15803d]">01</span> Stored evidence answers first — never AI-written.</li>
+          <li className="flex gap-2.5"><span className="n-mono text-[12px] text-[#3f3bc8]">02</span> Optional AI analysis must cite evidence IDs.</li>
+          <li className="flex gap-2.5"><span className="n-mono text-[12px] text-[#b7791f]">03</span> Gaps and uncertainty are shown, not hidden.</li>
         </ol>
       </div>
     </aside>
@@ -513,7 +513,7 @@ function ApiQuickstart({
   busy?: boolean;
   onApi: (hit: { id: string; name: string; domain: string | null }) => void;
 }) {
-  const curl = `curl -sS https://n0ro.com/api/v1/noro-data/companies/search \\\n  -H "Authorization: Bearer ${sample}" \\\n  -H "Content-Type: application/json" \\\n  -d '{"q":"Microsoft","storeOnly":true,"limit":5}'`;
+  const curl = `curl -sS https://selfrelay.com/api/v1/noro-data/companies/search \\\n  -H "Authorization: Bearer ${sample}" \\\n  -H "Content-Type: application/json" \\\n  -d '{"q":"Microsoft","storeOnly":true,"limit":5}'`;
   const steps = [
     { n: "01", t: "Issue a key", b: "The secret is shown once. Keep it server-side." },
     { n: "02", t: "Call an endpoint", b: "Company search, profiles and signals — the same graph as the products." },
@@ -533,7 +533,7 @@ function ApiQuickstart({
           <ol className="space-y-5">
             {steps.map((s) => (
               <li key={s.n} className="flex gap-3">
-                <span className="n-mono text-[12px] text-[#2E7FFF]">{s.n}</span>
+                <span className="n-mono text-[12px] text-[#2563eb]">{s.n}</span>
                 <span>
                   <span className="block text-[14px] font-semibold">{s.t}</span>
                   <span className="mt-0.5 block text-[13px] text-[var(--fg-3)]">{s.b}</span>
@@ -709,7 +709,7 @@ function CampaignsPanel({
     <div className="grid gap-4 lg:grid-cols-[0.4fr_1fr]">
       <div>
         <div className="flex items-center justify-between">
-          <h2 className="text-[16px] font-semibold text-white">Campaigns</h2>
+          <h2 className="text-[16px] font-semibold text-[var(--fg-1)]">Campaigns</h2>
           <NdButton variant="secondary" onClick={onCreate}>
             New
           </NdButton>
@@ -725,7 +725,7 @@ function CampaignsPanel({
               <button
                 type="button"
                 onClick={() => onSelect(c)}
-                className="w-full rounded-lg border border-white/[0.08] px-3 py-2 text-left text-[13px] text-white"
+                className="w-full rounded-lg border border-[#0b152a]/[0.08] px-3 py-2 text-left text-[13px] text-[var(--fg-1)]"
               >
                 {c.name}
                 <span className="mt-1 block text-[12px] uppercase tracking-[0.12em] text-[var(--fg-4)]">
@@ -790,12 +790,12 @@ function SequenceEditor({
     onChange({ ...campaign, steps });
   }
   return (
-    <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0e1118] p-4">
+    <div className="space-y-3 rounded-xl border border-[#0b152a]/[0.08] bg-[#ffffff] p-4">
       <NdInput value={campaign.name} onChange={(e) => onChange({ ...campaign, name: e.target.value })} />
       <label className="block text-[12px] text-[var(--fg-3)]">
-        N0RO list
+        SelfRelay list
         <select
-          className="mt-1 w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-[13px] text-white"
+          className="mt-1 w-full rounded-lg border border-[#0b152a]/10 bg-[#0b152a]/[0.04] px-3 py-2 text-[13px] text-[var(--fg-1)]"
           value={campaign.listId ?? ""}
           onChange={(e) => onChange({ ...campaign, listId: e.target.value || null })}
         >
@@ -812,7 +812,7 @@ function SequenceEditor({
         {campaign.note}
       </p>
       {campaign.steps.map((step, i) => (
-        <div key={step.id} className="rounded-xl border border-white/[0.06] p-3">
+        <div key={step.id} className="rounded-xl border border-[#0b152a]/[0.06] p-3">
           <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-3)]">
             {step.type === "wait" ? `Wait ${step.waitHours}h` : `Email ${i + 1}`}
           </p>
@@ -832,7 +832,7 @@ function SequenceEditor({
                 onChange={(e) => patchStep(i, { subject: e.target.value })}
               />
               <textarea
-                className="mt-2 min-h-[96px] w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-[13px] text-white"
+                className="mt-2 min-h-[96px] w-full rounded-lg border border-[#0b152a]/10 bg-[#0b152a]/[0.04] px-3 py-2 text-[13px] text-[var(--fg-1)]"
                 placeholder="Body. {{company}} {{first_name}}"
                 value={step.body}
                 onChange={(e) => patchStep(i, { body: e.target.value })}
@@ -842,7 +842,7 @@ function SequenceEditor({
         </div>
       ))}
       <OutreachPanel key={campaign.id} campaignId={campaign.id} />
-      {actionNote ? <p className="text-[12px] text-amber-200">{actionNote}</p> : null}
+      {actionNote ? <p className="text-[12px] text-amber-800">{actionNote}</p> : null}
       <div className="flex flex-wrap gap-2">
         <NdButton variant="secondary" onClick={onConnect}>
           Connect sender
@@ -957,7 +957,7 @@ function IntelCompany({ company, onWatch }: { company: CompanyDetail; onWatch: (
             </button>
             <Link href={`/verify?company=${encodeURIComponent(company.name)}`} className="n-btn n-btn--secondary n-btn--sm flex-1 sm:flex-none">Verify in registry</Link>
           </div>
-          {watch === "error" ? <p role="alert" className="w-full text-[12px] text-[#ffb3c1]">Could not add to watchlists. Try again.</p> : null}
+          {watch === "error" ? <p role="alert" className="w-full text-[12px] text-[#9f1239]">Could not add to watchlists. Try again.</p> : null}
         </div>
         <dl className="grid grid-cols-3 border-t border-[var(--line-1)]">
           <div className="min-w-0 border-r border-[var(--line-1)] p-4">
@@ -1211,7 +1211,7 @@ export function BillingBoard() {
             <article key={product} id={product} className="n-card flex scroll-mt-24 flex-col p-5 sm:p-6">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  {nav ? <ProductIcon product={nav.key} size="lg" /> : <span className="n-product-icon n-product-icon--lg" style={{ ["--accent" as string]: "#2E7FFF" }}><CodeXml strokeWidth={1.8} /></span>}
+                  {nav ? <ProductIcon product={nav.key} size="lg" /> : <span className="n-product-icon n-product-icon--lg" style={{ ["--accent" as string]: "#2563eb" }}><CodeXml strokeWidth={1.8} /></span>}
                   <div>
                     <h3 className="text-[16px] font-semibold">{brandCopy(offer.name)}</h3>
                     <p className="text-[13px] text-[var(--fg-3)]">${offer.monthlyUsd}/month after trial · $0 today</p>
@@ -1238,7 +1238,7 @@ export function BillingBoard() {
                 ) : (
                   <button disabled={!enabled || busy} onClick={() => void billingAction(product)} className={`n-btn n-btn--sm ${product === focus ? "n-btn--primary" : "n-btn--secondary"}`}>{subscribeLabel}</button>
                 )}
-                <Link href={offer.href} className="n-btn n-btn--ghost n-btn--sm">Open {offer.name.replace(/^NORO /, "")}</Link>
+                <Link href={offer.href} className="n-btn n-btn--ghost n-btn--sm">Open {offer.name.replace(/^SelfRelay /, "")}</Link>
               </div>
               {trialUsed && !state?.canManage ? <p className="n-small mt-2">You already used the free trial for this product. Subscribing starts billing today.</p> : null}
               <p className="n-mono mt-3 text-[12px] text-[var(--fg-4)]">Cancel in Stripe through Manage billing before trial end to avoid the first charge.</p>
@@ -1260,7 +1260,7 @@ export function ProductSelector() {
     <main className="mx-auto w-full max-w-[1320px] px-4 py-6 sm:px-8 sm:py-8">
       <AuthGate>
         <header className="flex items-start gap-4 border-b border-[var(--line-1)] pb-6">
-          <N0roMark size={48} className="hidden flex-none sm:block" />
+          <SelfRelayMark size={48} className="hidden flex-none sm:block" />
           <div className="min-w-0 max-w-xl">
             <p className="n-eyebrow">Workspace</p>
             <h1 className="mt-2 text-[24px] font-semibold tracking-[-0.03em] sm:text-[32px]">Welcome back.</h1>

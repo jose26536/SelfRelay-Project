@@ -116,15 +116,15 @@ export const AiFactoryView = memo(function AiFactoryView({
       />
 
       {error ? (
-        <p className="mt-4 text-[13px] text-rose-400">{error}</p>
+        <p className="mt-4 text-[13px] text-rose-600">{error}</p>
       ) : null}
 
       {blocked ? (
         <StudioCard className="mt-4">
-          <p className="text-[13px] text-amber-200">
+          <p className="text-[13px] text-amber-800">
             Launch blocked until workspace prerequisites are ready:
           </p>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-400">
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-[12px] text-stone-600">
             {data.blockingIssues.map((issue) => (
               <li key={issue}>{issue}</li>
             ))}
@@ -149,7 +149,7 @@ export const AiFactoryView = memo(function AiFactoryView({
 
       {!blocked && data.softWarnings.length > 0 ? (
         <StudioCard className="mt-4">
-          <p className="text-[12px] text-[#9b98a8]">
+          <p className="text-[12px] text-[#5a6479]">
             Soft inputs missing (factory still launches):
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-[11px] text-[#6b7280]">
@@ -165,7 +165,7 @@ export const AiFactoryView = memo(function AiFactoryView({
           type="button"
           disabled={busy || blocked}
           onClick={() => run(() => launchAiFactory(projectId))}
-          className="mkt-grad-btn rounded-full px-4 py-2 text-[12px] font-semibold text-white shadow-[0_0_20px_rgba(168,85,247,0.3)] disabled:opacity-50"
+          className="mkt-grad-btn rounded-full px-4 py-2 text-[12px] font-semibold text-[var(--fg-1)] shadow-[0_0_20px_rgba(51,48,185,0.3)] disabled:opacity-50"
         >
           Launch AI Factory
         </button>
@@ -241,7 +241,7 @@ export const AiFactoryView = memo(function AiFactoryView({
         </div>
       ) : null}
 
-      <div className="mt-8 flex flex-wrap gap-1 rounded-full border border-white/[0.08] bg-[#0e1118]/80 p-1">
+      <div className="mt-8 flex flex-wrap gap-1 rounded-full border border-[#0b152a]/[0.08] bg-[#ffffff]/80 p-1">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -249,8 +249,8 @@ export const AiFactoryView = memo(function AiFactoryView({
             onClick={() => setTab(t.id)}
             className={`rounded-full px-3 py-1.5 text-[11px] transition ${
               tab === t.id
-                ? "bg-gradient-to-r from-[#a855f7] to-[#6ea8ff] font-semibold text-white"
-                : "text-[#9b98a8] hover:text-white"
+                ? "bg-gradient-to-r from-[#3330b9] to-[#2563eb] font-semibold text-white"
+                : "text-[#5a6479] hover:text-[var(--fg-1)]"
             }`}
           >
             {t.label}
@@ -299,7 +299,7 @@ function TabBody({
   if (!session) {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-400">
+        <p className="text-[13px] text-stone-600">
           No AI Factory runtime yet. Launch after Cursor Package is ready.
         </p>
       </StudioCard>
@@ -311,7 +311,7 @@ function TabBody({
   if (tab === "overview") {
     return (
       <StudioCard>
-        <p className="text-[13px] text-stone-300">{s.gate.reason}</p>
+        <p className="text-[13px] text-stone-700">{s.gate.reason}</p>
         <ul className="mt-3 space-y-1 text-[12px] text-stone-500">
           <li>executable: {String(s.gate.executable)}</li>
           <li>auto progression: {String(s.gate.autoProgression)}</li>
@@ -323,7 +323,7 @@ function TabBody({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Add comment"
-            className="flex-1 rounded-lg bg-white/[0.04] px-3 py-2 text-[12px] text-stone-200 ring-1 ring-white/10"
+            className="flex-1 rounded-lg bg-[#0b152a]/[0.04] px-3 py-2 text-[12px] text-stone-800 ring-1 ring-[#0b152a]/10"
           />
           <button
             type="button"
@@ -334,7 +334,7 @@ function TabBody({
                 setComment("");
               })
             }
-            className="rounded-full bg-stone-100 px-3 py-1.5 text-[11px] text-stone-950 disabled:opacity-50"
+            className="rounded-full bg-stone-900 px-3 py-1.5 text-[11px] text-stone-50 disabled:opacity-50"
           >
             Comment
           </button>
@@ -346,13 +346,13 @@ function TabBody({
   if (tab === "runtime") {
     return (
       <StudioCard>
-        <ul className="space-y-1 text-[12px] text-stone-400">
+        <ul className="space-y-1 text-[12px] text-stone-600">
           <li>worker: {s.runtime.currentWorker}</li>
           <li>completed: {s.runtime.completedTasks.length}</li>
           <li>blocked: {s.runtime.blockedTasks.length}</li>
           <li>checkpoints: {s.runtime.checkpoints.length}</li>
         </ul>
-        <p className="mt-4 text-[12px] font-medium text-stone-200">State</p>
+        <p className="mt-4 text-[12px] font-medium text-stone-800">State</p>
         <ul className="mt-2 space-y-1 text-[11px] text-stone-500">
           <li>sprint: {s.workspaceState.currentSprintName}</li>
           <li>file: {s.workspaceState.currentFile}</li>
@@ -366,11 +366,11 @@ function TabBody({
   if (tab === "live") {
     return (
       <StudioCard>
-        <ul className="space-y-3 text-[12px] text-stone-300">
+        <ul className="space-y-3 text-[12px] text-stone-700">
           {s.liveSprints.map((sp) => (
             <li key={sp.sprintId}>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-stone-100">
+                <span className="text-stone-900">
                   {sp.sprintId}: {sp.sprintName}
                 </span>
                 <span className="text-stone-500">
@@ -378,9 +378,9 @@ function TabBody({
                   {sp.autoStarted ? " · auto" : ""}
                 </span>
               </div>
-              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10">
+              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#0b152a]/10">
                 <div
-                  className="h-full bg-stone-200"
+                  className="h-full bg-stone-800"
                   style={{ width: `${sp.progressPercent}%` }}
                 />
               </div>
@@ -394,15 +394,15 @@ function TabBody({
   if (tab === "workers") {
     return (
       <StudioCard>
-        <ul className="space-y-2 text-[12px] text-stone-400">
+        <ul className="space-y-2 text-[12px] text-stone-600">
           {s.workers.map((w) => (
             <li key={w.id}>
-              <span className="text-stone-200">{w.name}</span> — {w.status} ·{" "}
+              <span className="text-stone-800">{w.name}</span> — {w.status} ·{" "}
               {w.utilizationPercent}% · {w.currentFile ?? "—"}
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-[12px] font-medium text-stone-200">Pipeline</p>
+        <p className="mt-4 text-[12px] font-medium text-stone-800">Pipeline</p>
         <ul className="mt-2 space-y-1 text-[11px] text-stone-500">
           {s.pipeline.slice(0, 8).map((p) => (
             <li key={p.id}>
@@ -417,7 +417,7 @@ function TabBody({
   if (tab === "files") {
     return (
       <StudioCard>
-        <ul className="space-y-1 text-[12px] text-stone-400">
+        <ul className="space-y-1 text-[12px] text-stone-600">
           {s.runtime.activeFiles.map((f) => (
             <li key={f} className="font-mono text-[11px]">
               {f}
@@ -434,7 +434,7 @@ function TabBody({
   if (tab === "validation") {
     return (
       <StudioCard>
-        <ul className="max-h-96 space-y-1 overflow-y-auto text-[11px] text-stone-400">
+        <ul className="max-h-96 space-y-1 overflow-y-auto text-[11px] text-stone-600">
           {s.liveValidation.slice(0, 60).map((v) => (
             <li key={v.id}>
               [{v.result}] {v.kind} · {v.filePath}
@@ -448,7 +448,7 @@ function TabBody({
   if (tab === "recovery") {
     return (
       <StudioCard>
-        <ul className="space-y-1 text-[12px] text-stone-400">
+        <ul className="space-y-1 text-[12px] text-stone-600">
           <li>sprint: {s.recovery.lastSprintId}</li>
           <li>task: {s.recovery.lastTaskId}</li>
           <li>file: {s.recovery.lastFile}</li>
@@ -468,7 +468,7 @@ function TabBody({
     const a = s.analytics;
     return (
       <StudioCard>
-        <ul className="space-y-1 text-[12px] text-stone-400">
+        <ul className="space-y-1 text-[12px] text-stone-600">
           <li>AI velocity: {a.aiVelocityTasksPerSprint}</li>
           <li>sprint velocity: {a.sprintVelocityPercent}%</li>
           <li>avg fixes: {a.averageFixes}</li>
@@ -490,14 +490,14 @@ function TabBody({
   if (tab === "knowledge") {
     return (
       <StudioCard>
-        <ul className="space-y-3 text-[12px] text-stone-400">
+        <ul className="space-y-3 text-[12px] text-stone-600">
           {s.coaching.map((c) => (
             <li key={c.id}>
-              <span className="text-amber-200/90">
+              <span className="text-amber-800/90">
                 [{c.severity}] {c.title}
               </span>
               <p className="mt-1 text-[11px] text-stone-500">{c.detail}</p>
-              <p className="text-[11px] text-stone-300">→ {c.action}</p>
+              <p className="text-[11px] text-stone-700">→ {c.action}</p>
             </li>
           ))}
         </ul>
@@ -508,12 +508,12 @@ function TabBody({
   if (tab === "reports") {
     return (
       <StudioCard>
-        <p className="text-[12px] font-medium text-stone-200">Diff</p>
+        <p className="text-[12px] font-medium text-stone-800">Diff</p>
         <p className="mt-1 text-[11px] text-stone-500">
           {s.diff.labelYesterday} → {s.diff.labelToday} · risk {s.diff.risk} ·
           coverage Δ {s.diff.coverageDeltaPercent}%
         </p>
-        <p className="mt-4 text-[12px] font-medium text-stone-200">Timeline</p>
+        <p className="mt-4 text-[12px] font-medium text-stone-800">Timeline</p>
         <ul className="mt-2 space-y-1 text-[11px] text-stone-500">
           {s.timeline.map((t) => (
             <li key={t.id}>
@@ -536,13 +536,13 @@ function TabBody({
             onClick={() =>
               run(() => exportAiFactorySession(session.id, format))
             }
-            className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] text-stone-200 ring-1 ring-white/10 disabled:opacity-50"
+            className="rounded-full bg-[#0b152a]/[0.06] px-3 py-1.5 text-[11px] text-stone-800 ring-1 ring-[#0b152a]/10 disabled:opacity-50"
           >
             Export {format}
           </button>
         ))}
       </div>
-      <ul className="mt-4 space-y-1 text-[12px] text-stone-400">
+      <ul className="mt-4 space-y-1 text-[12px] text-stone-600">
         {session.exports.map((e) => (
           <li key={`${e.format}-${e.filename}-${e.createdAt}`}>
             {e.format} — {e.filename}

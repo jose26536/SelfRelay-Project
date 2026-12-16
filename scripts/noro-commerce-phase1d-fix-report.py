@@ -85,12 +85,12 @@ replay='| Products | Persistence wall seconds | Result |\n|---:|---:|---|\n'+''.
 remaining='| Failure | Stores |\n|---|---:|\n'+''.join(f'| {k} | {v} |\n'for k,v in failures.most_common())
 files='\n'.join(f'- `{p}`'for p in modified);adds='\n'.join(f'- `{p}`'for p in added)
 sumx=x['summary'];tax=read('docs/noro-commerce-phase1d-failure-taxonomy.json')
-(ROOT/'docs/noro-commerce-phase1d-fix.md').write_text(f'''# N0RO Commerce Phase 1D-FIX
+(ROOT/'docs/noro-commerce-phase1d-fix.md').write_text(f'''# SelfRelay Commerce Phase 1D-FIX
 
 Verdict: **{sumx['status']}** for the specified local reliability gates. **{sumx['durableUsable']}/500 usable catalogs ({sumx['durableUsable']/5:.1f}%)**, including **{sumx['pricedCatalogs']} priced catalogs** and two unpriced catalogs. Completeness: {sumx['complete']} COMPLETE, {sumx['partial']} PARTIAL, {sumx['unknown']} UNKNOWN, {sumx['blocked']} BLOCKED with positive products, {sumx['failed']} without usable catalogs. No claim that 95.8% have complete catalogs.
 
 ## Scope and evidence
-Same immutable 500-domain CSV, SHA-256 `{x['csvSha256']}`. UTC benchmark window {x['startedAt']} → {x['finishedAt']}. {len(x['attempts'])} REAL public crawl attempts. No replacements, new sources, paid APIs, production access, deployment, push, merge, emails or campaigns. Shopify remains source #1 of provider-independent N0RO Commerce. Historical original verification is reused for registration only; live new catalog responses provide every counted positive catalog. No claim of 500 newly complete storefront verifications from a historical list.
+Same immutable 500-domain CSV, SHA-256 `{x['csvSha256']}`. UTC benchmark window {x['startedAt']} → {x['finishedAt']}. {len(x['attempts'])} REAL public crawl attempts. No replacements, new sources, paid APIs, production access, deployment, push, merge, emails or campaigns. Shopify remains source #1 of provider-independent SelfRelay Commerce. Historical original verification is reused for registration only; live new catalog responses provide every counted positive catalog. No claim of 500 newly complete storefront verifications from a historical list.
 
 ## Original failure taxonomy and causal limits
 All {tax['failedAttempts']} original failed attempts are classified in `noro-commerce-phase1d-failure-taxonomy.json`, including store, attempt, exact error, stage, duration, retryability and evidence reference. Primary counts: {tax['counts']}. OTHER is fully subdivided: {tax['otherSubclasses']}. Legacy combined currency errors cannot be split into unavailable/conflict without guessing. Per-process original sandbox/network permission was not recorded; 132 DNS errors do not prove dead stores. Long historical local stalls are not provider latency.

@@ -167,7 +167,7 @@ export function CommandCenterView({
       <SectionHeader
         eyebrow="Operational home"
         title="Command Center"
-        description="What N0RO is doing now — lifecycle, workers, blockers, and the next move from stored execution state."
+        description="What SelfRelay is doing now — lifecycle, workers, blockers, and the next move from stored execution state."
         action={
           <GhostButton onClick={() => void load()} disabled={busy}>
             Refresh
@@ -176,7 +176,7 @@ export function CommandCenterView({
       />
 
       {error ? (
-        <p className="mb-4 text-[13px] text-rose-300" role="alert">
+        <p className="mb-4 text-[13px] text-rose-700" role="alert">
           {error}
         </p>
       ) : null}
@@ -186,7 +186,7 @@ export function CommandCenterView({
         onOpen={(mode) => mode && onNavigate(mode)}
       />
 
-      <div className="mt-6 flex flex-wrap gap-1 rounded-full bg-white/[0.04] p-1 ring-1 ring-white/10">
+      <div className="mt-6 flex flex-wrap gap-1 rounded-full bg-[#0b152a]/[0.04] p-1 ring-1 ring-[#0b152a]/10">
         {TABS.map((t) => {
           const Icon = t.icon;
           const active = tab === t.id;
@@ -197,8 +197,8 @@ export function CommandCenterView({
               onClick={() => selectTab(t.id)}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] transition ${
                 active
-                  ? "bg-gradient-to-r from-[rgba(168,85,247,0.35)] to-[rgba(110,168,255,0.2)] text-white"
-                  : "text-[#9b98a8] hover:text-white"
+                  ? "bg-gradient-to-r from-[rgba(51,48,185,0.35)] to-[rgba(37,99,235,0.2)] text-white"
+                  : "text-[#5a6479] hover:text-[var(--fg-1)]"
               }`}
             >
               <Icon className="h-3.5 w-3.5" aria-hidden />
@@ -272,7 +272,7 @@ function LifecycleStrip({
   onOpen: (mode: string | null) => void;
 }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#0e1118]/90 p-4">
+    <div className="overflow-x-auto rounded-2xl border border-[#0b152a]/[0.08] bg-[#ffffff]/90 p-4">
       <p className="mb-3 text-[11px] uppercase tracking-[0.16em] text-[#6b7280]">
         Project lifecycle
       </p>
@@ -285,14 +285,14 @@ function LifecycleStrip({
               disabled={!stage.hrefMode}
               className={`min-w-[128px] rounded-xl border px-3 py-2.5 text-left transition ${
                 stage.active
-                  ? "border-[rgba(168,85,247,0.45)] bg-[rgba(168,85,247,0.12)]"
+                  ? "border-[rgba(51,48,185,0.45)] bg-[rgba(51,48,185,0.12)]"
                   : stage.done
                     ? "border-emerald-500/25 bg-emerald-500/5"
-                    : "border-white/[0.08] bg-white/[0.02]"
+                    : "border-[#0b152a]/[0.08] bg-[#0b152a]/[0.02]"
               }`}
             >
-              <p className="text-[12px] font-medium text-white">{stage.label}</p>
-              <p className="mt-1 text-[10px] text-[#9b98a8]">{stage.statusLabel}</p>
+              <p className="text-[12px] font-medium text-[var(--fg-1)]">{stage.label}</p>
+              <p className="mt-1 text-[10px] text-[#5a6479]">{stage.statusLabel}</p>
             </button>
             {i < stages.length - 1 ? (
               <span className="text-[#6b7280]" aria-hidden>
@@ -316,10 +316,10 @@ function HomePanel({
   return (
     <div className="grid gap-4 lg:grid-cols-3">
       <InteractiveCard className="lg:col-span-2">
-        <p className="text-[11px] uppercase tracking-[0.16em] text-[#a855f7]">
+        <p className="text-[11px] uppercase tracking-[0.16em] text-[#3330b9]">
           What should I do next?
         </p>
-        <p className="mt-3 text-[1.25rem] font-semibold tracking-tight text-white">
+        <p className="mt-3 text-[1.25rem] font-semibold tracking-tight text-[var(--fg-1)]">
           {live.nextAction}
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -372,15 +372,15 @@ function HomePanel({
           )}
         </div>
         {live.blockers.length === 0 ? (
-          <p className="text-[13px] text-[#9b98a8]">No recorded blockers.</p>
+          <p className="text-[13px] text-[#5a6479]">No recorded blockers.</p>
         ) : (
           <ul className="space-y-2">
             {live.blockers.map((b) => (
               <li
                 key={b}
-                className="flex items-start gap-2 text-[13px] text-[#c4c2d0]"
+                className="flex items-start gap-2 text-[13px] text-[#3a4660]"
               >
-                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" />
                 {b}
               </li>
             ))}
@@ -393,7 +393,7 @@ function HomePanel({
           AI workers
         </p>
         {live.workers.length === 0 ? (
-          <p className="text-[13px] text-[#9b98a8]">
+          <p className="text-[13px] text-[#5a6479]">
             No worker sessions recorded yet. Launch Control Center or Execution OS
             when packages are ready.
           </p>
@@ -402,10 +402,10 @@ function HomePanel({
             {live.workers.map((w) => (
               <div
                 key={w.id}
-                className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3"
+                className="rounded-xl border border-[#0b152a]/[0.08] bg-[#0b152a]/[0.02] p-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-[13px] font-medium text-white">{w.name}</p>
+                  <p className="text-[13px] font-medium text-[var(--fg-1)]">{w.name}</p>
                   <StatusPill
                     label={w.status}
                     tone={
@@ -419,7 +419,7 @@ function HomePanel({
                     }
                   />
                 </div>
-                <dl className="mt-2 space-y-1.5 text-[11px] text-[#9b98a8]">
+                <dl className="mt-2 space-y-1.5 text-[11px] text-[#5a6479]">
                   <Row label="Task" value={w.currentTask ?? "—"} />
                   <Row label="Module" value={w.currentModule ?? "—"} />
                   <Row label="Elapsed" value={formatWorkerElapsed(w.elapsedMs)} />
@@ -445,7 +445,7 @@ function HomePanel({
           Production readiness
         </p>
         {live.readiness.length === 0 ? (
-          <p className="text-[13px] text-[#9b98a8]">
+          <p className="text-[13px] text-[#5a6479]">
             No production validation yet. Open Production Factory after implementation.
           </p>
         ) : (
@@ -467,9 +467,9 @@ function HomePanel({
               <button
                 type="button"
                 onClick={() => onNavigate(m.hrefMode)}
-                className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-[12px] hover:bg-white/[0.04]"
+                className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-[12px] hover:bg-[#0b152a]/[0.04]"
               >
-                <span className="text-white">{m.label}</span>
+                <span className="text-[var(--fg-1)]">{m.label}</span>
                 <StatusPill
                   label={m.status ?? "—"}
                   tone={
@@ -495,7 +495,7 @@ function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-start justify-between gap-3">
       <dt className="shrink-0 text-[#6b7280]">{label}</dt>
-      <dd className="truncate text-right text-[#c4c2d0]">{value}</dd>
+      <dd className="truncate text-right text-[#3a4660]">{value}</dd>
     </div>
   );
 }
@@ -513,12 +513,12 @@ function ReadinessBar({
   return (
     <div>
       <div className="mb-1 flex items-center justify-between gap-2 text-[12px]">
-        <span className="text-white">{label}</span>
-        <span className="text-[#9b98a8]">{pct}</span>
+        <span className="text-[var(--fg-1)]">{label}</span>
+        <span className="text-[#5a6479]">{pct}</span>
       </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+      <div className="h-1.5 overflow-hidden rounded-full bg-[#0b152a]/[0.06]">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-[#a855f7] to-[#6ea8ff]"
+          className="h-full rounded-full bg-gradient-to-r from-[#3330b9] to-[#2563eb]"
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -556,7 +556,7 @@ function ActivityPanel({
         }))}
         emptyLabel="No audit events recorded yet."
       />
-      <div className="rounded-2xl border border-white/[0.08] bg-[#0e1118]/90 p-4">
+      <div className="rounded-2xl border border-[#0b152a]/[0.08] bg-[#ffffff]/90 p-4">
         <p className="mb-3 text-[11px] uppercase tracking-[0.16em] text-[#6b7280]">
           Jump
         </p>
@@ -602,8 +602,8 @@ function InboxPanel({
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[13px] font-medium text-white">{n.title}</p>
-                <p className="mt-1 text-[12px] text-[#9b98a8]">{n.detail}</p>
+                <p className="text-[13px] font-medium text-[var(--fg-1)]">{n.title}</p>
+                <p className="mt-1 text-[12px] text-[#5a6479]">{n.detail}</p>
                 <p className="mt-2 text-[10px] text-[#6b7280]">
                   {new Date(n.at).toLocaleString()}
                 </p>
@@ -633,7 +633,7 @@ function ConversationsPanel({
         onChange={(e) => setFilter(e.target.value)}
         placeholder="Filter Cursor · Claude · QA · GitHub…"
         aria-label="Filter AI conversations"
-        className="mb-4 w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-[13px] text-white outline-none placeholder:text-[#6b7280] focus:border-[rgba(168,85,247,0.4)]"
+        className="mb-4 w-full rounded-xl border border-[#0b152a]/[0.08] bg-[#0b152a]/[0.03] px-3 py-2.5 text-[13px] text-[var(--fg-1)] outline-none placeholder:text-[#6b7280] focus:border-[rgba(51,48,185,0.4)]"
       />
       {messages.length === 0 ? (
         <EmptyState
@@ -641,15 +641,15 @@ function ConversationsPanel({
           description="Agent messages appear when Execution OS or Control Center records communication."
         />
       ) : (
-        <ol className="relative space-y-4 border-l border-white/[0.08] pl-5">
+        <ol className="relative space-y-4 border-l border-[#0b152a]/[0.08] pl-5">
           {messages.map((m) => (
             <li key={m.id} className="relative">
-              <span className="absolute -left-[1.4rem] top-1.5 h-2.5 w-2.5 rounded-full bg-[#a855f7]" />
-              <p className="text-[12px] font-medium text-[#c4b5fd]">
+              <span className="absolute -left-[1.4rem] top-1.5 h-2.5 w-2.5 rounded-full bg-[#3330b9]" />
+              <p className="text-[12px] font-medium text-[#4f46e5]">
                 {m.from} → {m.to}
               </p>
-              <p className="mt-0.5 text-[13px] text-white">{m.type}</p>
-              <p className="mt-1 text-[12px] leading-relaxed text-[#9b98a8]">
+              <p className="mt-0.5 text-[13px] text-[var(--fg-1)]">{m.type}</p>
+              <p className="mt-1 text-[12px] leading-relaxed text-[#5a6479]">
                 {m.payload}
               </p>
               <p className="mt-1 text-[10px] text-[#6b7280]">
@@ -703,7 +703,7 @@ function ReplayPanel({
           tone: e.id === current?.id ? "live" : "neutral",
         }))}
       />
-      <div className="space-y-3 rounded-2xl border border-white/[0.08] bg-[#0e1118]/90 p-4">
+      <div className="space-y-3 rounded-2xl border border-[#0b152a]/[0.08] bg-[#ffffff]/90 p-4">
         <p className="text-[11px] uppercase tracking-[0.16em] text-[#6b7280]">
           Controls
         </p>
@@ -723,7 +723,7 @@ function ReplayPanel({
           className="w-full"
           aria-label="Replay position"
         />
-        <p className="text-[12px] text-[#9b98a8]">
+        <p className="text-[12px] text-[#5a6479]">
           {index + 1} / {events.length}
         </p>
         {current?.hrefMode ? (
@@ -754,7 +754,7 @@ function SearchPanel({
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search projects, entities, requirements, workers, messages…"
         aria-label="Global search"
-        className="mb-4 w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-[13px] text-white outline-none placeholder:text-[#6b7280] focus:border-[rgba(168,85,247,0.4)]"
+        className="mb-4 w-full rounded-xl border border-[#0b152a]/[0.08] bg-[#0b152a]/[0.03] px-3 py-2.5 text-[13px] text-[var(--fg-1)] outline-none placeholder:text-[#6b7280] focus:border-[rgba(51,48,185,0.4)]"
         autoFocus
       />
       <ul className="space-y-2">
@@ -765,8 +765,8 @@ function SearchPanel({
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-[13px] font-medium text-white">{h.label}</p>
-                  <p className="mt-1 text-[12px] text-[#9b98a8]">{h.snippet}</p>
+                  <p className="text-[13px] font-medium text-[var(--fg-1)]">{h.label}</p>
+                  <p className="mt-1 text-[12px] text-[#5a6479]">{h.snippet}</p>
                 </div>
                 <StatusPill label={h.kind} tone="neutral" />
               </div>
@@ -775,7 +775,7 @@ function SearchPanel({
         ))}
       </ul>
       {hits.length === 0 ? (
-        <p className="mt-4 text-[13px] text-[#9b98a8]">No matches in stored data.</p>
+        <p className="mt-4 text-[13px] text-[#5a6479]">No matches in stored data.</p>
       ) : null}
     </div>
   );
@@ -798,19 +798,19 @@ function KnowledgePanel({
         <dl className="grid grid-cols-2 gap-3 text-[13px]">
           <div>
             <dt className="text-[#6b7280]">Nodes</dt>
-            <dd className="text-white">{k.nodeCount}</dd>
+            <dd className="text-[var(--fg-1)]">{k.nodeCount}</dd>
           </div>
           <div>
             <dt className="text-[#6b7280]">Edges</dt>
-            <dd className="text-white">{k.edgeCount}</dd>
+            <dd className="text-[var(--fg-1)]">{k.edgeCount}</dd>
           </div>
           <div>
             <dt className="text-[#6b7280]">Patterns</dt>
-            <dd className="text-white">{k.patternCount}</dd>
+            <dd className="text-[var(--fg-1)]">{k.patternCount}</dd>
           </div>
           <div>
             <dt className="text-[#6b7280]">Projects</dt>
-            <dd className="text-white">{k.projectCount}</dd>
+            <dd className="text-[var(--fg-1)]">{k.projectCount}</dd>
           </div>
         </dl>
         <div className="mt-4">
@@ -825,7 +825,7 @@ function KnowledgePanel({
           Connected projects
         </p>
         {k.connectedProjects.length === 0 ? (
-          <p className="text-[13px] text-[#9b98a8]">No linked projects in memory yet.</p>
+          <p className="text-[13px] text-[#5a6479]">No linked projects in memory yet.</p>
         ) : (
           <ul className="flex flex-wrap gap-2">
             {k.connectedProjects.map((p) => (
@@ -842,22 +842,22 @@ function KnowledgePanel({
           Pattern reuse
         </p>
         {k.patterns.length === 0 ? (
-          <p className="text-[13px] text-[#9b98a8]">No detected patterns yet.</p>
+          <p className="text-[13px] text-[#5a6479]">No detected patterns yet.</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
             {k.patterns.map((p) => (
               <div
                 key={p.id}
-                className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3"
+                className="rounded-xl border border-[#0b152a]/[0.08] bg-[#0b152a]/[0.02] p-3"
               >
-                <p className="text-[13px] font-medium text-white">{p.name}</p>
-                <p className="mt-1 text-[11px] text-[#9b98a8]">
+                <p className="text-[13px] font-medium text-[var(--fg-1)]">{p.name}</p>
+                <p className="mt-1 text-[11px] text-[#5a6479]">
                   {p.category} · {p.occurrences}×
                   {p.successRate != null
                     ? ` · ${(p.successRate * 100).toFixed(0)}% success`
                     : ""}
                 </p>
-                <p className="mt-2 text-[12px] leading-relaxed text-[#c4c2d0]">
+                <p className="mt-2 text-[12px] leading-relaxed text-[#3a4660]">
                   {p.recommendation}
                 </p>
               </div>
@@ -871,15 +871,15 @@ function KnowledgePanel({
           Reusable modules
         </p>
         {k.reusableModules.length === 0 ? (
-          <p className="text-[13px] text-[#9b98a8]">No reusable modules indexed.</p>
+          <p className="text-[13px] text-[#5a6479]">No reusable modules indexed.</p>
         ) : (
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {k.reusableModules.map((m) => (
               <li
                 key={m.id}
-                className="rounded-xl border border-white/[0.08] px-3 py-2"
+                className="rounded-xl border border-[#0b152a]/[0.08] px-3 py-2"
               >
-                <p className="text-[13px] text-white">{m.label}</p>
+                <p className="text-[13px] text-[var(--fg-1)]">{m.label}</p>
                 <p className="mt-1 text-[10px] text-[#6b7280]">
                   {m.tags.slice(0, 4).join(" · ") || "module"}
                 </p>

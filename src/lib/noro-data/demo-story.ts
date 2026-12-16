@@ -50,7 +50,7 @@ export const DEMO_COMPANIES: DemoCompany[] = [
     city: "London",
     country: "GB",
     industry: "Cybersecurity",
-    summary: "DEMO identity. Sample MSSP. Not a live NORO canonical company.",
+    summary: "DEMO identity. Sample MSSP. Not a live SelfRelay canonical company.",
     sources: ["DEMO registry"],
     timeline: [{ at: "2026-06-18", title: "Domain first seen", detail: "DEMO capture only." }],
     signals: [{ kind: "freshness", note: "DEMO freshness marker." }],

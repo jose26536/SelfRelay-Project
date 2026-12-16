@@ -17,5 +17,5 @@
     "lastTransactionDate": { "start": 496, "length": 8 },
     "stateCountry": { "start": 504, "length": 2 }
   },
-  "notes": "1-based start positions per official Corporate File Definitions. Officer fields omitted from NORO import (entity-level only)."
+  "notes": "1-based start positions per official Corporate File Definitions. Officer fields omitted from SelfRelay import (entity-level only)."
 }

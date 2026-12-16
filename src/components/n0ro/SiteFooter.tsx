@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PRODUCT_NAV } from "@/lib/noro-data/product-nav";
-import { N0roWordmark } from "./brand";
+import { SelfRelayWordmark } from "./brand";
 
 const COLUMNS = [
   { title: "Products", links: PRODUCT_NAV.map((p) => ({ href: p.href, label: p.label })) },
@@ -37,7 +37,7 @@ export function SiteFooter() {
     <footer className="relative border-t border-[var(--line-1)] bg-[var(--ink-0)]">
       <div className="n-container grid gap-12 py-16 lg:grid-cols-[1.3fr_2fr]">
         <div className="max-w-sm">
-          <N0roWordmark />
+          <SelfRelayWordmark />
           <p className="mt-5 text-[14px] leading-relaxed text-[var(--fg-3)]">
             Company intelligence with the evidence attached. Official registries and public sources, with the source, date and status on every fact.
           </p>
@@ -62,8 +62,8 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-[var(--line-1)]">
         <div className="n-container flex flex-wrap items-center justify-between gap-3 py-6 text-[12px] text-[var(--fg-4)]">
-          <span>© {new Date().getFullYear()} N0RO. All rights reserved.</span>
-          <span className="n-mono">n0ro.com</span>
+          <span>© {new Date().getFullYear()} SelfRelay. All rights reserved.</span>
+          <span className="n-mono">selfrelay.com</span>
         </div>
       </div>
     </footer>

@@ -49,10 +49,10 @@ export function OverviewPanel({ data }: { data: DomainModelOverview }) {
         <MetricTile label="Queries" value={String(current.queries.length)} />
       </div>
       <StudioCard>
-        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+        <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
           Diff
         </p>
-        <p className="mt-2 text-[14px] text-stone-300">{current.diff.summary}</p>
+        <p className="mt-2 text-[14px] text-stone-700">{current.diff.summary}</p>
       </StudioCard>
     </div>
   );
@@ -79,8 +79,8 @@ export function EntitiesPanel({
               <Pill>{ent.kind.replace(/_/g, " ")}</Pill>
               <Pill>{ent.owner}</Pill>
             </div>
-            <p className="mt-3 text-[15px] text-stone-50">{ent.name}</p>
-            <p className="mt-2 text-[13px] text-stone-400">{ent.description}</p>
+            <p className="mt-3 text-[15px] text-stone-950">{ent.name}</p>
+            <p className="mt-2 text-[13px] text-stone-600">{ent.description}</p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <Field label="Purpose" value={ent.purpose} />
               <Field label="Bounded context" value={ent.boundedContextId} />
@@ -136,10 +136,10 @@ export function RelationshipsPanel({
                 <Pill>{rel.id}</Pill>
                 <Pill>{rel.type.replace(/_/g, " ")}</Pill>
               </div>
-              <p className="mt-3 text-[15px] text-stone-50">
+              <p className="mt-3 text-[15px] text-stone-950">
                 {nameOf(rel.fromEntityId)} → {nameOf(rel.toEntityId)}
               </p>
-              <p className="mt-1 text-[13px] text-stone-400">{rel.label}</p>
+              <p className="mt-1 text-[13px] text-stone-600">{rel.label}</p>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <Field
                   label="Requirements"
@@ -178,7 +178,7 @@ export function BusinessRulesPanel({
           {current.businessRules.map((rule) => (
             <StudioCard key={rule.id}>
               <Pill>{rule.id}</Pill>
-              <p className="mt-3 text-[14px] text-stone-100">{rule.statement}</p>
+              <p className="mt-3 text-[14px] text-stone-900">{rule.statement}</p>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 <Field
                   label="Requirements"
@@ -231,8 +231,8 @@ function MessagingList({
                 <Pill>{item.id}</Pill>
                 {item.readModel ? <Pill>{item.readModel}</Pill> : null}
               </div>
-              <p className="mt-3 text-[15px] text-stone-50">{item.name}</p>
-              <p className="mt-2 text-[13px] text-stone-400">
+              <p className="mt-3 text-[15px] text-stone-950">{item.name}</p>
+              <p className="mt-2 text-[13px] text-stone-600">
                 {item.description}
               </p>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -319,8 +319,8 @@ export function ContextsPanel({
         {current.boundedContexts.map((ctx) => (
           <StudioCard key={ctx.id}>
             <Pill>{ctx.id}</Pill>
-            <p className="mt-3 text-[15px] text-stone-50">{ctx.name}</p>
-            <p className="mt-2 text-[13px] text-stone-400">{ctx.description}</p>
+            <p className="mt-3 text-[15px] text-stone-950">{ctx.name}</p>
+            <p className="mt-2 text-[13px] text-stone-600">{ctx.description}</p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <Field
                 label="Entities"
@@ -351,10 +351,10 @@ export function ContextsPanel({
                 <Pill>{link.via}</Pill>
                 <Pill>{link.artifactId}</Pill>
               </div>
-              <p className="mt-3 text-[14px] text-stone-100">
+              <p className="mt-3 text-[14px] text-stone-900">
                 {link.fromContextId} → {link.toContextId}
               </p>
-              <p className="mt-1 text-[13px] text-stone-400">{link.label}</p>
+              <p className="mt-1 text-[13px] text-stone-600">{link.label}</p>
             </StudioCard>
           ))}
         </div>
@@ -369,7 +369,7 @@ export function ContextsPanel({
           <div className="space-y-3">
             {current.modules.map((mod) => (
               <StudioCard key={mod.id}>
-                <p className="text-[15px] text-stone-50">{mod.name}</p>
+                <p className="text-[15px] text-stone-950">{mod.name}</p>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   <Field label="Context" value={mod.boundedContextId} />
                   <Field
@@ -400,7 +400,7 @@ export function ErDiagramPanel({
         description="Mermaid ER syntax generated from entities and relationships."
       />
       <StudioCard>
-        <pre className="overflow-x-auto whitespace-pre-wrap text-[12px] leading-relaxed text-stone-300">
+        <pre className="overflow-x-auto whitespace-pre-wrap text-[12px] leading-relaxed text-stone-700">
           {current.erDiagramMermaid}
         </pre>
       </StudioCard>
@@ -431,7 +431,7 @@ export function ValidationPanel({
                 <Pill>{issue.severity}</Pill>
                 <Pill>{issue.type.replace(/_/g, " ")}</Pill>
               </div>
-              <p className="mt-3 text-[14px] text-stone-100">{issue.summary}</p>
+              <p className="mt-3 text-[14px] text-stone-900">{issue.summary}</p>
               {issue.entityIds.length > 0 ? (
                 <p className="mt-2 text-[12px] text-stone-500">
                   Entities: {issue.entityIds.join(", ")}
@@ -532,14 +532,14 @@ export function HistoryPanel({
       {current ? (
         <>
           <StudioCard>
-            <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+            <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
               Event log
             </p>
             <ul className="mt-3 space-y-2">
               {[...current.history].reverse().map((evt) => (
-                <li key={evt.id} className="text-[13px] text-stone-400">
-                  <span className="text-stone-200">{evt.action}</span> — {evt.note}{" "}
-                  <span className="text-stone-600">
+                <li key={evt.id} className="text-[13px] text-stone-600">
+                  <span className="text-stone-800">{evt.action}</span> — {evt.note}{" "}
+                  <span className="text-stone-400">
                     ({new Date(evt.createdAt).toLocaleString()})
                   </span>
                 </li>
@@ -547,7 +547,7 @@ export function HistoryPanel({
             </ul>
           </StudioCard>
           <StudioCard>
-            <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+            <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
               Comments
             </p>
             <div className="mt-3 flex flex-col gap-2 sm:flex-row">
@@ -555,13 +555,13 @@ export function HistoryPanel({
                 value={comment}
                 onChange={(e) => onCommentChange(e.target.value)}
                 placeholder="Add a review comment…"
-                className="flex-1 rounded-xl bg-white/[0.04] px-3 py-2 text-[13px] text-stone-100 outline-none ring-1 ring-white/10"
+                className="flex-1 rounded-xl bg-[#0b152a]/[0.04] px-3 py-2 text-[13px] text-stone-900 outline-none ring-1 ring-[#0b152a]/10"
               />
               <button
                 type="button"
                 disabled={busy || !comment.trim()}
                 onClick={onPostComment}
-                className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10 disabled:opacity-40"
+                className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10 disabled:opacity-40"
               >
                 Post
               </button>
@@ -569,8 +569,8 @@ export function HistoryPanel({
             <div className="mt-4 space-y-3">
               {current.comments.map((c) => (
                 <div key={c.id}>
-                  <p className="text-[13px] text-stone-300">{c.body}</p>
-                  <p className="mt-1 text-[11px] text-stone-600">
+                  <p className="text-[13px] text-stone-700">{c.body}</p>
+                  <p className="mt-1 text-[11px] text-stone-400">
                     {new Date(c.createdAt).toLocaleString()}
                   </p>
                 </div>
@@ -624,21 +624,21 @@ export function ExportPanel({
         <button
           type="button"
           onClick={downloadJson}
-          className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+          className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
         >
           Export JSON
         </button>
         <button
           type="button"
           onClick={downloadEr}
-          className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+          className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
         >
           Export ER (Markdown)
         </button>
         <button
           type="button"
           onClick={() => window.print()}
-          className="rounded-full px-4 py-2 text-[13px] text-stone-300 ring-1 ring-white/10"
+          className="rounded-full px-4 py-2 text-[13px] text-stone-700 ring-1 ring-[#0b152a]/10"
         >
           Print
         </button>
@@ -658,10 +658,10 @@ function Empty() {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
         {label}
       </p>
-      <p className="mt-1 text-[13px] text-stone-300">{value}</p>
+      <p className="mt-1 text-[13px] text-stone-700">{value}</p>
     </div>
   );
 }
@@ -669,12 +669,12 @@ function Field({ label, value }: { label: string; value: string }) {
 function List({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="mt-4">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-600">
+      <p className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
         {title}
       </p>
       <ul className="mt-2 space-y-1">
         {items.map((item) => (
-          <li key={item} className="text-[13px] text-stone-400">
+          <li key={item} className="text-[13px] text-stone-600">
             — {item}
           </li>
         ))}
@@ -685,7 +685,7 @@ function List({ title, items }: { title: string; items: string[] }) {
 
 function Pill({ children }: { children: string }) {
   return (
-    <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-300 ring-1 ring-white/10">
+    <span className="rounded-full bg-[#0b152a]/[0.04] px-2.5 py-1 text-[11px] capitalize text-stone-700 ring-1 ring-[#0b152a]/10">
       {children}
     </span>
   );

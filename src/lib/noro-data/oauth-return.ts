@@ -3,12 +3,12 @@ import { sessionCookieSecure } from "./account-auth";
 /** Short-lived cookie so Google OAuth still returns to the product when `next` is stripped. */
 export const OAUTH_NEXT_COOKIE = "noro_oauth_next";
 
-/** Keep customer auth redirects on NORO, including the requested product/query. */
+/** Keep customer auth redirects on SelfRelay, including the requested product/query. */
 export function customerReturnPath(value: string | null | undefined, fallback = "/dashboard") {
   if (!value || !value.startsWith("/") || value.startsWith("//") || /[\\\u0000-\u0020]/.test(value)) return fallback;
   try {
-    const url = new URL(value, "https://n0ro.com");
-    if (url.origin !== "https://n0ro.com" || !/^\/(?:data(?:\/|$)|verify(?:\/|$)|dashboard(?:\/|$))/.test(url.pathname)) return fallback;
+    const url = new URL(value, "https://selfrelay.com");
+    if (url.origin !== "https://selfrelay.com" || !/^\/(?:data(?:\/|$)|verify(?:\/|$)|dashboard(?:\/|$))/.test(url.pathname)) return fallback;
     return `${url.pathname}${url.search}${url.hash}`;
   } catch {
     return fallback;
