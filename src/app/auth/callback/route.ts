@@ -13,7 +13,6 @@ import {
 import { googleCustomerAccountResult } from "@/lib/noro-data/oauth-account";
 import { issueDataSession, SESSION_COOKIE, sessionCookieOptions } from "@/lib/noro-data/account-auth";
 import { postAuthenticationPath } from "@/lib/noro-data/trial-onboarding";
-import { activeLaunchContract } from "@/lib/noro-data/billing-repository";
 
 export async function GET(request: NextRequest) {
   const requestId = crypto.randomUUID();
@@ -53,9 +52,7 @@ export async function GET(request: NextRequest) {
     },
   });
   if (accountId && success) {
-    // Billing lookup failure must not undo completed authentication or loop through OAuth.
-    let target = "/data/billing";
-    try { target = await postAuthenticationPath(accountId, next, activeLaunchContract); } catch { /* Retry from authenticated billing. */ }
+    const target = postAuthenticationPath(next);
     success.headers.set("location", new URL(target, origin).toString());
     return success;
   }

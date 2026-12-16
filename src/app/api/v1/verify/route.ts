@@ -31,7 +31,7 @@ async function postVerify(request: NextRequest) {
   const accountId = await readAccountId();
   const store = getStore();
   const account = accountId ? await store.getAccount(accountId) : undefined;
-  if (!accountId || !account) return NextResponse.json({ ok: false, code: "paywall", message: "Sign in and start a card-required trial before verifying a company.", requestId }, { status: 402 });
+  if (!accountId || !account) return NextResponse.json({ ok: false, code: "paywall", message: "Sign in to verify a company. The Free plan includes 25 checks a month, no card needed.", requestId }, { status: 402 });
   const body = await request.json().catch(() => null);
   const query = typeof body?.query === "string" ? body.query.trim() : "";
   const lei = typeof body?.lei === "string" ? body.lei.trim() : "";
@@ -40,7 +40,7 @@ async function postVerify(request: NextRequest) {
   const registry = typeof body?.registry === "string" ? body.registry.trim() : "";
   if ((!query && !lei && !companyNumber) || query.length > 200 || lei.length > 32 || companyNumber.length > 64) return NextResponse.json({ ok: false, code: "invalid_query", message: "Provide a company name, LEI, or saved company number.", requestId }, { status: 400 });
   const context = await launchQuotaContext(accountId, "verify");
-  if (!await consumeLaunchQuota(store, accountId, "verify")) return NextResponse.json({ ok: false, code: "paywall", message: "Start a Verify trial or manage your subscription. The current allowance is unavailable or exhausted.", quota: { remaining: 0, paywall: true }, requestId }, { status: 402 });
+  if (!await consumeLaunchQuota(store, accountId, "verify")) return NextResponse.json({ ok: false, code: "paywall", message: "This month's checks are used up. Upgrade your plan for more, or wait for the Free allowance to reset on the 1st.", quota: { remaining: 0, paywall: true }, requestId }, { status: 402 });
   const started = Date.now();
   let result;
   try { result = await runVerify({ query: query || undefined, lei: lei || undefined, companyNumber: companyNumber || undefined, country: country || undefined, registry: registry || undefined }); }

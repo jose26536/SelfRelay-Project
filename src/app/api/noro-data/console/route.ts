@@ -1,7 +1,6 @@
 import { observedResponse, accountEventId } from "@/lib/noro-data/observability-flow";
 import { verifiedSupabaseAccount } from "@/lib/noro-data/oauth-account";
 import { postAuthenticationPath } from "@/lib/noro-data/trial-onboarding";
-import { activeLaunchContract } from "@/lib/noro-data/billing-repository";
 import { customerReturnPath } from "@/lib/noro-data/oauth-return";
 import { LAUNCH_OFFERS } from "@/lib/noro-data/launch-offers";
 import { observeBehavior } from "@/lib/noro-data/behavior-request";
@@ -44,8 +43,7 @@ function jsonSession(accountId: string, body: Record<string, unknown>) {
 async function authenticatedResponse(accountId: string, input: Record<string, unknown>) {
   const fallback = isNoroProductId(input.product) ? LAUNCH_OFFERS[input.product].href : "/dashboard";
   const next = customerReturnPath(typeof input.returnTo === "string" ? input.returnTo : null, fallback);
-  let redirectTo = "/data/billing";
-  try { redirectTo = await postAuthenticationPath(accountId, next, activeLaunchContract); } catch { /* Auth remains established; billing can retry. */ }
+  const redirectTo = postAuthenticationPath(next);
   return jsonSession(accountId, { ...(await consoleSnapshot(accountId)), redirectTo });
 }
 

@@ -4,8 +4,10 @@ import { CREDIT_PACKS } from "./policy";
 import { intelligencePlanById } from "./products";
 import type Stripe from "stripe";
 import { getStore } from "./store";
-import { applyBillingObservation, bindBillingCustomer, bindCheckout, createBillingContract, getBillingContract, getBillingCustomer, launchContracts, retireExpiredCheckout, activeLaunchContract } from "./billing-repository";
+import { applyBillingObservation, bindBillingCustomer, bindCheckout, createBillingContract, getBillingContract, getBillingCustomer, launchContracts, retireExpiredCheckout, activeLaunchContract, activePlanContract } from "./billing-repository";
 import { productReturnPath } from "./trial-onboarding";
+import { customerReturnPath } from "./oauth-return";
+import { PAID_PLAN_IDS, PLANS, planContractId, planIdFromContract, planPriceId, type PaidPlanId } from "./plans";
 import type { BillingContract, BillingMode, BillingObservation } from "./billing-state";
 import {
   LIVE_VERIFY_PRICE_ID,
@@ -125,13 +127,16 @@ export async function validateLiveLaunchCatalog(stripe: Pick<Stripe, "prices">) 
   return true;
 }
 
+/** Plan checkouts return to where the customer started, inside the signed-in app. */
+const planReturnPath = (value?: string | null) => customerReturnPath(value, "/data/billing");
+
 async function createCheckout(input: {
-  accountId: string; origin: string; product: "verify" | "api" | "intelligence" | "leads" | "credits";
+  accountId: string; origin: string; product: "verify" | "api" | "intelligence" | "leads" | "credits" | "plan";
   plan: string; amountCents: number; credits: number; name: string; returnTo?: string;
 }, client?: Stripe) {
   const status = billingStatus();
   if (!status.configured) return fail(status.blocked ?? "stripe_unconfigured", status.notice);
-  if (status.mode === "live" && !input.plan.startsWith("launch")) return fail("live_checkout_disabled", LIVE_BLOCKED_NOTICE);
+  if (status.mode === "live" && !input.plan.startsWith("launch") && !input.plan.startsWith("plan_")) return fail("live_checkout_disabled", LIVE_BLOCKED_NOTICE);
   if (status.mode === "unset") return fail("stripe_unconfigured");
   if (status.mode === "live" && !webhookSecretForMode("live")) return fail("webhook_unconfigured");
   if (!await getStore().getAccount(input.accountId)) return fail("account_missing");
@@ -147,7 +152,20 @@ async function createCheckout(input: {
   if (customer.deleted || customer.livemode !== (mode === "live") || customer.metadata.noro_account_id !== input.accountId) return fail("customer_binding_invalid");
   let priceId: string | undefined;
   let productId: string | undefined;
-  if (mode === "live" && input.product !== "credits") {
+  if (input.product === "plan") {
+    // Live plans need operator-created Stripe prices; test mode falls back to inline test prices.
+    const planId = planIdFromContract(input.plan);
+    const configured = planId ? planPriceId(planId) : null;
+    if (!planId || (mode === "live" && !configured)) return fail("plan_price_unconfigured");
+    if (configured) {
+      const price = await stripe.prices.retrieve(configured);
+      if (price.livemode !== (mode === "live") || !price.active || price.currency !== "usd" || price.unit_amount !== input.amountCents ||
+          price.type !== "recurring" || price.recurring?.interval !== "month" || price.recurring.interval_count !== 1 ||
+          price.recurring.usage_type !== "licensed") return fail("price_mapping_invalid");
+      priceId = price.id;
+      productId = ref(price.product);
+    }
+  } else if (mode === "live" && input.product !== "credits") {
     // Validate all four mappings before creating any live checkout.
     if (!await validateLiveLaunchCatalog(stripe)) return fail("price_mapping_invalid");
     ({ priceId, productId } = LIVE_LAUNCH_CATALOG[input.product]);
@@ -162,10 +180,12 @@ async function createCheckout(input: {
         price.recurring?.interval !== "month" || price.recurring.interval_count !== 1) return fail("price_mapping_invalid");
   }
   const trial = input.plan === "launch_trial";
-  const launch = trial || input.plan === "launch_paid";
+  const plan = input.product === "plan";
+  const launch = trial || input.plan === "launch_paid" || plan;
+  const returnPath = (value?: string | null) => plan ? planReturnPath(value) : productReturnPath(input.product as LaunchProduct, value);
   const contractInput = { accountId: input.accountId, mode, product: input.product,
     plan: input.plan, amountCents: input.amountCents, credits: input.credits, priceId, productId,
-    checkoutReturnTo: launch ? productReturnPath(input.product as LaunchProduct, input.returnTo) : undefined };
+    checkoutReturnTo: launch ? returnPath(input.returnTo) : undefined };
   let contract = await createBillingContract(contractInput, launch);
   // Stripe may prune idempotency keys after 24h. An old uncertain, unbound request
   // must be reconciled, never replayed as an accidentally second subscription.
@@ -179,8 +199,8 @@ async function createCheckout(input: {
     }
     if (previous.status === "complete") {
       const result = await reconcileStripeEvent({ id: `confirm:${previous.id}`, type: "checkout.session.completed", created: Math.floor(Date.now()/1000), livemode: previous.livemode, data: { object: previous } } as unknown as Stripe.Event, stripe, input.accountId);
-      if (!result.ok || !await activeLaunchContract(input.accountId, input.product)) return fail("subscription_confirmation_pending");
-      return { ok: true as const, url: `${publicSiteOrigin(input.origin)}${productReturnPath(input.product as LaunchProduct, input.returnTo)}`, mode, alreadyEntitled: true };
+      if (!result.ok || !await (plan ? activePlanContract(input.accountId) : activeLaunchContract(input.accountId, input.product))) return fail("subscription_confirmation_pending");
+      return { ok: true as const, url: `${publicSiteOrigin(input.origin)}${returnPath(input.returnTo)}`, mode, alreadyEntitled: true };
     }
     if (previous.status !== "expired" || previous.subscription || ref(previous.customer) !== customerId) return fail("checkout_recovery_unavailable");
     await retireExpiredCheckout(contract.id, input.accountId, previous.id);
@@ -188,7 +208,8 @@ async function createCheckout(input: {
   }
   const metadata = { noro_contract_id: contract.id, noro_account_id: input.accountId, noro_product: input.product };
   const origin = publicSiteOrigin(input.origin);
-  const returnQuery = launch ? `&product=${input.product}&returnTo=${encodeURIComponent(contract.checkoutReturnTo ?? LAUNCH_OFFERS[input.product as LaunchProduct].href)}` : "";
+  const returnQuery = plan ? `&plan=${planIdFromContract(input.plan)}&returnTo=${encodeURIComponent(contract.checkoutReturnTo ?? "/data/billing")}`
+    : launch ? `&product=${input.product}&returnTo=${encodeURIComponent(contract.checkoutReturnTo ?? LAUNCH_OFFERS[input.product as LaunchProduct].href)}` : "";
   const landing = "/data/billing";
   const subscription = input.product !== "credits";
   const session = await stripe.checkout.sessions.create({
@@ -203,7 +224,7 @@ async function createCheckout(input: {
         trial_period_days: 2,
         trial_settings: { end_behavior: { missing_payment_method: "cancel" as const } },
       } : {}) },
-      custom_text: { submit: { message: trial ? `$0 today. 2-day free trial, then $${input.amountCents / 100} every month automatically unless you cancel before the trial ends. Manage or cancel in SelfRelay Billing.` : `$${input.amountCents / 100} every month.` } },
+      custom_text: { submit: { message: trial ? `$0 today. 2-day free trial, then $${input.amountCents / 100} every month automatically unless you cancel before the trial ends. Manage or cancel in SelfRelay Billing.` : plan ? `$${input.amountCents / 100} every month, starting today. Cancel any time in SelfRelay Billing.` : `$${input.amountCents / 100} every month.` } },
     } : { payment_intent_data: { metadata } }),
     success_url: `${origin}${landing}?billing=success&session_id={CHECKOUT_SESSION_ID}${returnQuery}`,
     cancel_url: `${origin}${landing}?billing=cancel${returnQuery}`,
@@ -227,6 +248,48 @@ export async function createLaunchCheckout(opts: { accountId: string; origin: st
   const plan = trialUsed ? "launch_paid" : "launch_trial";
   const offer = LAUNCH_OFFERS[opts.product];
   return createCheckout({ ...opts, plan, amountCents: offer.monthlyUsd * 100, credits: 0, name: offer.name }, client);
+}
+
+/** Subscribe to Starter, Growth or Business. One paid plan per account; Free needs no checkout. */
+export async function createPlanCheckout(opts: { accountId: string; origin: string; planId: PaidPlanId; returnTo?: string }, client?: Stripe) {
+  const plan = PLANS[opts.planId];
+  const contractPlan = planContractId(opts.planId);
+  const active = await activePlanContract(opts.accountId);
+  if (active) {
+    if (active.plan === contractPlan) return { ok: true as const, url: `${publicSiteOrigin(opts.origin)}${planReturnPath(opts.returnTo)}`, alreadyEntitled: true };
+    return fail("plan_change_requires_cancel");
+  }
+  // A customer may open Starter, go back and pick Growth: retire the abandoned Checkout for the other plan.
+  const pending = (await launchContracts(opts.accountId)).filter(c => c.product === "plan" && !c.terminal && !c.subscriptionId).sort((a, b) => b.createdAt - a.createdAt)[0];
+  if (pending && pending.plan !== contractPlan && pending.sessionId && billingStatus().configured) {
+    const stripe = client ?? await stripeClient();
+    let session = await stripe.checkout.sessions.retrieve(pending.sessionId);
+    if (session.status === "open") session = await stripe.checkout.sessions.expire(session.id);
+    if (session.status !== "expired" || session.subscription) return fail("checkout_recovery_unavailable");
+    await retireExpiredCheckout(pending.id, opts.accountId, session.id);
+  }
+  return createCheckout({ accountId: opts.accountId, origin: opts.origin, returnTo: opts.returnTo, product: "plan", plan: contractPlan, amountCents: plan.monthlyUsd * 100, credits: 0, name: `SelfRelay ${plan.name}` }, client);
+}
+
+/** What the Billing page shows about the account-wide plan. Free unless a paid plan is current. */
+export async function planBillingSnapshot(accountId: string) {
+  const contracts = await launchContracts(accountId);
+  const latest = contracts.filter(c => c.product === "plan" && c.subscriptionId).sort((a, b) => b.createdAt - a.createdAt)[0];
+  const active = await activePlanContract(accountId);
+  const current = active ?? latest;
+  const id = active ? planIdFromContract(active.plan) ?? "free" : "free";
+  const status = active ? (active.cancelAtPeriodEnd ? "CANCELING" : "ACTIVE") : latest && !latest.terminal && latest.suspended ? "PAST_DUE" : "FREE";
+  return {
+    id,
+    name: PLANS[id].name,
+    status,
+    lastPaidPlan: current ? planIdFromContract(current.plan) : null,
+    periodEnd: active ? new Date(active.periodEnd * 1000).toISOString() : null,
+    nextCharge: active && !active.cancelAtPeriodEnd ? new Date(active.periodEnd * 1000).toISOString() : null,
+    canManage: Boolean(current?.customerId && !current.terminal),
+    /** Paid plans can be bought here: Stripe is configured and, in live mode, every plan has its price. */
+    checkoutReady: billingStatus().configured && (stripeMode() === "test" || PAID_PLAN_IDS.every((plan) => Boolean(planPriceId(plan)))),
+  };
 }
 
 export async function createVerifyCheckout(opts: { accountId: string; origin: string }) {

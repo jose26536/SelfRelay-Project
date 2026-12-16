@@ -3,6 +3,9 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { loadSessionSnapshot } from "@/lib/noro-data/session-bootstrap";
 import type { IntelligencePlanId, NoroProductId } from "@/lib/noro-data/types";
+import type { PlanId } from "@/lib/noro-data/plans";
+
+export type LaunchUsage = { used: number; limit: number; remaining: number; period: string; unit: string; plan?: PlanId | "legacy"; resetsAt?: string | null };
 
 export type ConsoleSnap = {
   account: {
@@ -16,7 +19,8 @@ export type ConsoleSnap = {
     intelligencePlan?: IntelligencePlanId;
   };
   subscriptions?: Record<NoroProductId | "verify", { status: string; trialEnds: string | null; nextCharge: string | null; price: number; used: number; limit: number; remaining: number; canManage: boolean; trialUsed: boolean; period: string }>;
-  launchUsage?: Record<NoroProductId, { used: number; limit: number; remaining: number; period: string; unit: string }>;
+  launchUsage?: Partial<Record<NoroProductId | "verify", LaunchUsage>>;
+  plan?: { id: PlanId; name: string; status: "FREE" | "ACTIVE" | "CANCELING" | "PAST_DUE"; lastPaidPlan: PlanId | null; periodEnd: string | null; nextCharge: string | null; canManage: boolean; checkoutReady: boolean };
   keys: Array<{
     id: string;
     name: string;

@@ -5,7 +5,7 @@ import { Suspense } from "react";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "SelfRelay Intelligence",
-  description: "Ask a company question. Get the answer with the evidence attached. Card-required 2-day trial: 5 Ask queries, $0 today, then $39/month automatically unless canceled.",
+  description: "Ask a company question. Get the answer with the evidence attached. Free plan: 5 asks a month, no card needed.",
   alternates: { canonical: "https://selfrelay.com/data/intelligence" },
 };
 

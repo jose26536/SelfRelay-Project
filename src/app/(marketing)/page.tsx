@@ -3,10 +3,11 @@ import { ArrowRight, ArrowUpRight, Check, ScanSearch } from "lucide-react";
 import { SiteHeader } from "@/components/n0ro/SiteHeader";
 import { SiteFooter } from "@/components/n0ro/SiteFooter";
 import { LogoStage3D } from "@/components/n0ro/LogoStage3D";
-import { ProductIcon, StatusBadge } from "@/components/n0ro/brand";
+import { StatusBadge } from "@/components/n0ro/brand";
 import { PRODUCT_NAV } from "@/lib/noro-data/product-nav";
-import { LAUNCH_OFFERS } from "@/lib/noro-data/launch-offers";
+import { PLANS } from "@/lib/noro-data/plans";
 import { NORO_TRIAL } from "@/lib/noro-data/commercial-catalog";
+import { PlanGrid } from "@/components/noro-data/PlanGrid";
 import exampleProfileJson from "@/lib/noro-data/verify/example-profile.json";
 import type { VerifiedProfile } from "@/lib/noro-data/verify/types";
 import { ProductShowcase } from "./_landing/product-showcase";
@@ -30,13 +31,6 @@ const USE_CASES = [
   { product: "commerce" as const, who: "Brands & e-commerce operators", job: "Watch competitor catalogs and prices, and see when something actually changed, with evidence." },
   { product: "verify" as const, who: "Compliance, diligence & KYB-adjacent teams", job: "Confirm a counterparty’s legal identity against official registries before you sign." },
   { product: "intelligence" as const, who: "Investors, analysts & strategy", job: "Research companies and follow their signals without losing track of where each claim came from." },
-];
-
-const PLANS = [
-  { key: "leads" as const, price: LAUNCH_OFFERS.leads.monthlyUsd, allowance: `${LAUNCH_OFFERS.leads.limit} qualified companies / month`, trial: `${LAUNCH_OFFERS.leads.free} qualified companies during trial`, href: "/data/billing?product=leads#leads" },
-  { key: "commerce" as const, price: null, allowance: "Store monitoring, product database & signals", trial: "Available with a SelfRelay account", href: "/commerce" },
-  { key: "verify" as const, price: LAUNCH_OFFERS.verify.monthlyUsd, allowance: `${LAUNCH_OFFERS.verify.limit} registry checks / month`, trial: `${LAUNCH_OFFERS.verify.free} checks during trial`, href: "/data/billing?product=verify#verify" },
-  { key: "intelligence" as const, price: LAUNCH_OFFERS.intelligence.monthlyUsd, allowance: `${LAUNCH_OFFERS.intelligence.limit} research asks / month`, trial: `${LAUNCH_OFFERS.intelligence.free} asks during trial`, href: "/data/billing?product=intelligence#intelligence" },
 ];
 
 export default function MarketingPage() {
@@ -68,7 +62,7 @@ export default function MarketingPage() {
               </div>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a href="#pricing" className="n-btn n-btn--primary n-btn--lg">
-                  Start free trial <ArrowRight className="h-4 w-4" />
+                  Start free <ArrowRight className="h-4 w-4" />
                 </a>
                 <a href="#products" className="n-btn n-btn--ghost n-btn--lg">
                   Explore the products
@@ -264,7 +258,7 @@ export default function MarketingPage() {
                   Read the docs
                 </Link>
               </div>
-              <p className="n-mono mt-6 text-[12px] text-[var(--fg-4)]">API plan ${LAUNCH_OFFERS.api.monthlyUsd}/month · {LAUNCH_OFFERS.api.limit.toLocaleString("en-US")} requests · 2-day trial</p>
+              <p className="n-mono mt-6 text-[12px] text-[var(--fg-4)]">API included from Growth · ${PLANS.growth.monthlyUsd}/month · {PLANS.growth.checks.toLocaleString("en-US")} checks</p>
             </div>
             <div className="n-frame overflow-hidden">
               <div className="flex items-center gap-2 border-b border-[var(--line-1)] px-4 py-3">
@@ -286,63 +280,19 @@ export default function MarketingPage() {
         {/* ---------------- PRICING ---------------- */}
         <section id="pricing" className="scroll-mt-20 border-t border-[var(--line-1)] py-24 sm:py-32">
           <div className="n-container">
-            <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
-              <div className="max-w-xl">
-                <p className="n-eyebrow">Pricing</p>
-                <h2 className="n-h1 mt-4 [text-wrap:balance]">Pay for the product you use.</h2>
-                <p className="n-lede mt-5">Each product is its own monthly subscription in USD, with its own 2-day free trial. Start with one and add another later.</p>
-              </div>
-              {/* The trial terms, stated once, plainly. */}
-              <div className="n-frame p-5 sm:p-6">
-                <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-[14px] sm:grid-cols-4">
-                  <div><dt className="n-mono text-[12px] uppercase tracking-[0.06em] text-[var(--fg-3)]">Today</dt><dd className="mt-1 font-semibold tabular-nums">$0</dd></div>
-                  <div><dt className="n-mono text-[12px] uppercase tracking-[0.06em] text-[var(--fg-3)]">Free trial</dt><dd className="mt-1 font-semibold">2 days</dd></div>
-                  <div><dt className="n-mono text-[12px] uppercase tracking-[0.06em] text-[var(--fg-3)]">Card</dt><dd className="mt-1 font-semibold">Required</dd></div>
-                  <div><dt className="n-mono text-[12px] uppercase tracking-[0.06em] text-[var(--fg-3)]">Then</dt><dd className="mt-1 font-semibold">Monthly price below</dd></div>
-                </dl>
-                <p className="mt-4 border-t border-[var(--line-1)] pt-4 text-[13px] leading-relaxed text-[var(--fg-2)]">
-                  Billing starts automatically when the trial ends. Cancel in Manage billing before then and you are not charged.
-                </p>
-                <Link href="/auth?next=%2Fdata%2Fbilling" className="n-btn n-btn--primary mt-5 w-full sm:w-auto">
-                  Create your account <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
+            <div className="max-w-2xl">
+              <p className="n-eyebrow">Pricing</p>
+              <h2 className="n-h1 mt-4 [text-wrap:balance]">Start free. Pay as you grow.</h2>
+              <p className="n-lede mt-5">
+                Every account starts on the Free plan with {PLANS.free.checks} company checks a month. No card needed. One plan covers every
+                product, and checks work in the app or through the API.
+              </p>
             </div>
-
-            <ul className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              {PLANS.map((plan) => {
-                const p = PRODUCT_NAV.find((x) => x.key === plan.key)!;
-                return (
-                  <li key={plan.key} className="n-card flex flex-col p-6">
-                    <div className="flex items-center gap-3">
-                      <ProductIcon product={plan.key} />
-                      <h3 className="text-[16px] font-semibold">{p.label}</h3>
-                    </div>
-                    <p className="mt-3 min-h-[40px] text-[13px] leading-snug text-[var(--fg-3)]">{p.description}</p>
-                    <div className="mt-6 flex items-baseline gap-1.5">
-                      {plan.price != null ? (
-                        <>
-                          <span className="text-[48px] font-semibold tabular-nums tracking-[-0.04em]">${plan.price}</span>
-                          <span className="text-[13px] text-[var(--fg-3)]">/ month after trial</span>
-                        </>
-                      ) : (
-                        <span className="text-[24px] font-semibold leading-[60px] tracking-[-0.02em]">Included</span>
-                      )}
-                    </div>
-                    <ul className="mt-4 flex-1 space-y-2 border-t border-[var(--line-1)] pt-4 text-[13px] text-[var(--fg-2)]">
-                      <li className="flex gap-2"><Check className="mt-0.5 h-3.5 w-3.5 flex-none text-[var(--fg-3)]" aria-hidden /> {plan.allowance}</li>
-                      <li className="flex gap-2"><Check className="mt-0.5 h-3.5 w-3.5 flex-none text-[var(--fg-3)]" aria-hidden /> {plan.trial}</li>
-                      <li className="flex gap-2"><Check className="mt-0.5 h-3.5 w-3.5 flex-none text-[var(--fg-3)]" aria-hidden /> Source &amp; date on every result</li>
-                    </ul>
-                    <Link href={plan.href} className="n-btn n-btn--secondary mt-6 w-full">
-                      {plan.price != null ? `Start ${p.label} trial` : "Open Commerce"}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="mt-14">
+              <PlanGrid />
+            </div>
             <p className="mt-6 text-[13px] text-[var(--fg-3)]">
-              Each product is billed separately after its own trial. Commerce is included with any SelfRelay account.{" "}
+              Prices in USD, billed monthly. Cancel any time in Manage billing. Commerce is included with every plan.{" "}
               <Link href="/data/billing" className="n-link">Manage billing</Link>
             </p>
           </div>
@@ -363,7 +313,7 @@ export default function MarketingPage() {
             </div>
             <div>
               <div className="flex flex-wrap gap-3">
-                <a href="#pricing" className="n-btn n-btn--light n-btn--lg">Start free trial</a>
+                <a href="#pricing" className="n-btn n-btn--light n-btn--lg">Start free</a>
                 <Link href="/verify" className="n-btn n-btn--secondary n-btn--lg">
                   <ScanSearch className="h-4 w-4" /> Verify a company
                 </Link>

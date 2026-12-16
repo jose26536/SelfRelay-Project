@@ -4,7 +4,7 @@ import { Suspense } from "react";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "SelfRelay Leads",
-  description: "Find companies that match your ICP and see exactly why they qualify. Card-required 2-day trial: 10 qualified companies, $0 today, then $39/month automatically unless canceled.",
+  description: "Find companies that match your ICP and see exactly why they qualify. Free plan: 10 qualified companies a month, no card needed.",
   alternates: { canonical: "https://selfrelay.com/data/leads" },
 };
 

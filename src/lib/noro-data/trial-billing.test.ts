@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
+import { planAllowance } from "./plans";
 import { test } from "node:test";
 import Stripe from "stripe";
 import { createLaunchCheckout, reconcileStripeEvent } from "./billing";
 import { bindBillingCustomer, bindCheckout, createBillingContract, getBillingContract, resetBillingMemory } from "./billing-repository";
 import { getStore, resetStore } from "./store";
-import { consumeLaunchQuota, launchQuotaContext, launchUsage } from "./launch-quota";
+import { consumeLaunchQuota, launchUsage } from "./launch-quota";
 import { LAUNCH_OFFERS } from "./launch-offers";
 import { LIVE_LAUNCH_CATALOG, type LaunchProduct } from "./launch-catalog";
 const products = Object.keys(LAUNCH_OFFERS) as LaunchProduct[];
@@ -32,20 +33,22 @@ test("all four card trials isolate allowances, never create revenue, and convert
   process.env.STRIPE_SECRET_KEY="sk_test_local_fixture"; resetStore();resetBillingMemory();
   for (const product of products) {
     const f=await fixture(product);
-    for(const other of products) assert.equal((await launchUsage(f.store,f.account.id,other)).limit,0);
+    // Before a verified trial every product is on the Free plan, never the trial allowance.
+    for(const other of products) assert.equal((await launchUsage(f.store,f.account.id,other)).period,"free");
     f.pm.type="us_bank_account"; assert.equal((await f.send()).ok,false);
-    assert.equal((await launchUsage(f.store,f.account.id,product)).limit,0);
+    assert.equal((await launchUsage(f.store,f.account.id,product)).period,"free");
     f.pm.type="card"; f.pm.customer="cus_wrong"; assert.equal((await f.send()).ok,false); f.pm.customer=f.session.customer;
     assert.equal((await f.send()).ok,true);
     assert.equal((await f.store.listPayments()).filter(p=>p.accountId===f.account.id).length,0);
-    for(const other of products) assert.equal((await launchUsage(f.store,f.account.id,other)).limit,other===product?LAUNCH_OFFERS[product].free:0);
+    for(const other of products) assert.equal((await launchUsage(f.store,f.account.id,other)).limit,other===product?LAUNCH_OFFERS[product].free:planAllowance("free",other));
     const attempts=await Promise.all(Array.from({length:LAUNCH_OFFERS[product].free+2},()=>consumeLaunchQuota(f.store,f.account.id,product)));
     assert.equal(attempts.filter(Boolean).length,LAUNCH_OFFERS[product].free);
     await f.send(); await f.send("invoice.paid");
     assert.equal((await launchUsage(f.store,f.account.id,product)).remaining,0);
     f.subscription.status="active";
     await f.send("customer.subscription.updated");
-    assert.equal((await launchUsage(f.store,f.account.id,product)).limit,0);
+    // Active status without a paid invoice is not paid access: the account is on Free.
+    assert.equal((await launchUsage(f.store,f.account.id,product)).period,"free");
     f.invoice.amount_paid=f.c.amountCents;
     f.subscription.items.data[0].current_period_start=f.subscription.trial_end;
     f.subscription.items.data[0].current_period_end=f.subscription.trial_end+2592000;
@@ -57,11 +60,11 @@ test("all four card trials isolate allowances, never create revenue, and convert
     assert.equal((await f.store.listPayments()).filter(p=>p.accountId===f.account.id).length,1);
     assert.ok((await getBillingContract(f.c.id))?.convertedAt);
     f.subscription.status="past_due"; await f.send("invoice.payment_failed");
-    assert.equal((await launchUsage(f.store,f.account.id,product)).limit,0);
+    assert.equal((await launchUsage(f.store,f.account.id,product)).period,"free");
     f.subscription.status="active"; await f.send("invoice.paid");
     assert.equal((await launchUsage(f.store,f.account.id,product)).used,1);
     f.subscription.status="canceled";await f.send("customer.subscription.deleted");
-    for(const other of products) assert.equal((await launchUsage(f.store,f.account.id,other)).limit,0);
+    for(const other of products) assert.equal((await launchUsage(f.store,f.account.id,other)).plan,"free");
   }
 });
 
@@ -72,7 +75,8 @@ test("canceling a trial records cancellation and never grants a second trial or 
   assert.ok((await getBillingContract(f.c.id))?.trialCanceledAt);
   assert.equal((await launchUsage(f.store,f.account.id,"leads")).remaining,7);
   f.subscription.status="canceled";await f.send("customer.subscription.deleted");
-  assert.equal((await launchUsage(f.store,f.account.id,"leads")).limit,0);
+  assert.equal((await launchUsage(f.store,f.account.id,"leads")).period,"free");
+  assert.equal((await launchUsage(f.store,f.account.id,"leads")).limit,planAllowance("free","leads"));
   await assert.rejects(createBillingContract({accountId:f.account.id,mode:"test",product:"leads",plan:"launch_trial",amountCents:3900,credits:0}),/trial_already_used/);
   assert.equal((await f.store.listPayments()).length,0);
 });
@@ -91,12 +95,15 @@ test("live checkout requires a card, two-day Stripe trial, exact product price a
   }
 });
 
-test("expired trials lock access even before webhook delivery", async (t) => {
+test("expired trials end the trial allowance even before webhook delivery", async (t) => {
   resetStore();resetBillingMemory();process.env.STRIPE_SECRET_KEY="sk_test_local_fixture";
   const f=await fixture("verify");await f.send();
-  t.mock.method(Date,"now",()=> (f.subscription.trial_end+1)*1000);
-  assert.equal((await launchUsage(f.store,f.account.id,"verify")).limit,0);
+  for (let i = 0; i < LAUNCH_OFFERS.verify.free; i++) assert.equal(await consumeLaunchQuota(f.store,f.account.id,"verify"),true);
   assert.equal(await consumeLaunchQuota(f.store,f.account.id,"verify"),false);
+  t.mock.method(Date,"now",()=> (f.subscription.trial_end+1)*1000);
+  // The account falls back to a fresh Free allowance; the spent trial bucket is not reused.
+  const usage = await launchUsage(f.store,f.account.id,"verify");
+  assert.equal(usage.period,"free"); assert.equal(usage.limit,planAllowance("free","verify")); assert.equal(usage.used,0);
 });
 
 test("trial lifecycle cannot revive a converted or canceled product", async () => {

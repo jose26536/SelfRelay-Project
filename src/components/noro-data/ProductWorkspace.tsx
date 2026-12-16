@@ -5,11 +5,11 @@ import { OutreachPanel } from "./OutreachPanel";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, useRef } from "react";
-import { isLaunchProduct } from "@/lib/noro-data/launch-catalog";
-import { productReturnPath } from "@/lib/noro-data/trial-onboarding";
 import type { NoroProductId } from "@/lib/noro-data/types";
 import { PRODUCT_ROUTE_MAP } from "@/lib/noro-data/architecture";
 import { LAUNCH_OFFERS } from "@/lib/noro-data/launch-offers";
+import { isPaidPlanId, PLANS, type PaidPlanId, type PlanId } from "@/lib/noro-data/plans";
+import { PlanGrid } from "./PlanGrid";
 
 import { aiAssistedSequenceDraft, PIPELINE_COLUMNS, type CampaignRecord, type SequenceStep } from "@/lib/noro-data/gtm";
 import { publicLiveEndpoints } from "@/lib/noro-data/catalog";
@@ -19,7 +19,7 @@ import { NoroAi, type AiResult } from "./NoroAi";
 import { IcpBuilder } from "./IcpBuilder";
 import { CompanyProfile, type CompanyDetail } from "./CompanyProfile";
 import { PlaygroundPanel } from "./PlaygroundPanel";
-import { useNoroSession } from "./session";
+import { useNoroSession, type LaunchUsage } from "./session";
 import { DataPanel, EmptyState } from "./ds";
 import { OperatingBrief } from "./OperatingBrief";
 import { LaunchOffer } from "./LaunchOffer";
@@ -250,8 +250,8 @@ function WorkspaceInner({ product }: { product: NoroProductId }) {
           {error.code === "plan_limit" ? (
             <>
               {" "}
-              <Link className="n-link font-medium" href={`/data/billing?product=${product}#${product}`}>
-                Start the trial or manage billing
+              <Link className="n-link font-medium" href="/data/billing#plans">
+                See plans and upgrade
               </Link>
             </>
           ) : null}
@@ -451,18 +451,20 @@ function WorkspaceInner({ product }: { product: NoroProductId }) {
   );
 }
 
-function UsageStrip({ usage }: { usage: { used: number; limit: number; remaining: number; period: string; unit: string } }) {
+function UsageStrip({ usage }: { usage: LaunchUsage }) {
   const pct = usage.limit > 0 ? Math.min(100, (usage.used / usage.limit) * 100) : 0;
   return (
     <div className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-[var(--line-1)] bg-[var(--ink-2)] px-4 py-3">
       <span className="n-mono text-[12px] uppercase tracking-[0.12em] text-[var(--fg-3)]">
-        {usage.period === "month" ? "Billing month" : usage.period === "trial" ? "Trial" : "Locked"} · {usage.unit}
+        {usage.period === "month" ? "Billing month" : usage.period === "trial" ? "Trial" : usage.period === "free" ? "Free plan" : "Locked"} · {usage.unit}
       </span>
       <span className="n-meter w-40 flex-none"><span style={{ width: `${pct}%` }} /></span>
       <span className="n-mono text-[12px] tabular-nums text-[var(--fg-2)]">
         {usage.used.toLocaleString("en-US")} used / {usage.limit.toLocaleString("en-US")} · {usage.remaining.toLocaleString("en-US")} remaining
       </span>
-      <span className="text-[12px] text-[var(--fg-4)]">{usage.period === "month" ? "Paid billing period" : "Card-required trial"}</span>
+      <span className="text-[12px] text-[var(--fg-4)]">
+        {usage.period === "free" ? <>Resets monthly · <Link href="/data/billing#plans" className="n-link">Upgrade</Link></> : usage.period === "month" ? "Paid billing period" : "Earlier trial"}
+      </span>
     </div>
   );
 }
@@ -1146,13 +1148,24 @@ function IntelResource({ tab }: { tab: string }) {
 
 export function BillingBoard() {
   const { snap, refresh } = useNoroSession();
-  // One primary action: the product the visitor came to start (?product=), else their preferred product.
-  const requested = useSearchParams().get("product");
-  const focus = requested && isLaunchProduct(requested) ? requested : snap?.account.preferredProduct ?? null;
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const activationStarted = useRef(false);
-  const enabled = snap?.billing?.mode === "live" && snap.billing.configured;
+  const plan = snap?.plan;
+  const enabled = Boolean(plan?.checkoutReady);
+  async function send(path: "checkout" | "portal", body: Record<string, unknown> = {}) {
+    setBusy(true); setMessage("");
+    try {
+      const response = await fetch(`/api/noro-data/billing/${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const result = await response.json();
+      if (response.ok && result.url) window.location.assign(result.url);
+      else setMessage(billingRecoveryCopy(result.code ?? null));
+    } catch { setMessage("Billing is temporarily unavailable. Please try again shortly."); }
+    finally { setBusy(false); }
+  }
+  function checkout(planId: PaidPlanId) {
+    return send("checkout", { planId, returnTo: new URLSearchParams(window.location.search).get("returnTo") });
+  }
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const sessionId = params.get("session_id");
@@ -1162,91 +1175,112 @@ export function BillingBoard() {
       const data = await response.json();
       if (!response.ok || !data.ok) throw new Error("pending");
       const updated = await refresh();
-      const product = params.get("product");
-      if (alive && product && isLaunchProduct(product) && params.has("returnTo") && updated?.subscriptions?.[product] &&
-          ["TRIAL", "ACTIVE"].includes(updated.subscriptions[product].status) && updated.subscriptions[product].limit > 0) {
-        window.location.assign(productReturnPath(product, params.get("returnTo"))); return;
+      const returnTo = params.get("returnTo");
+      // A plan bought from inside a product goes back there once Stripe has confirmed it.
+      if (alive && params.has("plan") && returnTo && updated?.plan?.status === "ACTIVE") {
+        const target = new URL(returnTo, window.location.origin);
+        if (target.origin === window.location.origin && target.pathname !== "/data/billing") { window.location.assign(`${target.pathname}${target.search}${target.hash}`); return; }
       }
-      if (alive) setMessage("Subscription updated. Your allowance and billing dates are shown below.");
+      if (alive) setMessage("Subscription updated. Your plan, allowance and billing dates are shown below.");
     }).catch(() => { if (alive) setMessage("Subscription confirmation is pending. Refresh this page shortly; do not start another checkout."); });
     return () => { alive = false; };
   }, [refresh]);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const product = params.get("product");
-    if (!enabled || activationStarted.current || params.get("activate") !== "1" || !product || !isLaunchProduct(product)) return;
+    const chosen = params.get("plan");
+    if (!enabled || activationStarted.current || params.get("activate") !== "1" || !isPaidPlanId(chosen)) return;
     activationStarted.current = true;
     // Remove one-shot activation before leaving: cancel/back never loops into Checkout.
     params.delete("activate");
     window.history.replaceState(null, "", `${window.location.pathname}?${params}${window.location.hash}`);
-    void billingAction(product);
+    void checkout(chosen);
+    // One-shot on first readiness; checkout reads the URL, not React state.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled]);
-  async function billingAction(product?: string) {
-    setBusy(true); setMessage("");
-    try {
-      const response = await fetch(`/api/noro-data/billing/${product ? "checkout" : "portal"}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ product, returnTo: new URLSearchParams(window.location.search).get("returnTo") }) });
-      const result = await response.json();
-      if (response.ok && result.url) window.location.assign(result.url);
-      else setMessage(billingRecoveryCopy(result.code ?? null));
-    } catch { setMessage("Billing is temporarily unavailable. Please try again shortly."); }
-    finally { setBusy(false); }
-  }
   const date = (value: string | null | undefined) => (value ? new Date(value).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : "—");
+  const current: PlanId = plan?.id ?? "free";
+  const meters = [
+    { key: "verify" as const, label: "Company checks", hint: PLANS[current].api ? "Verify and the API" : "Verify" },
+    { key: "intelligence" as const, label: "Intelligence asks", hint: "Ask with evidence" },
+    { key: "leads" as const, label: "Qualified leads", hint: "Leads" },
+  ];
+  const legacy = Object.entries(LAUNCH_OFFERS).filter(([product]) => {
+    const status = snap?.subscriptions?.[product as NoroProductId]?.status;
+    return status && status !== "NOT_STARTED";
+  });
+  const statusLabel = { FREE: "free", ACTIVE: "active", CANCELING: "ends at period end", PAST_DUE: "payment due" }[plan?.status ?? "FREE"];
+  const paid = current !== "free";
   return (
-    <section>
-      <p className="n-small max-w-3xl">
-        Card required. $0 today for a 2-day free trial, then the selected monthly price is charged automatically every month unless you cancel before the trial ends. Each subscription includes only its own product. Your first charge date appears after Stripe creates the trial.
-      </p>
-      {snap?.billing?.notice ? <p className="n-notice mt-4">{snap.billing.notice}</p> : null}
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
-        {Object.entries(LAUNCH_OFFERS).map(([product, offer]) => {
-          const state = snap?.subscriptions?.[product as NoroProductId];
-          const trialUsed = Boolean(state?.trialUsed);
-          const status = state?.status ?? "NOT_STARTED";
-          const live = ["TRIAL", "ACTIVE"].includes(String(status).toUpperCase());
-          const pct = state && state.limit > 0 ? Math.min(100, (state.used / state.limit) * 100) : 0;
-          const nav = PRODUCT_NAV.find((p) => p.key === product);
-          const subscribeLabel = trialUsed ? `Subscribe — $${offer.monthlyUsd}/month, charged today` : "Start free trial — $0 today";
-          return (
-            <article key={product} id={product} className="n-card flex scroll-mt-24 flex-col p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  {nav ? <ProductIcon product={nav.key} size="lg" /> : <span className="n-product-icon n-product-icon--lg" style={{ ["--accent" as string]: "#2563eb" }}><CodeXml strokeWidth={1.8} /></span>}
-                  <div>
-                    <h3 className="text-[16px] font-semibold">{brandCopy(offer.name)}</h3>
-                    <p className="text-[13px] text-[var(--fg-3)]">${offer.monthlyUsd}/month after trial · $0 today</p>
-                  </div>
-                </div>
-                <span className={`n-status ${live ? "n-status--official" : "n-status--missing"}`}>{String(status).replaceAll("_", " ").toLowerCase()}</span>
-              </div>
-              <div className="mt-5">
-                <div className="flex justify-between text-[12px] text-[var(--fg-3)]">
-                  <span>{offer.unit}</span>
-                  <span className="n-mono tabular-nums">{state?.used ?? 0} / {state?.limit ?? 0}</span>
+    <section className="space-y-8">
+      {snap?.billing?.notice && snap.billing.mode !== "live" ? <p className="n-notice">{snap.billing.notice}</p> : null}
+      <article className="n-card p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p className="n-eyebrow">Your plan</p>
+            <h2 className="mt-2 text-[24px] font-semibold tracking-[-0.02em]">{PLANS[current].name} <span className="text-[16px] font-normal text-[var(--fg-3)]">· ${PLANS[current].monthlyUsd}/month</span></h2>
+          </div>
+          <span className={`n-status ${paid && plan?.status === "ACTIVE" ? "n-status--official" : "n-status--missing"}`}>{statusLabel}</span>
+        </div>
+        <div className="mt-6 grid gap-5 sm:grid-cols-3">
+          {meters.map((m) => {
+            const u = snap?.launchUsage?.[m.key];
+            const pct = u && u.limit > 0 ? Math.min(100, (u.used / u.limit) * 100) : 0;
+            return (
+              <div key={m.key}>
+                <div className="flex justify-between gap-2 text-[12px] text-[var(--fg-3)]">
+                  <span>{m.label} <span className="text-[var(--fg-4)]">· {m.hint}</span></span>
+                  <span className="n-mono tabular-nums">{(u?.used ?? 0).toLocaleString("en-US")} / {(u?.limit ?? 0).toLocaleString("en-US")}</span>
                 </div>
                 <span className="n-meter mt-2 block"><span style={{ width: `${pct}%` }} /></span>
+                {u?.plan === "legacy" ? <p className="n-small mt-1">From your earlier {m.label.toLowerCase()} subscription.</p> : null}
               </div>
-              <dl className="mt-5 grid grid-cols-3 gap-3 border-t border-[var(--line-1)] pt-4 text-[12px]">
-                <div><dt className="text-[var(--fg-4)]">Trial ends</dt><dd className="n-mono mt-1 text-[var(--fg-2)]">{date(state?.trialEnds)}</dd></div>
-                <div><dt className="text-[var(--fg-4)]">Next charge</dt><dd className="n-mono mt-1 text-[var(--fg-2)]">{date(state?.nextCharge)}</dd></div>
-                <div><dt className="text-[var(--fg-4)]">Remaining</dt><dd className="n-mono mt-1 text-[var(--fg-2)]">{state?.remaining ?? 0}</dd></div>
-              </dl>
-              <p className="n-small mt-4 flex-1">{offer.free} {offer.unit} during the 2-day trial; then {offer.limit.toLocaleString("en-US")} per billing month.</p>
-              <div className="mt-5 flex flex-wrap items-center gap-2">
-                {state?.canManage ? (
-                  <button disabled={busy} onClick={() => void billingAction()} className="n-btn n-btn--secondary n-btn--sm">Cancel / Manage billing</button>
-                ) : (
-                  <button disabled={!enabled || busy} onClick={() => void billingAction(product)} className={`n-btn n-btn--sm ${product === focus ? "n-btn--primary" : "n-btn--secondary"}`}>{subscribeLabel}</button>
-                )}
-                <Link href={offer.href} className="n-btn n-btn--ghost n-btn--sm">Open {offer.name.replace(/^SelfRelay /, "")}</Link>
-              </div>
-              {trialUsed && !state?.canManage ? <p className="n-small mt-2">You already used the free trial for this product. Subscribing starts billing today.</p> : null}
-              <p className="n-mono mt-3 text-[12px] text-[var(--fg-4)]">Cancel in Stripe through Manage billing before trial end to avoid the first charge.</p>
-            </article>
-          );
-        })}
+            );
+          })}
+        </div>
+        <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-[var(--line-1)] pt-4 text-[12px] sm:grid-cols-3">
+          <div><dt className="text-[var(--fg-4)]">{paid ? "Allowance renews" : "Free allowance resets"}</dt><dd className="n-mono mt-1 text-[var(--fg-2)]">{date(paid ? plan?.periodEnd : snap?.launchUsage?.verify?.resetsAt)}</dd></div>
+          <div><dt className="text-[var(--fg-4)]">Next charge</dt><dd className="n-mono mt-1 text-[var(--fg-2)]">{paid ? date(plan?.nextCharge) : "None"}</dd></div>
+          <div><dt className="text-[var(--fg-4)]">API access</dt><dd className="n-mono mt-1 text-[var(--fg-2)]">{PLANS[current].api ? "Included" : "From Growth"}</dd></div>
+        </dl>
+        {plan?.canManage ? (
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <button disabled={busy} onClick={() => void send("portal")} className="n-btn n-btn--secondary n-btn--sm">Cancel / Manage billing</button>
+            <p className="n-small">To switch plans, cancel this one in Manage billing, then choose the new plan here when it ends.</p>
+          </div>
+        ) : null}
+        {plan?.status === "PAST_DUE" ? <p className="n-notice mt-4">Your last payment did not go through, so you are on the Free allowance. Update your card in Manage billing to restore your plan.</p> : null}
+      </article>
+
+      <div id="plans" className="scroll-mt-24">
+        <h2 className="n-h3">{paid ? "All plans" : "Upgrade"}</h2>
+        <p className="n-small mt-2 max-w-3xl">Paid plans are billed monthly in USD, starting the day you subscribe. One plan covers every product. Cancel any time in Manage billing.</p>
+        <div className="mt-5">
+          <PlanGrid current={current} choose={(id) => void checkout(id)} busy={busy} enabled={enabled && !paid}
+            note={!enabled ? "Paid plans are not open for checkout yet. Email contact@selfrelay.com and we will set you up." : undefined} />
+        </div>
       </div>
-      {message ? <p className="n-notice n-notice--brand mt-5" role="status">{message}</p> : null}
+
+      {legacy.length ? (
+        <div>
+          <h2 className="n-h3">Earlier subscriptions</h2>
+          <p className="n-small mt-2 max-w-3xl">These per-product subscriptions are no longer sold. Yours keeps working until you cancel it.</p>
+          <ul className="mt-4 grid gap-3 md:grid-cols-2">
+            {legacy.map(([product, offer]) => {
+              const state = snap?.subscriptions?.[product as NoroProductId];
+              return (
+                <li key={product} className="n-card flex flex-wrap items-center justify-between gap-3 p-4">
+                  <span>
+                    <span className="block text-[14px] font-semibold">{brandCopy(offer.name)} · ${offer.monthlyUsd}/month</span>
+                    <span className="block text-[12px] text-[var(--fg-3)]">{String(state?.status).replaceAll("_", " ").toLowerCase()} · next charge {date(state?.nextCharge)}</span>
+                  </span>
+                  {state?.canManage ? <button disabled={busy} onClick={() => void send("portal")} className="n-btn n-btn--secondary n-btn--sm">Manage</button> : null}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : null}
+      {message ? <p className="n-notice n-notice--brand" role="status">{message}</p> : null}
     </section>
   );
 }
@@ -1270,7 +1304,7 @@ export function ProductSelector() {
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {PRODUCT_NAV.map((p) => {
             const sub = p.key === "commerce" ? undefined : snap?.subscriptions?.[p.key as NoroProductId | "verify"];
-            const status = p.key === "commerce" ? "Included" : sub?.status ? sentence(String(sub.status).replaceAll("_", " ")) : "Not started";
+            const status = p.key === "commerce" ? "Included" : sub?.status && sub.status !== "NOT_STARTED" ? sentence(String(sub.status).replaceAll("_", " ")) : `${snap?.plan?.name ?? "Free"} plan`;
             const preferred = snap?.account.preferredProduct === p.key;
             return (
               <button
@@ -1301,7 +1335,7 @@ export function ProductSelector() {
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           {[
             { href: "/data/api", label: "API & keys", body: "Endpoints, keys and the playground.", product: "api" as const },
-            { href: "/data/billing", label: "Billing", body: "Trials, allowances and next charges." },
+            { href: "/data/billing", label: "Billing", body: "Your plan, allowances and next charge." },
             { href: "/data/account", label: "Account", body: "Profile and workspace settings." },
           ].map((l) => (
             <Link

@@ -8,7 +8,7 @@ import {
   PRODUCT_ROUTE_MAP,
   VERIFY_PRODUCT,
 } from "@/lib/noro-data/architecture";
-import { NORO_SUBSCRIPTIONS, NORO_TRIAL, trialThenPriceLine } from "@/lib/noro-data/commercial-catalog";
+import { ENTERPRISE_PLAN, PAID_PLAN_IDS, PLANS } from "@/lib/noro-data/plans";
 import { useNoroSessionOptional } from "./session";
 
 type AskAiContextValue = {
@@ -151,9 +151,11 @@ function answerFor(question: string, pathname: string, creditBalance: number | n
   const ctx = contextFromPath(pathname);
 
   if (/usage|quota|credits|billing|plan|price|trial/.test(q)) {
-    const lines = NORO_SUBSCRIPTIONS.map(
-      (p) => `${p.name}: $${p.monthlyUsd}/month · ${NORO_TRIAL.disclosure}`,
-    );
+    const lines = [
+      `Free: $0 · ${PLANS.free.checks} checks a month · no card needed`,
+      ...PAID_PLAN_IDS.map((id) => `${PLANS[id].name}: $${PLANS[id].monthlyUsd}/month · ${PLANS[id].checks.toLocaleString("en-US")} checks a month${PLANS[id].api ? " · API included" : ""}`),
+      `${ENTERPRISE_PLAN.name}: from $${ENTERPRISE_PLAN.fromUsd.toLocaleString("en-US")}/month · custom volume`,
+    ];
     const credits =
       creditBalance == null
         ? "Sign in to see your account credits and plan state."
@@ -161,10 +163,10 @@ function answerFor(question: string, pathname: string, creditBalance: number | n
           ? "Credits remaining: 0. No prepaid usage balance on this account."
           : `Credits remaining: ${creditBalance.toLocaleString()} (from your account).`;
     return [
-      "Billing truth from the live SelfRelay catalog:",
+      "SelfRelay plans (one plan covers every product; checks work in the app and the API):",
       ...lines,
       "",
-      `Trial: ${NORO_TRIAL.days} days · $${NORO_TRIAL.amountTodayUsd} today · card required · then monthly unless canceled.`,
+      "Every account starts on Free. Upgrade or cancel any time in Billing.",
       credits,
       "I only report real account fields — I will not invent MRR, fake invoices, or placeholder usage.",
     ].join("\n");
@@ -188,7 +190,7 @@ function answerFor(question: string, pathname: string, creditBalance: number | n
       "You enter a company name; SelfRelay returns a verified profile with source and confidence on every field.",
       "Primary sources in product today include GLEIF and SEC EDGAR when a match exists.",
       "Verify → AI re-reads the registry profile server-side and charges an Intelligence ask only when AI is produced.",
-      `Plan: $${subscriptionLine("verify")}.`,
+      `Plan: ${planLine("verify")}.`,
       "Empty or conflicting evidence stays empty or flagged — Verify does not invent identity.",
     ].join("\n");
   }
@@ -215,7 +217,7 @@ function answerFor(question: string, pathname: string, creditBalance: number | n
       "SelfRelay API is the developer intelligence surface.",
       "Use your workspace to create a key, open the playground, and call documented endpoints.",
       "Responses carry provenance — sources stay attached to the data. Grounded AI attaches when enabled.",
-      `Plan: $${subscriptionLine("api")}.`,
+      `Plan: ${planLine("api")}.`,
       "Open Docs from the workspace for authentication, endpoints, and examples.",
     ].join("\n");
   }
@@ -225,7 +227,7 @@ function answerFor(question: string, pathname: string, creditBalance: number | n
       "SelfRelay Leads finds qualified B2B prospects with evidence — not spam lists.",
       "Discovery → enrich → verify → list → outreach only when the match is defensible.",
       "Each match should explain why it qualified. Optional Intelligence AI is available for grounded analysis.",
-      `Plan: $${subscriptionLine("leads")}.`,
+      `Plan: ${planLine("leads")}.`,
     ].join("\n");
   }
 
@@ -235,7 +237,7 @@ function answerFor(question: string, pathname: string, creditBalance: number | n
       "Ask grounded questions; answers cite stored evidence. Empty stays empty.",
       "Optional grounded AI analysis labels itself and cites only returned facts.",
       "Use watchlists, signals, changes, and trends for ongoing research.",
-      `Plan: $${subscriptionLine("intelligence")}.`,
+      `Plan: ${planLine("intelligence")}.`,
     ].join("\n");
   }
 
@@ -259,13 +261,16 @@ function answerFor(question: string, pathname: string, creditBalance: number | n
     "I can help with SelfRelay products, operating briefs, onboarding, usage, and how to perform common tasks.",
     "I will not invent customers, metrics, billing numbers, or capabilities that are not in the product.",
     "",
-    "Try a suggested prompt, or ask about AI-native readiness, Verify, API, Intelligence, Leads, Commerce, Missions, Docs, trial, or usage.",
+    "Try a suggested prompt, or ask about AI-native readiness, Verify, API, Intelligence, Leads, Commerce, Missions, Docs, plans, or usage.",
   ].join("\n");
 }
 
-function subscriptionLine(id: "verify" | "api" | "intelligence" | "leads") {
-  const p = NORO_SUBSCRIPTIONS.find((x) => x.id === id)!;
-  return `${p.monthlyUsd}/month · ${trialThenPriceLine(p.monthlyUsd)}`;
+function planLine(id: "verify" | "api" | "intelligence" | "leads") {
+  if (id === "api") return `included from Growth ($${PLANS.growth.monthlyUsd}/month, ${PLANS.growth.checks.toLocaleString("en-US")} checks shared with Verify)`;
+  if (id === "verify") return `Free includes ${PLANS.free.checks} checks a month, no card; Starter $${PLANS.starter.monthlyUsd}/month for ${PLANS.starter.checks} checks`;
+  const meter = id === "leads" ? "companies" : "asks";
+  const unit = id === "leads" ? "qualified companies" : "asks";
+  return `Free includes ${PLANS.free[meter]} ${unit} a month; paid plans include ${PLANS.starter[meter]}`;
 }
 
 function AskAiPanel() {

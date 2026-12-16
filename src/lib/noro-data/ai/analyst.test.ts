@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mock, test } from "node:test";
 import { createMemoryStore } from "../store";
 import { launchAsk } from "../launch-ask";
-import { launchUsage } from "../launch-quota";
+import { launchUsage, consumeLaunchQuota } from "../launch-quota";
 import { resetOwnedCorpus } from "../owned-network/corpus";
 import { entitleTestAccount } from "../test-helpers/launch-entitlement";
 import { verifiedFacts, verifyAnalysis } from "../verify/analysis";
@@ -150,12 +150,19 @@ const profile = {
   },
 } as unknown as VerifiedProfile;
 
+/** Spend the Free plan's monthly asks so the account has no Intelligence allowance left. */
+async function useFreeAsks(store: ReturnType<typeof createMemoryStore>, accountId: string) {
+  while (await consumeLaunchQuota(store, accountId, "intelligence")) { /* drain */ }
+  assert.equal((await launchUsage(store, accountId, "intelligence")).remaining, 0);
+}
+
 test("Verify analysis re-reads the profile server-side, separates registry facts and requires Intelligence allowance", async () => {
   const f = verifiedFacts(profile);
   assert.ok(f.every(x => x.kind === "VERIFIED_REGISTRY"));
   assert.ok(f.some(x => x.id === "verify:legalName" && x.text.includes("Fixture Robotics Ltd")));
   assert.ok(!f.some(x => x.id === "verify:parentLei" || x.id === "verify:secCik"));
   const store = createMemoryStore(), account = await store.createAccount("verify-ai@example.com");
+  await useFreeAsks(store, account.id);
   let runs = 0;
   const run = async () => { runs++; return { ok: true as const, kind: "profile" as const, profile }; };
   let extra: EvidenceFact[] | undefined;
@@ -178,6 +185,7 @@ const explanation: Explanation = { summary: "2 products were added.", whatChange
 test("Commerce AI analysis keeps the deterministic explanation, charges one Intelligence ask only on success, and requires a plan", async () => {
   const store = createMemoryStore(), account = await store.createAccount("commerce-ai@example.com");
   const answer = JSON.stringify({ summary: "The store added 2 products.", claims: [{ text: "2 products were added.", evidenceIds: ["signal:fact:0"] }] });
+  await useFreeAsks(store, account.id);
   const noPlan = await explanationWithAnalysis(store, account.id, explanation, fakeModel(answer));
   assert.equal(noPlan.analysis.status === "UNAVAILABLE" && noPlan.analysis.reason, "intelligence_plan_required");
   await entitleTestAccount(store, account.id, "intelligence");

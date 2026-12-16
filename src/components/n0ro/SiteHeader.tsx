@@ -97,7 +97,7 @@ export function SiteHeader() {
                 Sign in
               </Link>
               <Link href="/#pricing" className="n-btn n-btn--light n-btn--sm">
-                Start free trial
+                Start free
               </Link>
             </>
           )}
@@ -147,7 +147,7 @@ export function SiteHeader() {
                 <div className="rounded-xl border border-[var(--line-1)] bg-[var(--ink-2)] p-5">
                   <p className="n-eyebrow">One account</p>
                   <p className="mt-2 text-[14px] font-semibold leading-snug">Four products on one evidence graph.</p>
-                  <p className="mt-2 text-[13px] leading-relaxed text-[var(--fg-3)]">Each product has its own 2-day trial. $0 today, card required, then monthly unless canceled.</p>
+                  <p className="mt-2 text-[13px] leading-relaxed text-[var(--fg-3)]">Start free with 25 checks a month, no card needed. One plan covers every product.</p>
                   <Link href="/#pricing" onClick={() => setMenu(null)} className="n-link mt-4 inline-flex items-center gap-1 text-[13px]">
                     Compare plans <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -198,7 +198,7 @@ export function SiteHeader() {
           <Link href="/#pricing" onClick={() => setMobile(false)} className="rounded-lg px-2 py-2 text-[14px] text-[var(--fg-2)]">Pricing</Link>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <Link href="/data" onClick={() => setMobile(false)} className="n-btn n-btn--secondary">{authed ? "Workspace" : "Sign in"}</Link>
-            <Link href="/#pricing" onClick={() => setMobile(false)} className="n-btn n-btn--light">Start free trial</Link>
+            <Link href="/#pricing" onClick={() => setMobile(false)} className="n-btn n-btn--light">Start free</Link>
           </div>
         </div>
       </div>

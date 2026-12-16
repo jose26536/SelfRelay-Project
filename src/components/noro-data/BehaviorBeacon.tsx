@@ -25,7 +25,7 @@ export function BehaviorBeacon() {
       const target = event.target instanceof Element ? event.target.closest("a,button") : null;
       if (!target || target.hasAttribute("disabled") || !(target.matches("a[href]") || target.classList.contains("noro-btn") || target.hasAttribute("data-noro-trial"))) return;
       const text = target.textContent || "";
-      const trial = target.hasAttribute("data-noro-trial") || /start free trial/i.test(text);
+      const trial = target.hasAttribute("data-noro-trial") || /start free( trial)?\b|choose (starter|growth|business)|get growth/i.test(text);
       let selected = target.getAttribute("data-noro-product") || undefined;
       if (target instanceof HTMLAnchorElement) { const url = new URL(target.href, location.href); selected ||= ["verify","api","intelligence","leads"].includes(url.searchParams.get("product") || "") ? url.searchParams.get("product")! : product(url.pathname); }
       const events: Record<string,unknown>[] = [{ event: "cta_click", product: selected || product(pathname), metadata: { action: trial ? "trial" : "navigation" } }];

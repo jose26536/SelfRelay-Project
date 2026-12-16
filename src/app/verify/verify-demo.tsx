@@ -2,14 +2,11 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { ArrowRight, Search, ShieldCheck } from "lucide-react";
 import { brandCopy, StatusBadge } from "@/components/n0ro/brand";
 import type { VerifiedField, VerifiedProfile, VerifyCandidate } from "@/lib/noro-data/verify/types";
-import {
-  VERIFY_FREE_LIMIT,
-  VERIFY_PAID_CHECKS,
-  VERIFY_PAID_MONTHLY_USD,
-} from "@/lib/noro-data/verify/types";
+import { PLANS } from "@/lib/noro-data/plans";
 import { AiAnalysisPanel, type AiResult } from "@/components/noro-data/NoroAi";
 import { OperatingBrief } from "@/components/noro-data/OperatingBrief";
 import { noroConsole } from "@/components/noro-data/session";
@@ -161,8 +158,8 @@ function VerifyAnalysis({ profile }: { profile: VerifiedProfile }) {
           {error.code === "intelligence_plan_required" ? (
             <>
               {" "}
-              <a href="/data/billing?product=intelligence#intelligence" className="text-violet-700 underline-offset-2 hover:underline">
-                Start Intelligence trial or manage billing
+              <a href="/data/billing#plans" className="text-violet-700 underline-offset-2 hover:underline">
+                See plans and upgrade
               </a>
             </>
           ) : null}
@@ -453,7 +450,7 @@ export default function VerifyDemo({
             </button>
           </form>
           <p className="n-mono mt-3 text-[12px] text-[var(--fg-4)]">
-            $0 today · 2-day trial: {VERIFY_FREE_LIMIT} checks · Card required · Then ${VERIFY_PAID_MONTHLY_USD} every month unless canceled before trial end
+            Free plan: {PLANS.free.checks} checks a month · No card needed · Upgrade any time for more
           </p>
         </div>
       </section>
@@ -482,11 +479,11 @@ export default function VerifyDemo({
 
       {paywall ? (
         <div className="n-notice n-notice--warn block">
-          <p className="font-medium">A Verify trial or active subscription with remaining allowance is required.</p>
-          <p className="mt-1 opacity-80">SelfRelay Verify is ${VERIFY_PAID_MONTHLY_USD}/month for {VERIFY_PAID_CHECKS} checks per billing period.</p>
+          <p className="font-medium">You have used this month&apos;s checks.</p>
+          <p className="mt-1 opacity-80">Starter is ${PLANS.starter.monthlyUsd}/month for {PLANS.starter.checks} checks; Growth is ${PLANS.growth.monthlyUsd}/month for {PLANS.growth.checks.toLocaleString("en-US")} checks with the API. The Free plan resets on the 1st of each month.</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <a href="/data/billing?product=verify#verify" className="n-btn n-btn--light n-btn--sm">Start free trial / Manage billing</a>
-            <a href="#pricing" className="n-btn n-btn--secondary n-btn--sm">See plan</a>
+            <a href="/data/billing#plans" className="n-btn n-btn--light n-btn--sm">Upgrade plan</a>
+            <Link href="/#pricing" className="n-btn n-btn--secondary n-btn--sm">Compare plans</Link>
           </div>
         </div>
       ) : null}

@@ -102,7 +102,7 @@ export function AuthGate({
             {nav?.description ?? spec?.value ?? "One account for Leads, Commerce, Verify and Intelligence."}
           </h2>
           <ul className="mt-8 space-y-3 text-[14px] text-[var(--fg-2)]">
-            {["One account across all four products", "Source, date and status on every result", "Each paid product starts with a 2-day trial — $0 today, card required"].map((t) => (
+            {["One account across all four products", "Source, date and status on every result", "Free plan: 25 company checks a month, no card needed"].map((t) => (
               <li key={t} className="flex gap-2.5">
                 <Check className="mt-0.5 h-4 w-4 flex-none" style={{ color: accent }} />
                 {t}
@@ -126,7 +126,7 @@ export function AuthGate({
         </div>
         <h1 className="mt-6 text-[24px] font-semibold tracking-[-0.025em]">{mode === "signup" ? "Create your SelfRelay account" : "Welcome back"}</h1>
         <p className="mt-1.5 text-[13px] text-[var(--fg-3)]">
-          {mode === "signup" ? "Then choose a card-required 2-day trial: $0 today, followed by automatic monthly billing unless you cancel before trial end." : "Sign in to load your lists, keys, usage and billing."}
+          {mode === "signup" ? "Your account starts on the Free plan: 25 company checks a month, no card needed. Upgrade any time." : "Sign in to load your lists, keys, usage and billing."}
         </p>
 
         <a href={`/auth/google?next=${encodeURIComponent(returnTo)}`} className="n-btn n-btn--secondary mt-6 w-full">

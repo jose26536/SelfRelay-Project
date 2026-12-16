@@ -9,11 +9,14 @@ import { entitleTestAccount } from "./test-helpers/launch-entitlement";
 test("launch quotas are account/product scoped and cannot overspend concurrently", async () => {
  const store = createMemoryStore();
  const a = await store.createAccount("quota-a@example.com"), b = await store.createAccount("quota-b@example.com");
+ // Free plan: 5 asks a month with no subscription, then nothing more.
+ for (let i = 0; i < 5; i++) assert.equal(await consumeLaunchQuota(store, a.id, "intelligence"), true);
  assert.equal(await consumeLaunchQuota(store, a.id, "intelligence"), false);
+ assert.equal(await consumeLaunchQuota(store, a.id, "api"), false);
  for (const [id, product] of [[a.id,"intelligence"],[b.id,"intelligence"],[a.id,"leads"],[a.id,"api"]] as const) await entitleTestAccount(store,id,product);
  const results = await Promise.all(Array.from({length: 20}, () => consumeLaunchQuota(store, a.id, "intelligence")));
  assert.equal(results.filter(Boolean).length, 5);
- assert.deepEqual(await launchUsage(store, a.id, "intelligence"), { used: 5, limit: 5, remaining: 0, period: "trial", unit: "asks" });
+ assert.deepEqual(await launchUsage(store, a.id, "intelligence"), { used: 5, limit: 5, remaining: 0, period: "trial", unit: "asks", plan: "legacy", resetsAt: (await launchUsage(store, a.id, "intelligence")).resetsAt });
  assert.equal(await consumeLaunchQuota(store, b.id, "intelligence"), true);
  assert.equal(await consumeLaunchQuota(store, a.id, "leads", 10), true);
  assert.equal(await consumeLaunchQuota(store, a.id, "leads"), false);

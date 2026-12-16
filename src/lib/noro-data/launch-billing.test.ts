@@ -5,6 +5,7 @@ import { applyBillingObservation, bindCheckout, createBillingContract, resetBill
 import { launchUsage, consumeLaunchQuota } from "./launch-quota";
 import { LAUNCH_OFFERS } from "./launch-offers";
 import { LIVE_LAUNCH_CATALOG, type LaunchProduct } from "./launch-catalog";
+import { planAllowance } from "./plans";
 import type { BillingObservation } from "./billing-state";
 
 test("all four products isolate grants, preserve consumption on replay, renew and revoke", async () => {
@@ -17,20 +18,22 @@ test("all four products isolate grants, preserve consumption on replay, renew an
     const start = Math.floor(Date.now() / 1000) - 30;
     const event: BillingObservation = { eventId: `evt_${product}`, eventType: "invoice.paid", created: start, mode: "test", accountId: account.id, contractId: contract.id, sessionId: `cs_${product}`, customerId: `cus_${product}`, subscriptionId: `sub_${product}`, status: "active", paymentId: `in_${product}`, periodStart: start, periodEnd: start + 2592000, amountCents: contract.amountCents };
     await applyBillingObservation(event);
-    for (const other of Object.keys(LAUNCH_OFFERS) as LaunchProduct[]) assert.equal((await launchUsage(store, account.id, other)).limit, other === product ? LAUNCH_OFFERS[other].limit : 0);
+    for (const other of Object.keys(LAUNCH_OFFERS) as LaunchProduct[]) assert.equal((await launchUsage(store, account.id, other)).limit, other === product ? LAUNCH_OFFERS[other].limit : planAllowance("free", other));
     assert.equal((await store.getAccount(account.id))?.verifyPaid, product === "verify");
     assert.equal((await store.getAccount(account.id))?.intelligencePlan, "trial");
     await consumeLaunchQuota(store, account.id, product);
     await applyBillingObservation({ ...event, eventId: `duplicate_${product}` });
     assert.equal((await launchUsage(store, account.id, product)).used, 1);
     await applyBillingObservation({ ...event, eventId: `past_due_${product}`, paymentId: undefined, status: "past_due" });
-    assert.equal((await launchUsage(store, account.id, product)).limit, 0);
+    assert.equal((await launchUsage(store, account.id, product)).limit, planAllowance("free", product));
+    assert.equal((await launchUsage(store, account.id, product)).period, "free");
     await applyBillingObservation({ ...event, eventId: `recover_${product}` });
     assert.equal((await launchUsage(store, account.id, product)).used, 1);
     await applyBillingObservation({ ...event, eventId: `renew_${product}`, paymentId: `renew_invoice_${product}`, periodStart: start + 2592000, periodEnd: start + 5184000 });
     assert.equal((await launchUsage(store, account.id, product)).used, 0);
     await applyBillingObservation({ ...event, eventId: `cancel_${product}`, paymentId: undefined, status: "canceled" });
-    assert.equal((await launchUsage(store, account.id, product)).limit, 0);
+    assert.equal((await launchUsage(store, account.id, product)).limit, planAllowance("free", product));
+    assert.equal((await launchUsage(store, account.id, product)).period, "free");
   }
 });
 
@@ -75,5 +78,5 @@ test("paid API allowance serves request 5000 with zero shared credits and blocks
   const blocked = await gateway.handle({ ...input, idempotencyKey: "over-limit" });
   assert.equal(blocked.ok, false);
   if (!blocked.ok) assert.equal(blocked.code, "insufficient_credits");
-  assert.equal((await launchUsage(store, account.id, "leads")).limit, 0);
+  assert.equal((await launchUsage(store, account.id, "leads")).limit, planAllowance("free", "leads"));
 });

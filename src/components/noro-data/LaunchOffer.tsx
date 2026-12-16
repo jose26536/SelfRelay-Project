@@ -1,34 +1,43 @@
 "use client";
 
 import Link from "next/link";
-import { Timer } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { LAUNCH_OFFERS } from "@/lib/noro-data/launch-offers";
+import { PLANS, planAllowance } from "@/lib/noro-data/plans";
 import { useNoroSessionOptional } from "./session";
-import { brandCopy } from "@/components/n0ro/brand";
+import { PlanGrid } from "./PlanGrid";
 
-const ACTIVE = new Set(["active", "trialing", "trial", "past_due"]);
-
-/** Compact trial terms bar. Hidden once the account already has this product. */
+/**
+ * Plan bar at the top of a product. Free accounts see their monthly allowance and the
+ * upgrade path; the API, which opens from Growth, says so. Paid plans see nothing.
+ */
 export function LaunchOffer({ product, className = "" }: { product: keyof typeof LAUNCH_OFFERS; className?: string }) {
   const session = useNoroSessionOptional();
-  const sub = session?.snap?.subscriptions?.[product];
-  if (sub && ACTIVE.has(String(sub.status).toLowerCase())) return null;
+  const usage = session?.snap?.launchUsage?.[product];
+  // Paid plan or an earlier per-product subscription: the usage strip covers it.
+  if (usage && usage.plan !== "free") return null;
+  const locked = planAllowance("free", product) === 0;
   const p = LAUNCH_OFFERS[product];
+  const unit = usage?.unit ?? (product === "intelligence" ? "asks" : product === "leads" ? "qualified companies" : "checks");
+  const title = locked
+    ? `The API is included from the Growth plan`
+    : `Free plan · ${planAllowance("free", product)} ${unit} a month · No card needed`;
+  const body = locked
+    ? `Growth is $${PLANS.growth.monthlyUsd}/month for ${PLANS.growth.checks.toLocaleString("en-US")} checks, shared between Verify and the API. The docs list every endpoint and response.`
+    : product === "verify"
+      ? `Need more? Starter is $${PLANS.starter.monthlyUsd}/month for ${PLANS.starter.checks} checks; Growth adds the API.`
+      : `Need more? Every paid plan, from $${PLANS.starter.monthlyUsd}/month, includes ${planAllowance("starter", product)} ${unit} a month.`;
   return (
-    <section className={`mb-6 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-xl border border-[var(--line-1)] bg-[var(--ink-2)] px-4 py-3 sm:px-5 ${className}`} aria-label={`${p.name} trial`}>
+    <section className={`mb-6 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-xl border border-[var(--line-1)] bg-[var(--ink-2)] px-4 py-3 sm:px-5 ${className}`} aria-label={`${p.name} plan`}>
       <span className="hidden h-8 w-8 flex-none place-items-center rounded-lg border border-[var(--line-2)] text-[var(--fg-2)] sm:grid">
-        <Timer className="h-4 w-4" />
+        <Sparkles className="h-4 w-4" />
       </span>
       <div className="min-w-[220px] flex-1">
-        <p className="text-[14px] font-medium text-[var(--fg-1)]">
-          2-day free trial · {p.free} {p.unit} included · $0 today
-        </p>
-        <p className="mt-0.5 text-[13px] text-[var(--fg-3)]">
-          Card required. Then ${p.monthlyUsd} every month for {p.limit.toLocaleString("en-US")} {p.unit} per billing month. Cancel before trial end to avoid the first charge.
-        </p>
+        <p className="text-[14px] font-medium text-[var(--fg-1)]">{title}</p>
+        <p className="mt-0.5 text-[13px] text-[var(--fg-3)]">{body}</p>
       </div>
-      <Link href={`/data/billing?product=${product}#${product}`} className="n-btn n-btn--secondary n-btn--sm">
-        Start free trial
+      <Link href={locked ? "/data/billing?plan=growth#plans" : "/data/billing#plans"} className="n-btn n-btn--secondary n-btn--sm">
+        {locked ? "Get Growth" : "See plans"}
       </Link>
     </section>
   );
@@ -37,19 +46,9 @@ export function LaunchOffer({ product, className = "" }: { product: keyof typeof
 export function LaunchPricing() {
   return (
     <section id="pricing" className="py-10">
-      <h2 className="n-h2">Choose your 2-day free trial.</h2>
-      <p className="n-body mt-3 max-w-2xl">Card required. $0 today, then automatic monthly billing at the price shown. Cancel in Manage billing before the trial ends to avoid the first charge.</p>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {Object.entries(LAUNCH_OFFERS).map(([id, p]) => (
-          <article key={id} className="n-card p-6">
-            <h3 className="font-semibold">{brandCopy(p.name)}</h3>
-            <p className="mt-4 text-[32px] font-semibold tabular-nums tracking-[-0.03em]">${p.monthlyUsd}<span className="text-[14px] font-normal text-[var(--fg-3)]">/month</span></p>
-            <p className="mt-3 text-[14px] text-[var(--fg-2)]">{p.limit.toLocaleString("en-US")} {p.unit}/month</p>
-            <p className="mt-2 text-[14px] text-[var(--fg-3)]">{p.free} {p.unit} during the 2-day trial. $0 today; then ${p.monthlyUsd} every month.</p>
-            <Link href={`/data/billing?product=${id}#${id}`} className="n-btn n-btn--light n-btn--sm mt-6">Start free trial</Link>
-          </article>
-        ))}
-      </div>
+      <h2 className="n-h2">Start free. Upgrade when you need more.</h2>
+      <p className="n-body mt-3 max-w-2xl">Every account includes {PLANS.free.checks} checks a month with no card. Paid plans are billed monthly and can be canceled any time.</p>
+      <div className="mt-8"><PlanGrid /></div>
     </section>
   );
 }

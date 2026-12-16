@@ -1,6 +1,7 @@
 import { customerReturnPath } from './oauth-return';
 import { isLaunchProduct, type LaunchProduct } from './launch-catalog';
 import { LAUNCH_OFFERS } from './launch-offers';
+import { isPaidPlanId } from './plans';
 
 export function requestedTrialProduct(next: string): LaunchProduct | null {
   const url = new URL(customerReturnPath(next), 'https://www.selfrelay.com');
@@ -17,12 +18,19 @@ export function productReturnPath(product: LaunchProduct, value?: string | null)
   return requestedTrialProduct(next) === product && !next.startsWith('/data/billing') ? next : LAUNCH_OFFERS[product].href;
 }
 
-/** Authentication persists first; missing entitlement leads to the existing activation surface. */
-export async function postAuthenticationPath(accountId: string, rawNext: string, entitled: (accountId: string, product: LaunchProduct) => Promise<unknown>) {
+/**
+ * Where a customer lands after signing in. Every account starts on the Free plan, so a
+ * product link opens the product directly. Only an explicit paid-plan choice
+ * (/data/billing?plan=growth) continues into Checkout.
+ */
+export function postAuthenticationPath(rawNext: string) {
   const next = customerReturnPath(rawNext);
+  const url = new URL(next, 'https://www.selfrelay.com');
+  if (url.pathname !== '/data/billing') return next;
+  if (isPaidPlanId(url.searchParams.get('plan'))) {
+    url.searchParams.set('activate', '1');
+    return `${url.pathname}?${url.searchParams}${url.hash}`;
+  }
   const product = requestedTrialProduct(next);
-  if (!product) return next;
-  if (await entitled(accountId, product)) return next.startsWith('/data/billing') ? productReturnPath(product, new URL(next, 'https://www.selfrelay.com').searchParams.get('returnTo')) : next;
-  const query = new URLSearchParams({ product, activate: '1', returnTo: productReturnPath(product, next) });
-  return `/data/billing?${query}`;
+  return product ? productReturnPath(product, url.searchParams.get('returnTo')) : next;
 }

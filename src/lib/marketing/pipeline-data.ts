@@ -290,8 +290,8 @@ export const TRUSTED = {
 export const CTA_BLOCK = {
   title: "Ready to trust your data?",
   subtext:
-    "Verify, API, Intelligence, and Leads share one account. Each product bills separately after its trial.",
-  primaryCta: "2-day free trial, card required, $0 today",
+    "Verify, API, Intelligence, and Leads share one account and one plan. Start free, upgrade when you need more.",
+  primaryCta: "Start free, no card needed",
   secondaryCta: "Explore Products",
 };
 

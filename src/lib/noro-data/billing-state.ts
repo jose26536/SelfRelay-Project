@@ -1,5 +1,5 @@
 export type BillingMode = "test" | "live";
-export type BillingProduct = "verify" | "api" | "intelligence" | "leads" | "credits";
+export type BillingProduct = "verify" | "api" | "intelligence" | "leads" | "credits" | "plan";
 export type BillingContract = {
   id: string;
   accountId: string;

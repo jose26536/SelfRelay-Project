@@ -35,32 +35,27 @@ async function fixture() {
   return { a, client, sessions, keys, run, failNext: () => { fail = true; } };
 }
 
-test('OAuth handoff preserves product and safe return URL without treating authentication as trial', async () => {
+test('OAuth handoff opens the product directly on the Free plan, never Checkout', () => {
   for (const product of ['api', 'leads', 'intelligence', 'verify'] as const) {
     const next = `${LAUNCH_OFFERS[product].href}?tab=usage`;
-    const path = await postAuthenticationPath('acct_fixture', next, async (account, selected) => { assert.equal(account, 'acct_fixture'); assert.equal(selected, product); return null; });
-    const u = new URL(path, 'https://www.selfrelay.com');
-    assert.equal(u.pathname, '/data/billing'); assert.equal(u.searchParams.get('product'), product);
-    assert.equal(u.searchParams.get('activate'), '1'); assert.equal(u.searchParams.get('returnTo'), next);
-    assert.equal(await postAuthenticationPath('acct_fixture', next, async () => true), next);
+    assert.equal(postAuthenticationPath(next), next);
   }
 });
-test('marketplace Google return stays on marketplace without forcing a launch trial', async () => {
-  let entitledCalls = 0;
-  assert.equal(
-    await postAuthenticationPath('acct_fixture', '/data/marketplace', async () => {
-      entitledCalls += 1;
-      return null;
-    }),
-    '/data/marketplace',
-  );
-  assert.equal(entitledCalls, 0);
+test('an explicit paid-plan choice survives sign-in and continues to Checkout once', () => {
+  const path = postAuthenticationPath('/data/billing?plan=growth&returnTo=%2Fdata%2Fapi#plans');
+  const u = new URL(path, 'https://www.selfrelay.com');
+  assert.equal(u.pathname, '/data/billing'); assert.equal(u.searchParams.get('plan'), 'growth');
+  assert.equal(u.searchParams.get('activate'), '1'); assert.equal(u.searchParams.get('returnTo'), '/data/api'); assert.equal(u.hash, '#plans');
+  for (const bad of ['free', 'enterprise', 'launch_trial']) assert.equal(new URL(postAuthenticationPath(`/data/billing?plan=${bad}`), 'https://x.invalid').searchParams.get('activate'), null);
+});
+test('marketplace Google return stays on marketplace without forcing a launch trial', () => {
+  assert.equal(postAuthenticationPath('/data/marketplace'), '/data/marketplace');
 });
 test('unsafe and cross-product returns cannot escape selected product', () => {
   for (const path of ['https://evil.invalid', '//evil.invalid', '/data/leads', '/data/billing?product=api']) assert.equal(productReturnPath('api', path), '/data/api');
 });
 test('explicit product selection on generic account entry survives OAuth handoff', async () => {
-  const path = await postAuthenticationPath('acct_fixture', '/data?product=intelligence', async () => null);
+  const path = postAuthenticationPath('/data?product=intelligence');
   const url = new URL(path, 'https://www.selfrelay.com'); assert.equal(url.searchParams.get('product'), 'intelligence');
 });
 test('canceled card collection resumes same bound session immediately; account remains', async () => {
@@ -112,7 +107,7 @@ test('concurrent expired-session recovery replaces it once', async () => {
   assert.equal(f.sessions.size, 2);
 });
 test('entitled billing handoff opens selected product rather than another activation', async () => {
-  assert.equal(await postAuthenticationPath('acct_fixture', '/data/billing?product=leads&returnTo=%2Fdata%2Fleads%3Ftab%3Dcompanies', async () => true), '/data/leads?tab=companies');
+  assert.equal(postAuthenticationPath('/data/billing?product=leads&returnTo=%2Fdata%2Fleads%3Ftab%3Dcompanies'), '/data/leads?tab=companies');
 });
 test('verified existing subscriber bypasses Checkout entirely', async () => {
   const f = await fixture(); const c = await createBillingContract({ accountId: f.a.id, mode: 'test', product: 'api', plan: 'launch_trial', amountCents: 5900, credits: 0 });

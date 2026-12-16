@@ -1,12 +1,13 @@
-import { activeLaunchContract } from "./billing-repository";
+import { activeLaunchContract, activePlanContract } from "./billing-repository";
 import type { NoroDataStore } from "./store";
 import type { LaunchProduct } from "./launch-catalog";
 import { LAUNCH_OFFERS } from "./launch-offers";
+import { freeMonth, METER_UNIT, nextFreeReset, planAllowance, planIdFromContract, PRODUCT_METER, type PlanId } from "./plans";
 export const quotaBucket = (accountId: string, product: LaunchProduct) => `launch-free:${product}:${accountId}`;
 export async function launchUsage(store: NoroDataStore, accountId: string, product: LaunchProduct) {
-  const { bucket, limit, period } = await launchQuotaContext(accountId, product);
+  const { bucket, limit, period, plan, unit, resetsAt } = await launchQuotaContext(accountId, product);
   const used = await store.quotaUsed(bucket);
-  return { used, limit, remaining: Math.max(0, limit - used), period, unit: LAUNCH_OFFERS[product].unit };
+  return { used, limit, remaining: Math.max(0, limit - used), period, unit, plan, resetsAt };
 }
 export async function consumeLaunchQuota(store: NoroDataStore, accountId: string, product: LaunchProduct, amount = 1) {
   if (!Number.isSafeInteger(amount) || amount <= 0) return false;
@@ -33,12 +34,22 @@ export async function withLaunchQuota<T extends { ok: boolean }>(
   }
 }
 
-export async function launchQuotaContext(accountId: string, product: LaunchProduct) {
+export type QuotaContext = { bucket: string; limit: number; period: "free" | "trial" | "month"; plan: PlanId | "legacy"; unit: string; resetsAt: string | null };
+
+/**
+ * Which allowance an action spends, in order: an account-wide paid plan, then a
+ * grandfathered per-product launch subscription, then the Free plan.
+ * Verify and the API share one "checks" bucket under Free and paid plans.
+ */
+export async function launchQuotaContext(accountId: string, product: LaunchProduct): Promise<QuotaContext> {
+  const meter = PRODUCT_METER[product];
+  const plan = await activePlanContract(accountId);
+  const planId = plan ? planIdFromContract(plan.plan) : null;
+  if (plan && planId) return { bucket: `plan:${meter}:${accountId}:${plan.id}:${plan.periodStart}`, limit: planAllowance(planId, product), period: "month", plan: planId, unit: METER_UNIT[meter], resetsAt: new Date(plan.periodEnd * 1000).toISOString() };
   const contract = await activeLaunchContract(accountId, product);
-  if (contract?.status === "trialing") return { bucket: `launch-trial:${product}:${accountId}:${contract.id}`, limit: LAUNCH_OFFERS[product].free, period: "trial" };
-  return contract
-    ? { bucket: `launch-paid:${product}:${accountId}:${contract.id}:${contract.periodStart}`, limit: LAUNCH_OFFERS[product].limit, period: "month" }
-    : { bucket: quotaBucket(accountId, product), limit: 0, period: "locked" };
+  if (contract?.status === "trialing") return { bucket: `launch-trial:${product}:${accountId}:${contract.id}`, limit: LAUNCH_OFFERS[product].free, period: "trial", plan: "legacy", unit: LAUNCH_OFFERS[product].unit, resetsAt: contract.trialEnd ? new Date(contract.trialEnd * 1000).toISOString() : null };
+  if (contract) return { bucket: `launch-paid:${product}:${accountId}:${contract.id}:${contract.periodStart}`, limit: LAUNCH_OFFERS[product].limit, period: "month", plan: "legacy", unit: LAUNCH_OFFERS[product].unit, resetsAt: new Date(contract.periodEnd * 1000).toISOString() };
+  return { bucket: `free:${meter}:${accountId}:${freeMonth()}`, limit: planAllowance("free", product), period: "free", plan: "free", unit: METER_UNIT[meter], resetsAt: nextFreeReset() };
 }
 
 /** Charge each company id once per period. Concurrent re-runs of the same ids do not double-bill. */

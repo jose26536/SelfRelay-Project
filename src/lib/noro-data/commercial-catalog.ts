@@ -4,13 +4,13 @@
  * / existing billing helpers; this module does not invent packs or usage claims.
  */
 
+/** The Free plan replaced the 2-day card-required trial. Name kept for existing imports. */
 export const NORO_TRIAL = {
-  days: 2,
   amountTodayUsd: 0,
-  cardRequired: true,
-  autoBillAfterTrial: true,
-  disclosure: "$0 today · 2-day free trial · Card required · Then monthly unless canceled",
-  cta: "Start Free Trial",
+  cardRequired: false,
+  freeChecksPerMonth: 25,
+  disclosure: "Free plan · 25 checks a month · No card needed",
+  cta: "Start free",
 } as const;
 
 export type NoroSubscriptionProductId = "verify" | "api" | "intelligence" | "leads";

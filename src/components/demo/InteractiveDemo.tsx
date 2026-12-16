@@ -39,7 +39,7 @@ export function InteractiveDemo() {
           <span className="n-status n-status--reported">{DEMO_LABEL}<span className="hidden sm:inline"> · not production data</span></span>
         </span>
         <Link href="/data" className="n-btn n-btn--light n-btn--sm flex-none">
-          Start free trial
+          Start free
         </Link>
       </header>
       <main className="mx-auto grid max-w-[1180px] gap-6 px-4 py-8 lg:grid-cols-[220px_1fr] sm:px-8">

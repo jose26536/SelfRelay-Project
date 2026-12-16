@@ -185,3 +185,9 @@ export async function activeLaunchContract(accountId: string, product: string) {
     c.status === "active" && c.settled.length > 0 && c.periodEnd * 1000 > Date.now()
   ));
 }
+
+/** The account-wide paid plan (Starter/Growth/Business), only while a paid period is current. */
+export async function activePlanContract(accountId: string) {
+  return (await launchContracts(accountId)).find(c => c.product === "plan" && c.plan.startsWith("plan_") && !c.terminal && !c.suspended &&
+    c.status === "active" && c.settled.length > 0 && c.periodEnd * 1000 > Date.now());
+}

@@ -94,12 +94,12 @@ export function productOperatingBrief(
   if (product === "missions") {
     const attention: BriefAttention[] = [];
     if (!signedIn) attention.push({ id: "auth", title: "Sign in required", detail: "Mission state is account-scoped and audited." });
-    if (signedIn && !planActive) attention.push({ id: "plan", title: "Leads plan required", detail: "Orchestration stays off until a Leads trial or subscription is active." });
+    if (signedIn && !planActive) attention.push({ id: "plan", title: "Leads plan required", detail: "Orchestration stays off until your plan includes Leads allowance." });
     if (signedIn && planActive && !evidenceReady) attention.push({ id: "plan_approve", title: "No approved mission yet", detail: "Create an outcome contract; nothing executes until you approve the plan." });
     const next = !signedIn
       ? { href: "/auth?next=/data/missions", label: "Sign in", why: "Missions cannot start without an owned account." }
       : !planActive
-        ? { href: "/data/billing?product=leads#leads", label: "Start Leads trial", why: "Mission Control requires Leads entitlement." }
+        ? { href: "/data/billing#plans", label: "See plans", why: "Mission Control requires Leads allowance." }
         : { href: "/data/missions", label: "Open Mission Control", why: "Approve plans before any step with external consequences." };
     return {
       product, mode: "orchestration",
@@ -126,7 +126,7 @@ export function productOperatingBrief(
     const next = !signedIn
       ? { href: "/auth?next=/verify", label: "Sign in", why: "AI analysis meters against your Intelligence allowance." }
       : !planActive
-        ? { href: "/data/billing?product=intelligence#intelligence", label: "Activate Intelligence", why: "AI analysis is billed as an Intelligence ask." }
+        ? { href: "/data/billing#plans", label: "See plans", why: "AI analysis is billed as an Intelligence ask." }
         : { href: "/verify", label: "Verify a company", why: "Registry facts first; AI only when you request it." };
     return {
       product, mode: "evidence",
@@ -153,7 +153,7 @@ export function productOperatingBrief(
     const next = !signedIn
       ? { href: "/auth?next=/commerce/signals", label: "Sign in", why: "AI analysis is account-metered." }
       : !planActive
-        ? { href: "/data/billing?product=intelligence#intelligence", label: "Activate Intelligence", why: "Header-gated AI cannot spend asks without allowance." }
+        ? { href: "/data/billing#plans", label: "See plans", why: "Header-gated AI cannot spend asks without allowance." }
         : { href: "/commerce/signals", label: "Open signals", why: "Start from verified observations, not model guesses." };
     return {
       product, mode: "evidence",
@@ -175,13 +175,13 @@ export function productOperatingBrief(
   if (product === "api") {
     const attention: BriefAttention[] = [];
     if (!signedIn) attention.push({ id: "auth", title: "Sign in", detail: "Keys and asks are account-scoped." });
-    if (signedIn && !planActive) attention.push({ id: "plan", title: "Activate API allowance", detail: "Trial or paid request budget before production calls." });
+    if (signedIn && !planActive) attention.push({ id: "plan", title: "API opens on Growth", detail: "Growth includes 2,000 checks a month, shared by Verify and the API." });
     if (signedIn && planActive && !hasKey) attention.push({ id: "key", title: "No active API key", detail: "Issue a key before playground or Bearer calls." });
     if (signedIn && hasKey && !evidenceReady) attention.push({ id: "ask", title: "No successful ask yet", detail: "Run the playground against stored evidence." });
     const next = !signedIn
       ? { href: "/auth?next=/data/api", label: "Sign in", why: "Keys cannot be issued without an account." }
       : !planActive
-        ? { href: "/data/billing?product=api#api", label: "Start API trial", why: "Allowance gates real requests." }
+        ? { href: "/data/billing?plan=growth#plans", label: "Get Growth", why: "Allowance gates real requests." }
         : !hasKey
           ? { href: "/data/api?tab=keys", label: "Issue API key", why: "Playground and /api/v1 need a live key." }
           : { href: "/data/api?tab=playground", label: "Open playground", why: "Confirm evidence-backed responses before integrating." };
@@ -189,7 +189,7 @@ export function productOperatingBrief(
       product, mode: "activation",
       title: "API workspace",
       promise: "Key → request → evidence → optional grounded AI when enabled.",
-      situation: !signedIn ? "Create an account to own keys and usage." : !planActive ? "Billing activation unlocks request budget." : !hasKey ? "Allowance is ready; issue a key next." : evidenceReady ? "Evidence asks are flowing." : "Key ready — run your first evidence ask.",
+      situation: !signedIn ? "Create an account to own keys and usage." : !planActive ? "The API opens on the Growth plan." : !hasKey ? "Allowance is ready; issue a key next." : evidenceReady ? "Evidence asks are flowing." : "Key ready — run your first evidence ask.",
       known: knownBase([
         { label: "API key", value: hasKey ? "Active" : "None", tone: hasKey ? "ok" : "warn" },
         { label: "Evidence asks", value: evidenceReady ? "Successful" : "None yet", tone: evidenceReady ? "ok" : "muted" },
@@ -213,7 +213,7 @@ export function productOperatingBrief(
     const next = !signedIn
       ? { href: "/auth?next=/data/leads", label: "Sign in", why: "Discovery results belong to your account." }
       : !planActive
-        ? { href: "/data/billing?product=leads#leads", label: "Start Leads trial", why: "Company matches consume Leads allowance once per period." }
+        ? { href: "/data/billing#plans", label: "See plans", why: "Company matches consume Leads allowance once per period." }
         : { href: "/data/leads?tab=discover", label: "Open Discover", why: "Start from stored evidence, not purchased contact dumps." };
     return {
       product, mode: "activation",
@@ -235,14 +235,14 @@ export function productOperatingBrief(
   // intelligence
   const attention: BriefAttention[] = [];
   if (!signedIn) attention.push({ id: "auth", title: "Sign in", detail: "Your account owns the evidence graph and usage meters." });
-  if (signedIn && !planActive) attention.push({ id: "plan", title: "Activate Intelligence", detail: "Card-required trial, then monthly asks with evidence." });
+  if (signedIn && !planActive) attention.push({ id: "plan", title: "Activate Intelligence", detail: "Free plan includes 5 asks a month; upgrade for more." });
   if (signedIn && planActive && !evidenceReady) attention.push({ id: "ask", title: "No evidence ask yet", detail: "Ask the graph — empty stays empty; nothing is invented." });
   if (signedIn && planActive && evidenceReady && !aiDone && analysisReady) attention.push({ id: "ai", title: "Grounded AI available", detail: "Optional. Cites only returned facts and labels itself." });
   if (signedIn && planActive && !analysisReady) attention.push({ id: "ai_off", title: "Grounded AI off in this environment", detail: "Deterministic evidence summaries still work." });
   const next = !signedIn
     ? { href: "/auth?next=/data/intelligence", label: "Sign in", why: "Asks and AI meter against your account." }
     : !planActive
-      ? { href: "/data/billing?product=intelligence#intelligence", label: "Start Intelligence trial", why: "Allowance unlocks evidence asks." }
+      ? { href: "/data/billing#plans", label: "See plans", why: "Allowance unlocks evidence asks." }
       : { href: "/data/intelligence", label: "Ask the graph", why: "Start with stored evidence; add AI only when useful." };
   return {
     product: "intelligence", mode: "activation",
@@ -273,7 +273,7 @@ export function productAiWorkflow(
   // Synthesize readiness steps for any remaining progress consumers.
   const synth = [
     { id: "signed_in", title: "Sign in", detail: "Account owns evidence and meters.", done: brief.readiness.signedIn },
-    { id: "plan_active", title: "Activate allowance", detail: "Trial or paid budget for this product.", done: brief.readiness.planActive },
+    { id: "plan_active", title: "Activate allowance", detail: "Monthly allowance from your plan.", done: brief.readiness.planActive },
     { id: "evidence", title: "Use evidence", detail: "Successful ask or analysis against stored facts.", done: brief.readiness.evidenceReady || brief.readiness.complete },
   ];
   return {

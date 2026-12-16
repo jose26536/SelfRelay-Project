@@ -41,7 +41,7 @@ export function SiteFooter() {
           <p className="mt-5 text-[14px] leading-relaxed text-[var(--fg-3)]">
             Company intelligence with the evidence attached. Official registries and public sources, with the source, date and status on every fact.
           </p>
-          <p className="n-mono mt-6 text-[12px] text-[var(--fg-4)]">$0 today · 2-day trial · card required · then monthly unless canceled</p>
+          <p className="n-mono mt-6 text-[12px] text-[var(--fg-4)]">Free plan · 25 checks a month · no card needed</p>
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           {COLUMNS.map((col) => (

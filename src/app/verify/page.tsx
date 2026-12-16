@@ -1,13 +1,10 @@
 import { LaunchOffer } from "@/components/noro-data/LaunchOffer";
 import type { Metadata } from "next";
+import Link from "next/link";
 import VerifyDemo from "./verify-demo";
 import exampleProfileJson from "@/lib/noro-data/verify/example-profile.json";
 import type { VerifiedProfile } from "@/lib/noro-data/verify/types";
-import {
-  VERIFY_FREE_LIMIT,
-  VERIFY_PAID_CHECKS,
-  VERIFY_PAID_MONTHLY_USD,
-} from "@/lib/noro-data/verify/types";
+import { PLANS } from "@/lib/noro-data/plans";
 import { Check, CircleDashed, GitMerge, Landmark } from "lucide-react";
 import { PageHeader, StatusBadge } from "@/components/n0ro/brand";
 
@@ -16,11 +13,11 @@ const exampleProfile = exampleProfileJson as VerifiedProfile;
 export const metadata: Metadata = {
   title: "SelfRelay Verify — evidence-backed company verification",
   description:
-    "Give SelfRelay a company name. Get a verified profile with source and confidence on every field. $39/mo · 2-day trial · card required.",
+    "Give SelfRelay a company name. Get a verified profile with source and confidence on every field. Free: 25 checks a month, no card needed.",
   openGraph: {
     title: "SelfRelay Verify — evidence-backed company verification",
     description:
-      "Company identity checks with GLEIF + SEC EDGAR evidence. $39/mo · 2-day trial · card required.",
+      "Company identity checks with GLEIF + SEC EDGAR evidence. Free: 25 checks a month, no card needed.",
     url: "https://selfrelay.com/verify",
     siteName: "SelfRelay",
     type: "website",
@@ -28,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "SelfRelay Verify",
-    description: "Evidence-backed company identity. $39/mo · 2-day trial · card required.",
+    description: "Evidence-backed company identity. Start free: 25 checks a month, no card needed.",
   },
 };
 
@@ -160,8 +157,8 @@ export default function VerifyLandingPage() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
           <div>
             <p className="n-eyebrow">Plan</p>
-            <h2 className="n-h2 mt-3">One plan. Every field with its receipt.</h2>
-            <p className="n-body mt-3 max-w-md">Monthly price in USD. $0 today · 2-day free trial · Card required · Then monthly unless canceled.</p>
+            <h2 className="n-h2 mt-3">Start free. Every field with its receipt.</h2>
+            <p className="n-body mt-3 max-w-md">Every account includes {PLANS.free.checks} checks a month with no card. Paid plans add volume and the API; prices in USD, billed monthly.</p>
             <dl className="mt-8 space-y-5">
               {FAQ.map((f) => (
                 <div key={f.q}>
@@ -174,16 +171,16 @@ export default function VerifyLandingPage() {
           <div className="n-frame self-start p-7">
             <p className="text-[13px] font-semibold text-[#15803d]">SelfRelay Verify</p>
             <p className="mt-4 flex items-baseline gap-1.5">
-              <span className="text-[48px] font-semibold tracking-[-0.04em]">${VERIFY_PAID_MONTHLY_USD}</span>
-              <span className="text-[14px] text-[var(--fg-3)]">/ month</span>
+              <span className="text-[48px] font-semibold tracking-[-0.04em]">$0</span>
+              <span className="text-[14px] text-[var(--fg-3)]">to start · no card</span>
             </p>
             <ul className="mt-5 space-y-2.5 text-[14px] text-[var(--fg-2)]">
-              <li className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 text-[#15803d]" /> {VERIFY_PAID_CHECKS} checks per billing month after trial</li>
-              <li className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 text-[#15803d]" /> Up to {VERIFY_FREE_LIMIT} registry checks in the 2-day trial</li>
+              <li className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 text-[#15803d]" /> {PLANS.free.checks} checks a month on Free</li>
+              <li className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 text-[#15803d]" /> {PLANS.starter.checks} checks on Starter (${PLANS.starter.monthlyUsd}/month), {PLANS.growth.checks.toLocaleString("en-US")} with the API on Growth (${PLANS.growth.monthlyUsd}/month)</li>
               <li className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 text-[#15803d]" /> Source, status and retrieval time on every field</li>
             </ul>
-            <a href="/data/billing?product=verify#verify" className="n-btn n-btn--primary mt-7 w-full">Start free trial</a>
-            <p className="n-mono mt-3 text-[12px] text-[var(--fg-4)]">Card required for the trial and for paid allowance after it.</p>
+            <a href="/auth?next=%2Fverify" className="n-btn n-btn--primary mt-7 w-full">Start free</a>
+            <Link href="/#pricing" className="n-btn n-btn--ghost mt-2 w-full">Compare all plans</Link>
           </div>
         </div>
       </section>

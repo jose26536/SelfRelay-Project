@@ -4,7 +4,7 @@ import { Suspense } from "react";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "SelfRelay API",
-  description: "Verified company data through one API, with evidence, provenance and confidence. Card-required 2-day trial: 100 requests, $0 today, then $59/month automatically unless canceled.",
+  description: "Verified company data through one API, with evidence, provenance and confidence. Included from the Growth plan: $199/month for 2,000 checks shared with Verify.",
   alternates: { canonical: "https://selfrelay.com/data/api" },
 };
 
