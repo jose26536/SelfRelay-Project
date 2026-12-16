@@ -2,18 +2,21 @@
 
 import { useEffect, useRef } from "react";
 
-type Chip = { label: string; detail: string; color: string; pos: string; z: number };
+/** `tone` is a Tailwind text-colour class (a class, not an inline style; see the note on LogoStage3D). */
+type Chip = { label: string; detail: string; tone: string; pos: string; z: number };
 
 /** The sources the mark stands on. Capability labels only — no figures, no customer data. */
 const CHIPS: Chip[] = [
-  { label: "GLEIF", detail: "Legal entity record", color: "#087a48", pos: "left-[0%] top-[20%]", z: 90 },
-  { label: "SEC EDGAR", detail: "Issuer CIK match", color: "#1d4ed8", pos: "right-[0%] top-[12%]", z: 60 },
-  { label: "Shopify catalog", detail: "Public observation", color: "#7e22ce", pos: "right-[-2%] bottom-[26%]", z: 110 },
-  { label: "Confidence", detail: "Per field, inspectable", color: "#3a4660", pos: "left-[0%] bottom-[18%]", z: 70 },
+  { label: "GLEIF", detail: "Legal entity record", tone: "text-[#087a48]", pos: "left-[0%] top-[20%]", z: 90 },
+  { label: "SEC EDGAR", detail: "Issuer CIK match", tone: "text-[#1d4ed8]", pos: "right-[0%] top-[12%]", z: 60 },
+  { label: "Shopify catalog", detail: "Public observation", tone: "text-[#7e22ce]", pos: "right-[-2%] bottom-[26%]", z: 110 },
+  { label: "Confidence", detail: "Per field, inspectable", tone: "text-[#3a4660]", pos: "left-[0%] bottom-[18%]", z: 70 },
 ];
 
 /**
- * The official 3D SelfRelay mark (public/selfrelay-mark.png, unaltered) in a perspective scene.
+ * The SelfRelay mark (public/selfrelay-mark.png) in a perspective scene.
+ * Colours live in CSS classes (src/styles/n0ro.css), not inline styles: browser extensions that
+ * recolour inline styles (e.g. dark-mode add-ons) otherwise cause hydration mismatches.
  * Motion has one job: the scene tilts toward the pointer, then settles. No idle animation.
  */
 export function LogoStage3D({ className = "" }: { className?: string }) {
@@ -53,17 +56,14 @@ export function LogoStage3D({ className = "" }: { className?: string }) {
           <div className="absolute inset-[6%] rounded-full border border-[#0b152a]/[0.08]" />
           <div className="absolute inset-[20%] rounded-full border border-[#0b152a]/[0.06]" />
           <div className="absolute inset-[34%] rounded-full border border-dashed border-[#0b152a]/[0.1]" />
-          <div
-            className="absolute inset-[-10%] rounded-full opacity-60"
-            style={{ backgroundImage: "linear-gradient(rgba(11,21,42,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(11,21,42,0.05) 1px, transparent 1px)", backgroundSize: "36px 36px", WebkitMask: "radial-gradient(circle, #000 20%, transparent 62%)", mask: "radial-gradient(circle, #000 20%, transparent 62%)" }}
-          />
+          <div className="n-stage-floor absolute inset-[-10%] rounded-full opacity-60" />
         </div>
 
         {/* the mark */}
         <div className="absolute inset-0 grid place-items-center [transform-style:preserve-3d]" style={{ transform: "translateZ(80px)" }}>
           <div className="relative w-[74%]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/selfrelay-mark.png" alt="" width={1024} height={1024} className="relative z-10 h-auto w-full" style={{ filter: "drop-shadow(0 28px 36px rgba(11,21,42,0.18))" }} />
+            <img src="/selfrelay-mark.png" alt="" width={1024} height={1024} className="n-stage-mark relative z-10 h-auto w-full" />
             {/* reflection on the floor */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -71,8 +71,7 @@ export function LogoStage3D({ className = "" }: { className?: string }) {
               alt=""
               width={1024}
               height={1024}
-              className="pointer-events-none absolute left-0 top-[64%] h-auto w-full opacity-[0.14]"
-              style={{ transform: "scaleY(-0.55)", WebkitMask: "linear-gradient(to bottom, transparent 40%, #000)", mask: "linear-gradient(to bottom, transparent 40%, #000)" }}
+              className="n-stage-reflection pointer-events-none absolute left-0 top-[64%] h-auto w-full opacity-[0.14]"
             />
           </div>
         </div>
@@ -81,8 +80,8 @@ export function LogoStage3D({ className = "" }: { className?: string }) {
         {CHIPS.map((c) => (
           <div key={c.label} className={`absolute ${c.pos} hidden sm:block`} style={{ transform: `translateZ(${c.z}px)` }}>
             <div className="rounded-[var(--r-sm)] border border-[var(--line-2)] bg-[var(--ink-2)] px-3 py-2">
-              <p className="flex items-center gap-2 font-mono text-[12px] font-medium uppercase tracking-[0.06em]" style={{ color: c.color }}>
-                <span className="h-1.5 w-1.5 rounded-[2px]" style={{ background: c.color }} />
+              <p className={`flex items-center gap-2 font-mono text-[12px] font-medium uppercase tracking-[0.06em] ${c.tone}`}>
+                <span className="h-1.5 w-1.5 rounded-[2px] bg-current" />
                 {c.label}
               </p>
               <p className="mt-0.5 text-[12px] text-[var(--fg-2)]">{c.detail}</p>

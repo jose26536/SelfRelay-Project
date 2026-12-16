@@ -392,7 +392,7 @@ function AskAiPanel() {
                 className={`rounded-xl px-4 py-3 text-[13px] leading-relaxed whitespace-pre-wrap ${
                   m.role === "user"
                     ? "ml-8 bg-[rgba(51,48,185,0.18)] text-[var(--fg-1)]"
-                    : "mr-4 border border-[rgba(51,48,185,0.14)] bg-[rgba(26,29,46,0.75)] text-[var(--fg-2)]"
+                    : "mr-4 border border-[rgba(51,48,185,0.14)] bg-[var(--ink-3)] text-[var(--fg-2)]"
                 }`}
               >
                 {m.text}

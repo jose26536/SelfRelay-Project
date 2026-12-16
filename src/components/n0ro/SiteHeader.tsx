@@ -32,6 +32,8 @@ export function SiteHeader() {
     };
   }, []);
 
+  // Hover and focus already open a menu, so a click must open (not toggle) or it would close
+  // the menu the pointer just opened. Escape, leaving the menu, or choosing a link closes it.
   const open = (m: "products" | "developers") => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     setMenu(m);
@@ -43,7 +45,7 @@ export function SiteHeader() {
   return (
     <header
       className={`sticky top-0 z-50 transition-[background,border-color] duration-300 ${
-        scrolled || menu || mobile ? "border-b border-[var(--line-1)] bg-[rgba(4,5,10,0.82)] backdrop-blur-xl" : "border-b border-transparent"
+        scrolled || menu || mobile ? "border-b border-[var(--line-1)] bg-[rgba(255,255,255,0.88)] backdrop-blur-xl" : "border-b border-transparent"
       }`}
     >
       <div className="n-container flex h-16 items-center justify-between gap-6">
@@ -57,7 +59,7 @@ export function SiteHeader() {
               onMouseEnter={() => open("products")}
               onMouseLeave={scheduleClose}
               onFocus={() => open("products")}
-              onClick={() => setMenu((m) => (m === "products" ? null : "products"))}
+              onClick={() => open("products")}
             >
               Products <ChevronDown className="h-3.5 w-3.5 opacity-60" />
             </button>
@@ -68,7 +70,7 @@ export function SiteHeader() {
               onMouseEnter={() => open("developers")}
               onMouseLeave={scheduleClose}
               onFocus={() => open("developers")}
-              onClick={() => setMenu((m) => (m === "developers" ? null : "developers"))}
+              onClick={() => open("developers")}
             >
               Developers <ChevronDown className="h-3.5 w-3.5 opacity-60" />
             </button>
@@ -116,7 +118,7 @@ export function SiteHeader() {
       {/* Desktop mega menus */}
       {menu ? (
         <div
-          className="absolute inset-x-0 top-16 hidden border-b border-[var(--line-1)] bg-[rgba(4,5,10,0.96)] backdrop-blur-xl lg:block"
+          className="absolute inset-x-0 top-16 hidden border-b border-[var(--line-1)] bg-[var(--ink-2)] shadow-[0_16px_32px_-12px_rgba(11,21,42,0.12)] lg:block"
           onMouseEnter={() => open(menu)}
           onMouseLeave={scheduleClose}
         >

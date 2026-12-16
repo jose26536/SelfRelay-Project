@@ -122,7 +122,7 @@ export function AnalysisProgress({
                 className="flex items-center gap-4 rounded-2xl px-4 py-3 ring-1 ring-[#0b152a]/[0.04]"
                 animate={{
                   backgroundColor: active
-                    ? "rgba(28,25,23,0.85)"
+                    ? "rgba(11,21,42,0.05)"
                     : "rgba(11,21,42,0.0)",
                   opacity: done || active ? 1 : 0.4,
                 }}

@@ -513,6 +513,20 @@
   .n-timeline__item:last-child::before { display: none; }
   .n-timeline__dot { position: absolute; left: 0; top: 5px; width: 9px; height: 9px; border-radius: 3px; background: var(--ink-1); box-shadow: 0 0 0 1.5px var(--accent, var(--brand-violet)); }
 
+  /* Landing hero: 3D logo stage (LogoStage3D). Kept out of inline styles on purpose. */
+  .n-stage-floor {
+    background-image: linear-gradient(rgba(11, 21, 42, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(11, 21, 42, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+    -webkit-mask: radial-gradient(circle, #000 20%, transparent 62%);
+    mask: radial-gradient(circle, #000 20%, transparent 62%);
+  }
+  .n-stage-mark { filter: drop-shadow(0 28px 36px rgba(11, 21, 42, 0.18)); }
+  .n-stage-reflection {
+    transform: scaleY(-0.55);
+    -webkit-mask: linear-gradient(to bottom, transparent 40%, #000);
+    mask: linear-gradient(to bottom, transparent 40%, #000);
+  }
+
   /* Skeleton */
   /* Skeletons are static, shaped like the content they replace (no perpetual shimmer). */
   .n-skel { display: block; border-radius: var(--r-sm); background: rgba(11, 21, 42, 0.06); }
